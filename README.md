@@ -1,41 +1,66 @@
-# Team2marketingwithAI
+# Team2marketingwithAI-synced
 
 ## Online Retail II logistic regression: reproducible setup
 
 This section governs the current logistic analysis. The legacy brewery notes below
 are retained for the team; their pipeline files are not currently present.
 
-Use **Python 3.12** (this environment uses 3.12.14), rather than the system Python
-3.14 selected previously in VS Code. From the project root, on macOS/Linux:
+Open `Team2marketingwithAI-synced` as the workspace and run commands from its
+root. Use its existing **Python 3.12.14** environment. Do not recreate the
+environment or reinstall dependencies as part of routine setup.
+
+For a macOS/Linux terminal, including terminals outside VS Code:
 
 ```sh
-python3.12 -m venv .venv
+pwd  # must end in Team2marketingwithAI-synced
 source .venv/bin/activate
-python -m pip install -r requirements.txt
 export MPLBACKEND=Agg
 export MPLCONFIGDIR="$PWD/.venv/matplotlib-cache"
-python -m pip check
+mkdir -p "$MPLCONFIGDIR"
+.venv/bin/python --version
+.venv/bin/python -m pip --disable-pip-version-check --no-cache-dir check
 ```
 
-For this machine the environment has already been created and installed; activate
-it rather than recreating it. It was created with the available Codex Python 3.12.14
-interpreter. Packages are installed in the project `.venv`, without temporary
-dependency paths or system site packages. Like other virtual environments it still
-depends on its base Python installation. If that installation is removed, recreate
-`.venv` using an installed Python 3.12 and the pinned requirements. Do not commit or
-copy `.venv` between machines. Windows uses `.venv\Scripts\python.exe` instead.
+`MPLCONFIGDIR` provides a writable, ignored location for Matplotlib configuration
+and font caches. Set these variables before importing plotting libraries. These
+shell exports apply to the current terminal and its child processes; repeat them
+in each new external terminal. They do not alter analytical scripts.
 
-`requirements.txt` pins the original logistic library versions and the installed
-transitive dependencies. It also preserves the legacy `plotnine` dependency.
-The installed combination was checked with imports and `pip check`; models were
-not rerun during environment setup. Other operating systems may require compatible
-wheels or build tools; cross-platform numerical identity has not been tested.
-
-Workspace settings default to `.venv/bin/python`. VS Code may retain an earlier
+The shared `.vscode/settings.json` selects `${workspaceFolder}/.venv` as the
+portable interpreter-directory default and supplies both Matplotlib variables in
+new integrated terminals on macOS, Linux, and Windows. VS Code can retain an older
 interpreter selection: use **Python: Select Interpreter → Enter interpreter path**
-and choose this project's `.venv/bin/python` if the status bar still shows Python
-3.14. Open a new terminal after changing the selection. The macOS terminal settings
-also select a writable Matplotlib cache inside the ignored environment directory.
+and choose this workspace's `.venv/bin/python` if needed, then open a new terminal.
+The directory default supports a locally created Windows environment too, whose
+executable would be `.venv\Scripts\python.exe`; the current environment is macOS.
+Notebook kernels and separately configured launchers must also use the intended
+interpreter and receive the environment variables before importing Matplotlib.
+
+`requirements.txt` pins the logistic libraries and transitive dependencies and
+preserves the team's `plotnine` dependency. Packages are installed in this
+workspace's `.venv`, with system site packages disabled. The environment depends
+on the available base Python runtime; it is not relocatable between machines.
+Its `pyvenv.cfg` retains historical creation-command paths, while its interpreter
+symlink targets the installed base runtime. Do not use those historical paths to
+run commands or access another workspace. If a real compatibility issue arises,
+report it before rebuilding or reinstalling anything.
+
+`.gitignore` excludes virtual environments, Python and Matplotlib caches, local
+`.env` files, notebook checkpoints, and personal editor/OS files. It preserves the
+legacy `brewery_sales_cleaned.csv` exclusion while sharing VS Code settings.
+
+### Current logistic inputs
+
+- Cleaned transactions: `cleaned_outputs/online_retail_II_clean.csv`.
+- Customer features: `logistic_customer_features.csv`.
+- Customer outcomes: `logistic_customer_outcomes.csv`.
+
+Use these existing inputs. Keep raw data, analytical scripts, datasets, and
+completed results unchanged during configuration maintenance. Exploration and
+feature-construction scripts resolve the cleaned input from `cleaned_outputs`;
+model scripts read the customer features from the workspace root. Customer IDs
+must be loaded as strings. Environment verification does not require reading or
+reconstructing these datasets.
 
 ### Preserved logistic results
 
@@ -62,14 +87,14 @@ When a new model execution is explicitly intended, use a descriptive, new output
 directory (relative paths are resolved from the project root):
 
 ```sh
-python model/logistic_model.py --output-dir model/reviews/mixed_reproduction_v1
+.venv/bin/python model/logistic_model.py --output-dir model/reviews/mixed_reproduction_v1
 ```
 
 This command estimates the existing models and sensitivity fits; **it was not run
 during this maintenance task**. It requires the existing customer feature CSV.
 The script now requires `--output-dir` and refuses an existing destination before
 reading data or fitting models. There is no automatic timestamped folder creation
-or overwrite option. Keep the two completed result folders as immutable records;
+or overwrite option. Keep all completed result folders as immutable records;
 use a new named review only for a substantive change or deliberate reproduction.
 A failed run can still leave a partial folder; inspect it before deciding on cleanup.
 
@@ -84,9 +109,36 @@ measures; the warnings do not disappear simply by selecting the correct interpre
 Missing-import editor warnings, in contrast, arise from selecting an environment
 without the required libraries. No models were re-estimated to validate this setup.
 
+### Adopted original model
+
+The mixed specification has now been adopted and re-estimated as the original model.
+See [methodological decisions](model/logistic_methodology.md#adopted-original-logistic-regression-model) and
+[original results](model/original_logistic_results/original_model_report.txt).
+Run `.venv/bin/python model/logistic_original.py` only when a new original-model
+execution is intended; it refuses to overwrite the completed output directory.
+This original-only script does not perform the broader review script's odds-ratio,
+prediction, or case-omission analyses. Prior review results remain preserved.
+
+
+### Completed odds-ratio reporting
+
+See `model/original_logistic_odds_ratios/odds_ratio_report.txt` for the completed
+interpretation. `.venv/bin/python model/logistic_odds_ratios.py` reads the saved
+original coefficients without refitting, but refuses to overwrite its existing
+output directory. Likewise, `logistic_original.py` refuses its existing destination.
+These commands document the scripts; do not delete or rename completed output
+folders merely to rerun them. A future execution requires an explicitly agreed
+output plan. No analytical script is part of environment verification.
+
+## Legacy brewery project notes (historical)
+
+The following team notes are preserved for reference. The named brewery pipeline
+scripts are absent from this workspace. These setup and execution examples are
+not instructions for the current logistic analysis; use the configuration above.
+
 Python workspace for the brewery sales marketing analytics project.
 
-## Setup
+### Legacy setup
 
 From the project directory, run:
 
@@ -101,7 +153,7 @@ In VS Code, install the Microsoft Python extension if needed. Use **Python: Sele
 Interpreter** to select `.venv/bin/python`. The workspace settings provide this
 default and set the plotting backend to `Agg` in new integrated terminals.
 
-## Project layout
+### Legacy project layout
 
 - `explore/explore.py`: exploration
 - `preprocess/preprocess.py`: preprocessing
@@ -121,7 +173,7 @@ matplotlib.use("Agg")
 Save plots as image files. Keep raw data unchanged and place new data files in the
 project root.
 
-## Run the existing pipeline
+### Legacy pipeline execution
 
 Data processing is optional and is not part of environment setup. The default
 source is a large remote dataset and requires internet access:
@@ -141,13 +193,3 @@ The cleaning script creates `brewery_sales_cleaned.csv` and refuses to overwrite
 an existing output CSV. Both scripts write their corresponding JSON reports in
 the current directory; running them replaces the existing reports. The standalone
 validation script also accesses the remote source for a five-row comparison.
-
-### Adopted original model
-
-The mixed specification has now been adopted and re-estimated as the original model.
-See [methodological decisions](model/logistic_methodology.md#adopted-original-logistic-regression-model) and
-[original results](model/original_logistic_results/original_model_report.txt).
-Run `.venv/bin/python model/logistic_original.py` only when a new original-model
-execution is intended; it refuses to overwrite the completed output directory.
-This original-only script does not perform the broader review script's odds-ratio,
-prediction, or case-omission analyses. Prior review results remain preserved.

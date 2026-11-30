@@ -1,0 +1,27 @@
+# Preserved project-specific exclusion
+brewery_sales_cleaned.csv
+
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.matplotlib/
+matplotlib-cache/
+
+# Local environment variables and operating-system files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Keep shared workspace settings; exclude personal editor state
+.vscode/*
+!.vscode/settings.json
+*.code-workspace

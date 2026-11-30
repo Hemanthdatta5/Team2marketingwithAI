@@ -1,0 +1,16 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "python.terminal.activateEnvironment": true,
+  "terminal.integrated.env.osx": {
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "${workspaceFolder}/.venv/matplotlib-cache"
+  },
+  "terminal.integrated.env.linux": {
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "${workspaceFolder}/.venv/matplotlib-cache"
+  },
+  "terminal.integrated.env.windows": {
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "${workspaceFolder}/.venv/matplotlib-cache"
+  }
+}
