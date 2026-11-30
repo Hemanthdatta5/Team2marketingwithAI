@@ -1,0 +1,20 @@
+type,effect,max_absolute_gradient_difference
+derivative,recency,2.7981653105690896e-10
+derivative,frequency,7.789352218789958e-10
+derivative,average_order_value,2.4439576751245085e-10
+derivative,product_variety,5.838048655615324e-10
+derivative,customer_tenure,5.004381353757026e-10
+Full sample,Recency +30 days,2.4856348923574245e-10
+Supported subset,Recency +30 days,3.891454380955395e-10
+Full sample,Frequency +1 invoice,9.822704039041952e-10
+Supported subset,Frequency +1 invoice,9.824036029115746e-10
+Full sample,AOV +10%,2.3395595356856536e-11
+Supported subset,AOV +10%,2.3419026266846554e-11
+Full sample,AOV doubling,1.8036758198114455e-10
+Supported subset,AOV doubling,1.8044751110002366e-10
+Full sample,Variety +10%,5.688833605577148e-11
+Supported subset,Variety +10%,6.773482469357717e-11
+Full sample,Variety doubling,4.646054235779573e-10
+Supported subset,Variety doubling,4.657757374237903e-10
+Full sample,Observed tenure +30 days,5.243778467001192e-10
+Supported subset,Observed tenure +30 days,5.965390958984074e-10

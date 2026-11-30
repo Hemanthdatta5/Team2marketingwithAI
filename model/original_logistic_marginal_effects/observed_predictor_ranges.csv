@@ -1,0 +1,6 @@
+predictor,minimum,maximum
+recency,1.0,184.0
+frequency,1.0,82.0
+average_order_value,2.9,21535.9
+product_variety,1.0,1030.0
+customer_tenure,1.0,639.0
