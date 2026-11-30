@@ -1,0 +1,26 @@
+# Logistic analysis versions used for the retained results (Python 3.12).
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+patsy==1.0.3
+# Preserve the other dependency from the repository's previous requirements.
+plotnine==0.15.9
+# Pin resolved transitive dependencies for reproducible setup.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+formulaic==1.2.2
+interface_meta==2.0.1
+kiwisolver==1.5.1
+mizani==0.14.6
+narwhals==2.30.0
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pytz==2026.6
+typing_extensions==4.16.0
+tzdata==2026.6
+wrapt==2.5.2

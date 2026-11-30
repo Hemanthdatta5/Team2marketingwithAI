@@ -1,0 +1,11 @@
+model,predictor,VIF
+raw,recency,1.1495964439991244
+raw,frequency,1.9435216855153294
+raw,average_order_value,1.0366414300015023
+raw,product_variety,1.9085900432465241
+raw,customer_tenure,1.0435872523719958
+transformed,recency,1.4507774270422198
+transformed,frequency,1.9700410772725834
+transformed,average_order_value,1.3131661473193805
+transformed,product_variety,1.8563533683233853
+transformed,customer_tenure,1.1033515123612838

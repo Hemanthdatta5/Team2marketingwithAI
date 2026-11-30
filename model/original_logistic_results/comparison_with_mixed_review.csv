@@ -1,0 +1,11 @@
+quantity,maximum_absolute_difference,matches_previous
+coefficient,0.0,True
+standard_error,0.0,True
+z,0.0,True
+p_value,0.0,True
+ci_lower,0.0,True
+ci_upper,0.0,True
+log_likelihood,0.0,True
+AIC,0.0,True
+BIC,0.0,True
+McFadden_R2,1.1102230246251565e-16,True

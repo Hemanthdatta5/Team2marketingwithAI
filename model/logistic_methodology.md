@@ -2,7 +2,7 @@
 
 The primary analysis will use a single temporal snapshot with six months of purchasing history and a 90-day future outcome period for identifiable, recently active customers. Its objective is to identify and interpret factors associated with repeat purchasing to inform customer retention and targeted marketing. An original binary logistic regression model and an extended model with a theoretically meaningful interaction term will be estimated and compared using the same estimation sample from this snapshot.
 
-The earlier snapshot is retained only as an option for supplementary robustness analysis. Estimating an earlier model or performing temporal predictive validation is not a prerequisite for the primary analysis. Constructing the dependent variable, selecting or creating independent variables, choosing the interaction, and estimating models remain separate future tasks.
+The earlier snapshot is retained only as an option for supplementary robustness analysis. Estimating an earlier model or performing temporal predictive validation is not a prerequisite for the primary analysis. The dependent variable and candidate features have now been constructed, and the mixed specification has been adopted and estimated as the original model. Choosing and estimating an interaction remains a separate future task.
 
 ## Selected primary snapshot
 
@@ -20,7 +20,7 @@ The following counts and rates come from the existing exploratory comparison, no
 
 Dates in the table are inclusive. Observation ends immediately before midnight on September 1; the outcome runs from September 1 inclusive to November 30 exclusive, exactly 90 days. It has complete calendar follow-up within the recorded dataset, which ends December 9, 2011 at 12:50. December 2011 is not treated as a complete month. Calendar coverage does not independently establish exhaustive transaction capture.
 
-The 2,807 customers constitute the exploratory eligible cohort, not a guaranteed final estimation sample. Any later sample requirements will need to be documented and applied consistently to both models; none are imposed here.
+All 2,807 eligible customers are retained in the estimated original model, with complete model variables and unique Customer IDs. The future interaction model must use this same estimation sample.
 
 The exploratory counts use the previously agreed provisional event rules: identifiable customers, distinct invoice numbers, earliest timestamp per invoice, and positive invoice totals. Positive-value invoices may contain zero-price lines; entirely zero-value invoices do not qualify. Distinct same-day invoices, repeated business records, and extreme values are retained. The numerical results depend on these rules. [Source: candidate comparison](../explore/customer_id_review_20261130_060453_614830/candidate_period_summary.csv).
 
@@ -42,7 +42,7 @@ The candidate-period customer rates answer a different question: among customers
 
 ## Original model and interaction extension
 
-Both models will address the same primary snapshot and use the same eventual dependent-variable definition and estimation sample. The extended model will retain the original model's terms, definitions, coding, and transformations and add a theoretically meaningful interaction term. The interaction is intended to examine whether an association differs according to another characteristic, rather than to select a specification solely because it improves statistical significance or fit. Neither its constituent variables nor any other predictors are selected here.
+Both models will address the same primary snapshot and use the constructed repeat_purchase outcome and the same 2,807-customer estimation sample. The extended model will retain the original model's terms, definitions, coding, and transformations and add a theoretically meaningful interaction term. The interaction is intended to examine whether an association differs according to another characteristic, rather than to select a specification solely because it improves statistical significance or fit. The original predictors and transformations are specified below; the interaction and its constituent terms have not yet been selected.
 
 Holding the estimation sample constant makes differences between the models attributable to the specification change rather than changes in which customers are analyzed. Any later exclusions or missing-data decisions must therefore yield one common sample for both models. The eventual comparison should consider substantive interpretation, uncertainty, and model fit together; it should not rely only on whether a coefficient crosses a significance threshold. Interaction interpretation must account for the nonlinear relationship between logistic regression coefficients and predicted probabilities.
 
@@ -70,4 +70,87 @@ If pursued, this supplementary analysis can examine whether the primary findings
 
 The existing [exploration script](../explore/logistic_explore.py), [84 candidate combinations](../explore/customer_id_review_20261130_060453_614830/candidate_period_summary.csv), [candidate report](../explore/customer_id_review_20261130_060453_614830/candidate_period_report.txt), [repeat-rate plot](../explore/customer_id_review_20261130_060453_614830/candidate_repeat_rates.png), and [customer-coverage plot](../explore/customer_id_review_20261130_060453_614830/candidate_customer_coverage.png) remain the exploratory record. Their provisional recommendations describe the earlier stage; the selected decisions above govern the next stage.
 
-This update revises methodology documentation only. The cleaned dataset, analysis scripts, and existing outputs remain unchanged. Dependent-variable construction, independent-variable selection and creation, transformations, selection of a theoretically meaningful interaction, and regression estimation will be addressed separately.
+The original model has now been estimated as documented below. The cleaned dataset, customer features, outcomes, and previous analytical outputs are preserved. Selection and estimation of a theoretically meaningful interaction remain future work.
+
+
+## Adopted original logistic regression model
+
+The selected mixed specification is now the original model, estimated by unpenalized
+Bernoulli maximum likelihood with a logit link on all 2,807 customers. Standard errors
+are model-based; z-tests and 95% intervals use asymptotic Wald inference. There is no
+random split, observation removal, or interaction in this model.
+
+With Y = repeat_purchase, R = recency in calendar days, F = distinct qualifying
+observation invoices, A = average order value, V = merchandise product variety, and
+T = observed tenure in calendar days:
+
+`Y_i | X_i ~ Bernoulli(p_i)`
+
+`log[p_i/(1-p_i)] = beta_0 + beta_R*(R_i/30) + beta_F*F_i + beta_A*ln(A_i) + beta_V*ln(V_i) + beta_T*(T_i/30)`
+
+Logs are natural with no offsets. The fitted equation is:
+
+`logit(p_i) = -1.88111819 - 0.12654966*(R_i/30) + 0.35207242*F_i + 0.11048191*ln(A_i) + 0.26403850*ln(V_i) + 0.03122919*(T_i/30)`
+
+Thirty-day units improve interpretation without changing linearity; they are not
+calendar months. All features use the observation window except tenure, which uses
+qualifying history from December 1, 2009 through August 31, 2011. Tenure measures
+first observed purchase, not the true beginning of the relationship.
+
+### Selection justification and remaining uncertainty
+
+The mixed model preserves raw frequency because the fully transformed model's
+log-frequency showed omitted curvature (Holm p=0.00180). Raw AOV showed curvature
+in the raw model (Holm p=0.0321), whereas log-AOV is a plausible proportional-scale
+representation. Log-variety is also plausible. Recency and tenure remain linear in
+30-day units. Transformations are justified by conditional functional-form evidence
+and interpretation, not solely by predictor skewness.
+
+Mixed log-likelihood is -1605.394831, AIC 3222.789661, BIC 3258.428891, and McFadden
+pseudo-R-squared 0.148566. Raw and fully transformed AICs were 3238.006794 and
+3237.895862, respectively. These comparisons use the same sample and six parameters;
+no likelihood-ratio test compares the non-nested candidates. Mixed omnibus spline
+curvature p=0.149, and none of its five predictor tests rejects after Holm correction.
+These diagnostics support the choice without establishing the true functional form.
+Tenure still merits caution: unadjusted curvature p=0.0269, Holm p=0.134.
+
+Average order value remains included for theoretical relevance: spending per order
+represents a distinct aspect of customer purchasing behavior. Its positive estimate
+has p=0.0804 and a confidence interval including zero. This is uncertain evidence,
+not proof of no association. Previously omitting customers 15098 and 15749 jointly
+changed mixed coefficients by at most 0.313 original-model standard errors and moved
+log-AOV's p-value to 0.0449. Individual influential-case omissions reached 0.397 SE.
+Those were supplementary diagnostics; all customers remain in the adopted model.
+
+The model converged in seven iterations with rank six, no fitting warnings and VIFs
+1.057–1.607. Previously completed separation checks found no complete/quasi separation.
+The prior maximum leverage was 0.03580 and Cook's distance 0.02654; influence flags
+remain reasons for cautious interpretation, not automatic exclusion. These earlier
+influence, separation and spline diagnostics are explicitly labeled as reused rather
+than newly estimated in the original-model output.
+
+Conditional on the other predictors, recency has a negative association and frequency,
+product variety and observed tenure positive associations with repeat purchasing
+(all p<0.001). Log-AOV is positive but not significant at 5%. Coefficients describe
+log-odds, not probability-point changes. They do not establish that marketing actions
+changing these characteristics would cause repeat purchasing. Same-sample specification
+exploration, missing-ID selection, seasonality, incomplete histories, retained extreme
+values and potential omitted factors limit inference and generalization.
+
+### Original model artifacts and verification
+
+- [Original model report](original_logistic_results/original_model_report.txt)
+- [Coefficient table](original_logistic_results/coefficients.csv)
+- [Fit metrics](original_logistic_results/model_fit.csv)
+- [Verification against the mixed review](original_logistic_results/comparison_with_mixed_review.csv)
+- [Original-only execution script](logistic_original.py): run `.venv/bin/python model/logistic_original.py`;
+  refuses to overwrite `original_logistic_results`.
+- [Preserved preliminary report](preliminary_logistic_results/preliminary_model_report.txt)
+- [Preserved mixed review](mixed_logistic_results/mixed_model_review_report.txt)
+
+The new original fit matches the saved mixed estimates and fit metrics within absolute
+and relative tolerances of 1e-10. Protected-data and previous-output checksums were
+verified unchanged. Only the adopted original model was estimated in this run; no
+odds ratios, separate prediction analysis, average marginal effects, new case-omission
+fits, or interaction models were calculated. Inverse-logit evaluations internal to
+maximum-likelihood optimization are intrinsic to estimation, not a prediction analysis.

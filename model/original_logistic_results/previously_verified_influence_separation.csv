@@ -1,0 +1,2 @@
+model,complete_separation,quasi_or_complete_separation,max_leverage,leverage_above_2p_over_n,max_cooks_distance,cooks_above_4_over_n,max_abs_DFBETA,DFBETA_flag_customers,all_influence_measures_finite
+mixed,False,False,0.0358045029639658,142,0.0265440050492144,84,0.3899753429157441,461,True

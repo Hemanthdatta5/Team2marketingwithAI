@@ -1,0 +1,21 @@
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:        repeat_purchase   No. Observations:                 2807
+Model:                            GLM   Df Residuals:                     2801
+Model Family:                Binomial   Df Model:                            5
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -1605.4
+Date:                Mon, 30 Nov 2026   Deviance:                       3210.8
+Time:                        08:53:19   Pearson chi2:                 2.75e+03
+No. Iterations:                     7   Pseudo R-squ. (CS):             0.1809
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+const                  -1.8811      0.338     -5.570      0.000      -2.543      -1.219
+recency                -0.1265      0.028     -4.597      0.000      -0.181      -0.073
+frequency               0.3521      0.040      8.812      0.000       0.274       0.430
+average_order_value     0.1105      0.063      1.748      0.080      -0.013       0.234
+product_variety         0.2640      0.051      5.178      0.000       0.164       0.364
+customer_tenure         0.0312      0.006      4.982      0.000       0.019       0.044
+=======================================================================================

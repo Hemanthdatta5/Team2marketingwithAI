@@ -1,0 +1,6 @@
+CustomerID,repeat_purchase,recency,frequency,monetary,average_order_value,product_variety,customer_tenure,frequency_change,country
+15098,0,83,3,39916.5,13305.5,1,83,3,United Kingdom
+15749,0,136,1,21535.9,21535.9,5,233,-1,United Kingdom
+16553,0,64,9,3774.38,419.3755555555556,45,567,-3,United Kingdom
+16919,0,57,9,2041.5900000000001,226.84333333333336,117,378,-5,United Kingdom
+18073,0,15,12,3817.52,318.12666666666667,22,98,8,United Kingdom
