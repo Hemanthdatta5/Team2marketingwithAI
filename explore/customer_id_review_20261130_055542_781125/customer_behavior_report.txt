@@ -1,0 +1,473 @@
+IDENTIFIABLE CUSTOMER PURCHASING BEHAVIOR
+
+Descriptive full-history summaries only, not model-ready features or outcome labels.
+
+All identified lines retained, including zero prices, repeated lines and extremes.
+
+
+TIMESTAMP CONFLICTS: ALL INVOICES, THEN IDENTIFIABLE SUBSET
+
+Multiple-timestamp invoices: 82; identified: 64; unidentified: 18
+
+Cross-calendar-day conflicts: 0; cross-month conflicts: 0
+
+          customer  timestamp_count     first_timestamp      last_timestamp  line_records  order_value  span_minutes  crosses_day  crosses_month
+InvoiceNo                                                                                                                                       
+529368        <NA>                2 2010-10-28 10:07:00 2010-10-28 10:16:00            28      274.080         9.000        False          False
+520878        <NA>                2 2010-08-31 15:32:00 2010-08-31 15:36:00           115      835.590         4.000        False          False
+521901       14688                2 2010-09-09 12:35:00 2010-09-09 12:37:00            49      359.280         2.000        False          False
+541816       17799                2 2011-01-21 15:56:00 2011-01-21 15:57:00            73      614.380         1.000        False          False
+544667       17511                2 2011-02-22 15:09:00 2011-02-22 15:10:00            34    3,336.760         1.000        False          False
+547690       16063                2 2011-03-24 14:55:00 2011-03-24 14:56:00            23      335.320         1.000        False          False
+546986       14194                2 2011-03-18 12:55:00 2011-03-18 12:56:00            46      780.350         1.000        False          False
+546388        <NA>                2 2011-03-11 13:42:00 2011-03-11 13:43:00            90    2,676.130         1.000        False          False
+545713        <NA>                2 2011-03-07 10:11:00 2011-03-07 10:12:00           120    5,307.650         1.000        False          False
+545460       13230                2 2011-03-02 17:32:00 2011-03-02 17:33:00            77      276.430         1.000        False          False
+544926       13468                2 2011-02-24 17:50:00 2011-02-24 17:51:00             6      105.200         1.000        False          False
+544186        <NA>                2 2011-02-16 15:55:00 2011-02-16 15:56:00           179    1,253.550         1.000        False          False
+541849       13230                2 2011-01-23 13:33:00 2011-01-23 13:34:00            49      155.640         1.000        False          False
+541631       12637                2 2011-01-20 10:47:00 2011-01-20 10:48:00            70    1,393.380         1.000        False          False
+543777       15406                2 2011-02-11 16:19:00 2011-02-11 16:20:00            43      252.290         1.000        False          False
+543182        <NA>                2 2011-02-04 10:39:00 2011-02-04 10:40:00           142    1,528.080         1.000        False          False
+543179       12754                2 2011-02-04 10:31:00 2011-02-04 10:32:00            37       45.570         1.000        False          False
+543171        <NA>                2 2011-02-04 09:10:00 2011-02-04 09:11:00            60      663.170         1.000        False          False
+542806       12836                2 2011-02-01 11:19:00 2011-02-01 11:20:00            39      846.690         1.000        False          False
+542217       14606                2 2011-01-26 12:35:00 2011-01-26 12:36:00            18      166.300         1.000        False          False
+548203        <NA>                2 2011-03-29 16:40:00 2011-03-29 16:41:00           137   21,121.850         1.000        False          False
+492807       17211                2 2009-12-20 12:28:00 2009-12-20 12:29:00            30      342.820         1.000        False          False
+549245       15005                2 2011-04-07 11:59:00 2011-04-07 12:00:00            33      143.160         1.000        False          False
+549524        <NA>                2 2011-04-08 15:41:00 2011-04-08 15:42:00           172    1,256.280         1.000        False          False
+576057       15861                2 2011-11-13 15:05:00 2011-11-13 15:06:00            43      219.790         1.000        False          False
+574076        <NA>                2 2011-11-02 15:37:00 2011-11-02 15:38:00           414    3,125.930         1.000        False          False
+571735       14229                2 2011-10-19 10:03:00 2011-10-19 10:04:00            14      785.070         1.000        False          False
+567183       14769                2 2011-09-18 15:32:00 2011-09-18 15:33:00           396    3,818.440         1.000        False          False
+563245       16272                2 2011-08-15 10:53:00 2011-08-15 10:54:00            25      411.700         1.000        False          False
+562128       16150                2 2011-08-03 09:06:00 2011-08-03 09:07:00            24      424.420         1.000        False          False
+561369        <NA>                2 2011-07-26 16:21:00 2011-07-26 16:22:00           160    1,475.870         1.000        False          False
+558086       16728                2 2011-06-26 11:58:00 2011-06-26 11:59:00            49      223.070         1.000        False          False
+554116       14514                2 2011-05-22 15:11:00 2011-05-22 15:12:00            13      147.860         1.000        False          False
+553556       17530                2 2011-05-17 16:48:00 2011-05-17 16:49:00            49      216.290         1.000        False          False
+553375       14911                2 2011-05-16 14:52:00 2011-05-16 14:53:00            38    1,137.420         1.000        False          False
+553199       17758                2 2011-05-15 15:13:00 2011-05-15 15:14:00            59      445.290         1.000        False          False
+552000        <NA>                2 2011-05-05 15:55:00 2011-05-05 15:56:00           135    1,018.110         1.000        False          False
+550645       16098                2 2011-04-19 16:30:00 2011-04-19 16:31:00             7      157.900         1.000        False          False
+550641        <NA>                2 2011-04-19 15:53:00 2011-04-19 15:54:00             9       17.110         1.000        False          False
+550333       15410                2 2011-04-17 14:05:00 2011-04-17 14:06:00            22      456.200         1.000        False          False
+550320       12748                2 2011-04-17 12:37:00 2011-04-17 12:38:00            89      625.270         1.000        False          False
+541809        <NA>                2 2011-01-21 14:58:00 2011-01-21 14:59:00            91    2,007.440         1.000        False          False
+540185       14653                2 2011-01-05 13:40:00 2011-01-05 13:41:00            29      344.810         1.000        False          False
+541596       17602                2 2011-01-19 16:18:00 2011-01-19 16:19:00           103      767.050         1.000        False          False
+510644       14527                2 2010-06-02 12:36:00 2010-06-02 12:37:00            12      165.650         1.000        False          False
+519732       17884                2 2010-08-19 20:00:00 2010-08-19 20:01:00            24       98.550         1.000        False          False
+519730       16549                2 2010-08-19 19:39:00 2010-08-19 19:40:00           123      292.210         1.000        False          False
+519718       13479                2 2010-08-19 16:18:00 2010-08-19 16:19:00            29      387.360         1.000        False          False
+519239       14996                2 2010-08-15 13:41:00 2010-08-15 13:42:00            40      424.440         1.000        False          False
+518894       12835                2 2010-08-12 13:23:00 2010-08-12 13:24:00            18      114.000         1.000        False          False
+515016       13677                2 2010-07-07 17:25:00 2010-07-07 17:26:00            61      273.960         1.000        False          False
+513813       13023                2 2010-06-29 09:51:00 2010-06-29 09:52:00            35      651.130         1.000        False          False
+509851       14911                2 2010-05-26 09:04:00 2010-05-26 09:05:00            68    1,369.460         1.000        False          False
+520410       16271                2 2010-08-26 09:34:00 2010-08-26 09:35:00            52      586.190         1.000        False          False
+505791       16335                2 2010-04-26 11:07:00 2010-04-26 11:08:00            51      238.610         1.000        False          False
+503609       17457                2 2010-04-06 10:21:00 2010-04-06 10:22:00             9      743.100         1.000        False          False
+501871       14970                2 2010-03-21 12:23:00 2010-03-21 12:24:00            15      658.000         1.000        False          False
+501618       15819                2 2010-03-18 11:09:00 2010-03-18 11:10:00            19      296.420         1.000        False          False
+500827        <NA>                2 2010-03-10 11:10:00 2010-03-10 11:11:00           208    1,814.810         1.000        False          False
+500353       12668                2 2010-03-07 15:24:00 2010-03-07 15:25:00           106    1,911.040         1.000        False          False
+499967       16636                2 2010-03-03 14:06:00 2010-03-03 14:07:00            31    1,311.450         1.000        False          False
+519881       16275                2 2010-08-22 11:27:00 2010-08-22 11:28:00            45      895.400         1.000        False          False
+520771        <NA>                2 2010-08-31 11:19:00 2010-08-31 11:20:00           119    8,251.690         1.000        False          False
+494166        <NA>                2 2010-01-12 09:47:00 2010-01-12 09:48:00           238    1,589.140         1.000        False          False
+530665       14047                2 2010-11-04 10:48:00 2010-11-04 10:49:00            15      434.000         1.000        False          False
+536591       14606                2 2010-12-01 16:57:00 2010-12-01 16:58:00            78      392.440         1.000        False          False
+534948       15269                2 2010-11-24 15:31:00 2010-11-24 15:32:00            15      335.260         1.000        False          False
+533505       12890                2 2010-11-17 14:05:00 2010-11-17 14:06:00            57      336.800         1.000        False          False
+533348        <NA>                2 2010-11-17 09:22:00 2010-11-17 09:23:00           463    3,514.070         1.000        False          False
+533106       16083                2 2010-11-16 11:53:00 2010-11-16 11:54:00            37      710.100         1.000        False          False
+532420       16019                2 2010-11-12 09:30:00 2010-11-12 09:31:00            13      309.290         1.000        False          False
+531756       17983                2 2010-11-09 13:23:00 2010-11-09 13:24:00            24      171.710         1.000        False          False
+528588       14080                2 2010-10-22 14:03:00 2010-10-22 14:04:00            28      344.830         1.000        False          False
+520899       12645                2 2010-09-01 09:25:00 2010-09-01 09:26:00            25      410.980         1.000        False          False
+524128       13013                2 2010-09-27 14:35:00 2010-09-27 14:36:00            16      357.600         1.000        False          False
+523766       14875                2 2010-09-24 10:28:00 2010-09-24 10:29:00            42    1,397.080         1.000        False          False
+523203       14152                2 2010-09-21 09:50:00 2010-09-21 09:51:00            22      388.680         1.000        False          False
+522719       13202                2 2010-09-16 12:11:00 2010-09-16 12:12:00             8      192.070         1.000        False          False
+521922       12631                2 2010-09-09 14:49:00 2010-09-09 14:50:00            38      642.520         1.000        False          False
+521651       12576                2 2010-09-07 13:41:00 2010-09-07 13:42:00            13      180.870         1.000        False          False
+521226       16719                2 2010-09-03 10:49:00 2010-09-03 10:50:00            46      239.060         1.000        False          False
+578548       17345                2 2011-11-24 15:02:00 2011-11-24 15:03:00            52      253.610         1.000        False          False
+
+For descriptive intervals only, invoice date is provisionally its earliest timestamp.
+
+Latest-timestamp sensitivity is also reported. Neither convention is finalized for modeling.
+
+
+CUSTOMER FREQUENCY AND SPENDING
+
+Identifiable customers: 5,854
+
+                            customers  percent
+One distinct invoice             1620   27.673
+Multiple distinct invoices       4234   72.327
+
+                          count      mean        std   min      5%     25%     50%       75%       90%       95%        99%         max
+distinct_invoices     5,854.000     6.251     12.746 1.000   1.000   1.000   3.000     7.000    13.000    20.000     46.000     373.000
+total_spending        5,854.000 2,954.411 14,466.080 0.000 112.563 343.715 874.595 2,265.207 5,442.960 9,338.486 28,645.020 601,261.930
+average_invoice_value 5,854.000   384.775  1,212.130 0.000  89.233 179.042 281.358   415.632   634.348   880.364  1,906.800  84,236.250
+
+Spending is the observed sum of retained LineAmount values, not verified lifetime or net-return spending.
+
+Average invoice value is calculated within each customer; its distribution weights customers equally.
+
+Ten largest customer values: total_spending (descriptive ranking, not automatic outliers)
+
+            distinct_invoices  total_spending  average_invoice_value
+CustomerID                                                          
+18102                     145     601,261.930              4,146.634
+14646                     146     524,718.570              3,593.963
+14156                     144     299,351.180              2,078.828
+14911                     373     275,191.270                737.778
+17450                      51     236,406.360              4,635.419
+13694                     143     196,132.170              1,371.554
+17511                      60     174,610.910              2,910.182
+16446                       2     168,472.500             84,236.250
+16684                      55     145,555.170              2,646.458
+12415                      24     141,726.220              5,905.259
+
+Ten largest customer values: average_invoice_value (descriptive ranking, not automatic outliers)
+
+            distinct_invoices  total_spending  average_invoice_value
+CustomerID                                                          
+16446                       2     168,472.500             84,236.250
+15749                       3      44,534.300             14,844.767
+15098                       3      39,916.500             13,305.500
+13687                       1      11,880.840             11,880.840
+18052                       1      10,877.180             10,877.180
+12590                       1       9,139.660              9,139.660
+12357                       2      17,321.260              8,660.630
+13902                       5      34,023.260              6,804.652
+12346                      12      77,556.460              6,463.038
+12415                      24     141,726.220              5,905.259
+
+
+TIME BETWEEN CONSECUTIVE DISTINCT INVOICES
+
+Observed consecutive intervals: 30,738; contributing customers: 4,234
+
+       elapsed_days
+count    30,738.000
+mean         52.126
+std          75.943
+min           0.000
+5%            0.001
+25%           7.025
+50%          25.029
+75%          62.079
+90%         135.952
+95%         207.034
+99%         369.531
+max         714.152
+
+Same-calendar-day intervals: 3,714 (12.083%).
+
+Exactly simultaneous invoice timestamps: 178 (0.579%).
+
+Different-calendar-day interval distribution (elapsed fractional days):
+
+       elapsed_days
+count    27,024.000
+mean         59.287
+std          78.330
+min           0.558
+5%            2.920
+25%          12.987
+50%          31.786
+75%          70.441
+90%         147.958
+95%         221.000
+99%         376.874
+max         714.152
+
+                       all_interval_count  all_interval_pct  different_day_count  different_day_pct
+within_days_inclusive                                                                              
+30                                  16849            54.815                13135             48.605
+60                                  22805            74.192                19091             70.645
+90                                  25454            82.810                21740             80.447
+180                                 28771            93.601                25057             92.721
+
+Sensitivity: intervals using latest rather than earliest invoice timestamp:
+
+       elapsed_days
+count    30,738.000
+mean         52.126
+std          75.943
+min           0.000
+5%            0.001
+25%           7.025
+50%          25.029
+75%          62.079
+90%         135.952
+95%         207.034
+99%         369.531
+max         714.152
+
+                       earliest_timestamp_pct  latest_timestamp_pct
+within_days_inclusive                                              
+30                                     54.815                54.815
+60                                     74.192                74.192
+90                                     82.810                82.810
+180                                    93.601                93.601
+
+Intervals are weighted by observed purchase pairs; frequent purchasers contribute more pairs.
+
+Single-invoice customers contribute no intervals. No later purchase observed is not proof of no return.
+
+Long intervals are less likely to be fully observed near the dataset boundaries. These percentages
+
+are conditional on observing a subsequent invoice, not population repeat-purchase probabilities.
+
+Same-day distinct invoices may be separate orders or administrative splits; the data alone cannot decide.
+
+
+MONTHLY ACTIVITY: IDENTIFIED LINE RECORDS
+
+             transaction_records  distinct_invoices  active_customers      spending
+InvoiceDate                                                                        
+2009-12                    30431               1498               951   675,466.880
+2010-01                    21500                963               702   529,057.552
+2010-02                    23063               1094               773   492,568.676
+2010-03                    31933               1509              1051   664,377.451
+2010-04                    26929               1316               939   582,995.872
+2010-05                    28421               1364               964   591,842.810
+2010-06                    30882               1479              1034   626,348.410
+2010-07                    26773               1361               923   577,763.700
+2010-08                    26183               1275               910   593,944.300
+2010-09                    34324               1658              1136   804,620.641
+2010-10                    49218               2105              1492 1,010,794.150
+2010-11                    59965               2570              1606 1,158,618.182
+2010-12                    40254               1393               883   872,157.050
+2011-01                    20940                983               739   558,454.440
+2011-02                    19675                993               757   438,134.950
+2011-03                    26772               1312               973   577,712.320
+2011-04                    22313               1137               852   448,747.581
+2011-05                    27994               1543              1053   654,433.300
+2011-06                    26839               1390               990   647,371.840
+2011-07                    26504               1321               946   587,192.861
+2011-08                    26699               1268               933   630,717.480
+2011-09                    39610               1739              1259   927,065.031
+2011-10                    49131               1902              1360 1,000,639.160
+2011-11                    63971               2643              1661 1,132,672.720
+2011-12                    17144                776               614   511,422.320
+
+Identified date coverage: 2009-12-01 07:45:00 through 2011-12-09 12:50:00.
+
+Counts use actual line months. A cross-month invoice, if present, can count in both months.
+
+December 2011 is incomplete (ends December 9); other month labels span calendar months,
+
+but calendar coverage does not establish complete source capture on every day.
+
+Calendar-month comparisons across 2010 and 2011 (December 2011 remains partial):
+
+      distinct_invoices             active_customers                spending                            
+year               2009  2010  2011             2009  2010  2011        2009          2010          2011
+month                                                                                                   
+1                   NaN   963   983              NaN   702   739         NaN   529,057.552   558,454.440
+2                   NaN  1094   993              NaN   773   757         NaN   492,568.676   438,134.950
+3                   NaN  1509  1312              NaN  1051   973         NaN   664,377.451   577,712.320
+4                   NaN  1316  1137              NaN   939   852         NaN   582,995.872   448,747.581
+5                   NaN  1364  1543              NaN   964  1053         NaN   591,842.810   654,433.300
+6                   NaN  1479  1390              NaN  1034   990         NaN   626,348.410   647,371.840
+7                   NaN  1361  1321              NaN   923   946         NaN   577,763.700   587,192.861
+8                   NaN  1275  1268              NaN   910   933         NaN   593,944.300   630,717.480
+9                   NaN  1658  1739              NaN  1136  1259         NaN   804,620.641   927,065.031
+10                  NaN  2105  1902              NaN  1492  1360         NaN 1,010,794.150 1,000,639.160
+11                  NaN  2570  2643              NaN  1606  1661         NaN 1,158,618.182 1,132,672.720
+12                 1498  1393   776              951   883   614 675,466.880   872,157.050   511,422.320
+
+
+ZERO-PRICE IDENTIFIED RECORDS
+
+Zero-price identified records: 63; invoices: 53; customers: 45
+
+                             invoices  zero_price_records
+invoice_value_group                                      
+Entirely zero-value invoice         5                   8
+Positive-value invoice             48                  55
+
+                      zero_price_records  zero_price_quantity  order_value  line_records     first_timestamp          invoice_value_group
+CustomerID InvoiceNo                                                                                                                     
+17560      543599                      1                   16        0.000             1 2011-02-10 13:08:00  Entirely zero-value invoice
+13256      578841                      1                12540        0.000             1 2011-11-25 15:57:00  Entirely zero-value invoice
+14827      497843                      1                    5        0.000             1 2010-02-12 15:47:00  Entirely zero-value invoice
+14646      564651                      4                  576        0.000             4 2011-08-26 14:19:00  Entirely zero-value invoice
+14103      497819                      1                    5        0.000             1 2010-02-12 14:58:00  Entirely zero-value invoice
+15107      541109                      1                    1       14.950             2 2011-01-13 15:10:00       Positive-value invoice
+14110      574175                      1                   12       41.600             3 2011-11-03 11:47:00       Positive-value invoice
+15602      577129                      1                    4       46.800             2 2011-11-17 19:52:00       Positive-value invoice
+12748      511902                      1                    1       59.840            18 2010-06-11 11:12:00       Positive-value invoice
+17667      553000                      1                    4       62.120             4 2011-05-12 15:21:00       Positive-value invoice
+13081      575579                      2                   44       72.000             3 2011-11-10 11:49:00       Positive-value invoice
+13014      574879                      1                    2       76.500             3 2011-11-07 13:22:00       Positive-value invoice
+16818      561284                      1                    1       87.960             6 2011-07-26 12:24:00       Positive-value invoice
+14410      548871                      1                    2       91.480             7 2011-04-04 14:42:00       Positive-value invoice
+16858      494607                      1                   12       91.500             3 2010-01-15 12:43:00       Positive-value invoice
+18059      572893                      1                    5       95.780             8 2011-10-26 14:36:00       Positive-value invoice
+13089      513416                      1                    5      120.450             2 2010-06-24 12:34:00       Positive-value invoice
+14646      527084                      1                   64      139.200             3 2010-10-14 15:33:00       Positive-value invoice
+16126      489825                      1                   12      174.100            11 2009-12-02 13:34:00       Positive-value invoice
+12820      531361                      1                    2      178.550            11 2010-11-07 14:26:00       Positive-value invoice
+18071      492760                      1                   12      180.300            12 2009-12-18 14:22:00       Positive-value invoice
+14108      490961                      2                   13      194.750            10 2009-12-08 15:25:00       Positive-value invoice
+13554      527696                      1                    1      206.500            13 2010-10-18 15:13:00       Positive-value invoice
+15804      569716                      1                    2      223.220            14 2011-10-06 08:17:00       Positive-value invoice
+13239      547417                      1                   36      226.360            17 2011-03-23 10:25:00       Positive-value invoice
+13047      503585                      2                   16      256.640            17 2010-04-01 17:13:00       Positive-value invoice
+14045      512609                      1                    2      272.000             2 2010-06-17 10:12:00       Positive-value invoice
+17667      524701                      1                    2      302.900            20 2010-09-30 12:19:00       Positive-value invoice
+15658      489998                      1                    2      321.650            18 2009-12-03 11:19:00       Positive-value invoice
+15070      492079                      1                    8      324.800            15 2009-12-15 13:49:00       Positive-value invoice
+16560      539263                      1                    4      332.180            21 2010-12-16 14:36:00       Positive-value invoice
+12417      493899                      1                   10      344.250            26 2010-01-08 10:43:00       Positive-value invoice
+14025      516304                      1                    6      358.380            11 2010-07-19 13:13:00       Positive-value invoice
+12623      505083                      1                    1      360.770            19 2010-04-20 09:56:00       Positive-value invoice
+12415      574138                      1                  216      375.240             5 2011-11-03 11:26:00       Positive-value invoice
+12647      533822                      2                    2      395.400            19 2010-11-19 09:40:00       Positive-value invoice
+13985      574920                      2                    2      418.260            22 2011-11-07 16:34:00       Positive-value invoice
+13113      548318                      1                    5      453.050             7 2011-03-30 12:45:00       Positive-value invoice
+12647      537197                      2                    2      465.000            32 2010-12-05 14:02:00       Positive-value invoice
+12471      518231                      1                    9      487.200            17 2010-08-05 15:28:00       Positive-value invoice
+12647      521375                      1                    3      547.140            26 2010-09-05 11:58:00       Positive-value invoice
+12457      550188                      1                    1      549.250            22 2011-04-14 18:57:00       Positive-value invoice
+12647      532470                      1                    2      575.700            25 2010-11-12 11:41:00       Positive-value invoice
+12431      574469                      1                   12      601.440             2 2011-11-04 11:55:00       Positive-value invoice
+12507      561669                      1                   11      643.900             7 2011-07-28 17:09:00       Positive-value invoice
+12444      577314                      1                    2      696.640            34 2011-11-18 13:23:00       Positive-value invoice
+14911      539722                      1                   10      762.300            29 2010-12-21 13:45:00       Positive-value invoice
+12415      554037                      1                   80      766.360             4 2011-05-20 14:13:00       Positive-value invoice
+16133      568158                      1                    1    1,146.800            25 2011-09-25 12:22:00       Positive-value invoice
+14911      562973                      1                  240    1,234.000            10 2011-08-11 11:42:00       Positive-value invoice
+14258      493761                      1                   24    2,179.080            24 2010-01-06 14:54:00       Positive-value invoice
+13081      540372                      2                   48    3,436.740           169 2011-01-06 16:41:00       Positive-value invoice
+17450      524181                      1                  648   33,167.800            14 2010-09-27 16:59:00       Positive-value invoice
+
+A positive-value invoice can contain free lines. A wholly zero-value invoice requires an explicit
+
+business decision before counting it as a repeat purchase. Neither is excluded in this exploration.
+
+
+REPEATED BUSINESS RECORDS AND EXTREMES: IDENTIFIED ONLY
+
+Repeated business records beyond first: 25,904; all records in repeated groups: 50,404.
+
+Invoices affected: 4,944; customers affected: 1,889.
+
+Amount on repeats beyond first: 364,012.000 (2.105% of identified spending).
+
+This measures repeated-line exposure, not proven overstatement; legitimate repeated items are possible.
+
+Examples of repeated business records, including distinct source row IDs:
+
+       source_sheet  source_row_id InvoiceNo StockCode                        Description  Quantity         InvoiceDate  UnitPrice CustomerID         Country
+326  Year 2009-2010            364    489517     21913     VINTAGE SEASIDE JIGSAW PUZZLES         1 2009-12-01 11:34:00      3.750      16329  United Kingdom
+327  Year 2009-2010            365    489517     21912           VINTAGE SNAKES & LADDERS         1 2009-12-01 11:34:00      3.750      16329  United Kingdom
+329  Year 2009-2010            367    489517     21821    GLITTER STAR GARLAND WITH BELLS         1 2009-12-01 11:34:00      3.750      16329  United Kingdom
+331  Year 2009-2010            369    489517     22319  HAIRCLIPS FORTIES FABRIC ASSORTED        12 2009-12-01 11:34:00      0.650      16329  United Kingdom
+332  Year 2009-2010            370    489517     22130    PARTY CONE CHRISTMAS DECORATION         6 2009-12-01 11:34:00      0.850      16329  United Kingdom
+335  Year 2009-2010            373    489517     21912           VINTAGE SNAKES & LADDERS         1 2009-12-01 11:34:00      3.750      16329  United Kingdom
+343  Year 2009-2010            381    489517     21491    SET OF THREE VINTAGE GIFT WRAPS         1 2009-12-01 11:34:00      1.950      16329  United Kingdom
+347  Year 2009-2010            385    489517     22130    PARTY CONE CHRISTMAS DECORATION         6 2009-12-01 11:34:00      0.850      16329  United Kingdom
+348  Year 2009-2010            386    489517     22319  HAIRCLIPS FORTIES FABRIC ASSORTED        12 2009-12-01 11:34:00      0.650      16329  United Kingdom
+349  Year 2009-2010            387    489517     21913     VINTAGE SEASIDE JIGSAW PUZZLES         1 2009-12-01 11:34:00      3.750      16329  United Kingdom
+350  Year 2009-2010            388    489517     21821    GLITTER STAR GARLAND WITH BELLS         1 2009-12-01 11:34:00      3.750      16329  United Kingdom
+352  Year 2009-2010            390    489517    84951A    S/4 PISTACHIO LOVEBIRD COASTERS         1 2009-12-01 11:34:00      2.550      16329  United Kingdom
+354  Year 2009-2010            392    489517    84951A    S/4 PISTACHIO LOVEBIRD COASTERS         1 2009-12-01 11:34:00      2.550      16329  United Kingdom
+355  Year 2009-2010            393    489517     21491    SET OF THREE VINTAGE GIFT WRAPS         1 2009-12-01 11:34:00      1.950      16329  United Kingdom
+358  Year 2009-2010            396    489517     21912           VINTAGE SNAKES & LADDERS         1 2009-12-01 11:34:00      3.750      16329  United Kingdom
+575  Year 2009-2010            630    489529     48129                   DOOR MAT TOPIARY         1 2009-12-01 11:51:00      6.750      17984  United Kingdom
+581  Year 2009-2010            636    489529     22028       PENNY FARTHING BIRTHDAY CARD        12 2009-12-01 11:51:00      0.420      17984  United Kingdom
+602  Year 2009-2010            658    489529     22036             DINOSAUR BIRTHDAY CARD        12 2009-12-01 11:51:00      0.420      17984  United Kingdom
+603  Year 2009-2010            659    489529     22028       PENNY FARTHING BIRTHDAY CARD        12 2009-12-01 11:51:00      0.420      17984  United Kingdom
+604  Year 2009-2010            660    489529     22036             DINOSAUR BIRTHDAY CARD        12 2009-12-01 11:51:00      0.420      17984  United Kingdom
+
+Ten largest line records by Quantity; values retained:
+
+        CustomerID InvoiceNo StockCode                         Description  Quantity  UnitPrice  LineAmount         InvoiceDate
+1031418      16446    581483     23843         PAPER CRAFT , LITTLE BIRDIE     80995      2.080 168,469.600 2011-12-09 09:15:00
+567499       12346    541431     23166      MEDIUM CERAMIC TOP STORAGE JAR     74215      1.040  77,183.600 2011-01-18 10:01:00
+87264        13902    497946     37410  BLACK AND WHITE PAISLEY FLOWER MUG     19152      0.100   1,915.200 2010-02-15 11:57:00
+122069       13902    501534     21099         SET/6 STRAWBERRY PAPER CUPS     12960      0.100   1,296.000 2010-03-17 13:09:00
+122071       13902    501534     21091         SET/6 WOODLAND PAPER PLATES     12960      0.100   1,296.000 2010-03-17 13:09:00
+122072       13902    501534     21085           SET/6 WOODLAND PAPER CUPS     12744      0.100   1,274.400 2010-03-17 13:09:00
+993974       13256    578841     84826      ASSTD DESIGN 3D PAPER STICKERS     12540      0.000       0.000 2011-11-25 15:57:00
+122070       13902    501534     21092       SET/6 STRAWBERRY PAPER PLATES     12480      0.100   1,248.000 2010-03-17 13:09:00
+129643       17940    502269     21984     PACK OF 12 PINK PAISLEY TISSUES     10000      0.250   2,500.000 2010-03-23 15:36:00
+129644       17940    502269     21982             PACK OF 12 SUKI TISSUES     10000      0.250   2,500.000 2010-03-23 15:36:00
+
+Ten largest line records by UnitPrice; values retained:
+
+       CustomerID InvoiceNo StockCode                     Description  Quantity  UnitPrice  LineAmount         InvoiceDate
+722751      15098    556444     22502  PICNIC BASKET WICKER 60 PIECES        60    649.500  38,970.000 2011-06-10 15:28:00
+722760      15098    556446     22502  PICNIC BASKET WICKER 60 PIECES         1    649.500     649.500 2011-06-10 15:33:00
+258077      15513    515349     22656    VINTAGE BLUE KITCHEN CABINET         1    295.000     295.000 2010-07-12 10:43:00
+258078      15513    515349     22655     VINTAGE RED KITCHEN CABINET         1    295.000     295.000 2010-07-12 10:43:00
+260063      14895    515602     22656    VINTAGE BLUE KITCHEN CABINET         1    295.000     295.000 2010-07-13 14:15:00
+261647      15259    515811     22656    VINTAGE BLUE KITCHEN CABINET         1    295.000     295.000 2010-07-15 08:46:00
+261777      16054    515827     22656    VINTAGE BLUE KITCHEN CABINET         1    295.000     295.000 2010-07-15 10:20:00
+264699      15151    516164     22655     VINTAGE RED KITCHEN CABINET         1    295.000     295.000 2010-07-18 12:19:00
+264700      15151    516164     22656    VINTAGE BLUE KITCHEN CABINET         1    295.000     295.000 2010-07-18 12:19:00
+268738      13615    516610     22655     VINTAGE RED KITCHEN CABINET         1    295.000     295.000 2010-07-21 14:41:00
+
+Ten largest line records by LineAmount; values retained:
+
+        CustomerID InvoiceNo StockCode                          Description  Quantity  UnitPrice  LineAmount         InvoiceDate
+1031418      16446    581483     23843          PAPER CRAFT , LITTLE BIRDIE     80995      2.080 168,469.600 2011-12-09 09:15:00
+567499       12346    541431     23166       MEDIUM CERAMIC TOP STORAGE JAR     74215      1.040  77,183.600 2011-01-18 10:01:00
+722751       15098    556444     22502       PICNIC BASKET WICKER 60 PIECES        60    649.500  38,970.000 2011-06-10 15:28:00
+416579       15838    530715     84347  ROTATING SILVER ANGELS T-LIGHT HLDR      9360      1.690  15,818.400 2010-11-04 11:36:00
+218974       18008    511465    15044A                   PINK PAPER PARASOL      3500      2.550   8,925.000 2010-06-08 12:59:00
+558790       15749    540815     21108   FAIRY CAKE FLANNEL ASSORTED COLOUR      3114      2.100   6,539.400 2011-01-11 12:55:00
+662713       15749    550461     21108   FAIRY CAKE FLANNEL ASSORTED COLOUR      3114      2.100   6,539.400 2011-04-18 13:20:00
+365874       15838    525968     84347  ROTATING SILVER ANGELS T-LIGHT HLDR      3120      1.660   5,179.200 2010-10-08 10:10:00
+915314       14646    573003     23084                   RABBIT NIGHT LIGHT      2400      2.080   4,992.000 2011-10-27 12:11:00
+558788       15749    540815    85123A   WHITE HANGING HEART T-LIGHT HOLDER      1930      2.550   4,921.500 2011-01-11 12:55:00
+
+Ten largest invoices by observed value:
+
+      CustomerID InvoiceNo     first_timestamp      last_timestamp  order_value  order_quantity  line_records
+25314      16446    581483 2011-12-09 09:15:00 2011-12-09 09:15:00  168,469.600           80995             1
+11         12346    541431 2011-01-18 10:01:00 2011-01-18 10:01:00   77,183.600           74215             1
+11121      14156    493819 2010-01-07 12:34:00 2010-01-07 12:34:00   43,446.800           24730            92
+17567      15098    556444 2011-06-10 15:28:00 2011-06-10 15:28:00   38,970.000              60             1
+31209      17450    524181 2010-09-27 16:59:00 2010-09-27 16:59:00   33,167.800            8820            14
+35602      18102    537659 2010-12-07 16:43:00 2010-12-07 16:43:00   31,770.980            7378            18
+35593      18102    526934 2010-10-14 09:46:00 2010-10-14 09:46:00   26,007.080            5079            15
+31241      17450    567423 2011-09-20 11:05:00 2011-09-20 11:05:00   24,553.440           11160            11
+35569      18102    515944 2010-07-15 15:29:00 2010-07-15 15:29:00   22,863.360            4992            17
+35650      18102    572209 2011-10-21 12:08:00 2011-10-21 12:08:00   22,206.000            1920             7
+
+The cleaned file contains no cancellation/negative-quantity records; it cannot establish whether
+
+large purchases were later returned. Extreme values are observations, not verified errors.
+
+
+IMPLICATIONS AND PLOT INTERPRETATIONS
+
+Customer curves show the typical customer and the high-frequency/high-spending tail without trimming values.
+
+Interval curves describe observed repeaters only; they cannot by themselves determine an outcome window.
+
+Monthly plots help compare seasonal activity; the shaded final month must not be treated as a full-month decline.
+
+A repeat event still needs a decision on distinct invoice versus distinct purchase day, zero-value invoices,
+
+and a consistent date convention. Invoice identity prevents multiple lines from becoming multiple purchases.
+
+Use only information available before a future prediction cutoff. Equal follow-up requires ending eligible
+
+observation periods early enough to observe the chosen outcome horizon before December 9, 2011.
+
+The first observed invoice is not necessarily a customer's first-ever purchase. Comparing seasons and
+
+allowing adequate prior history matter; no observation window, outcome window or dependent variable is finalized.
+
+Identifiable customers remain a selected population, and their recorded histories may still be incomplete.

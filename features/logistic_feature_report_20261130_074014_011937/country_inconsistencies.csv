@@ -1,0 +1,5 @@
+CustomerID,Country,distinct_invoices,records,latest_timestamp,amount
+12417,Belgium,4,94,2011-08-25 10:26:00,1576.44
+12417,Spain,1,22,2011-04-28 13:09:00,352.3
+12429,Austria,1,20,2011-04-26 11:44:00,381.98
+12429,Denmark,1,27,2011-06-20 12:14:00,940.0

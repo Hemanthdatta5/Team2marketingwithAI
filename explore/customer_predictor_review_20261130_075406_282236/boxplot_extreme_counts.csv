@@ -1,0 +1,8 @@
+variable,lower_1.5IQR_fence,upper_1.5IQR_fence,below_fence,above_fence
+recency,-101.5,230.5,0,0
+frequency,-2.0,6.0,0,205
+monetary,-1041.1150000000002,2387.8450000000003,0,243
+average_order_value,-205.08624999999998,784.3904166666666,0,198
+product_variety,-49.5,114.5,0,195
+customer_tenure,-420.0,1188.0,0,0
+frequency_change,-4.0,4.0,18,20

@@ -1,0 +1,9 @@
+variable,definition,purchase_history
+recency,Calendar days from latest qualifying observation purchase date to 2011-09-01,2011-03-01 to 2011-08-31
+frequency,Count of distinct qualifying invoice numbers,2011-03-01 to 2011-08-31
+monetary,"Sum of qualifying invoice totals, retaining all invoice lines",2011-03-01 to 2011-08-31
+average_order_value,monetary / frequency,2011-03-01 to 2011-08-31
+product_variety,Distinct StockCodes on qualifying invoices with possible_non_merchandise=False,2011-03-01 to 2011-08-31
+customer_tenure,Calendar days from first observed qualifying historical purchase to 2011-09-01,2009-12-01 to 2011-08-31
+frequency_change,Distinct qualifying invoices June-August minus March-May,2011-03-01 to 2011-08-31
+country,Most distinct qualifying invoices; ties use latest qualifying invoice; unresolved ties stay blank,2011-03-01 to 2011-08-31

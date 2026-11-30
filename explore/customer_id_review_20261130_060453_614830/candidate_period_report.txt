@@ -1,0 +1,223 @@
+CANDIDATE OBSERVATION AND OUTCOME PERIODS — PROVISIONAL
+
+Qualifying identified positive-value invoices: 36,587; customers: 5,851.
+
+Distinct invoices; earliest invoice timestamp; positive total value, including free lines;
+
+same-day distinct invoices, repeated business lines and extremes retained. Source data unchanged.
+
+History is measured in calendar months; outcomes in elapsed calendar days.
+
+A cutoff is midnight on the first outcome day. History is [start, cutoff); outcome is
+
+[cutoff, cutoff + horizon days). Tables show inclusive calendar dates, ending the day before each boundary.
+
+Available first calendar date: 2009-12-01; recorded endpoint: 2011-12-09 12:50:00.
+
+Complete-day outcome windows must end before 2011-12-09.
+
+Completeness here means within the recorded calendar span; it does not prove source capture is exhaustive.
+
+
+ALL VALID CANDIDATES (counts refer only to customers eligible in that history window)
+
+    history_months  horizon_days observation_start observation_end outcome_start outcome_end  eligible_customers  repeat_customers  repeat_pct  no_observed_repeat  no_observed_repeat_pct
+0                6            30        2009-12-01      2010-05-31    2010-06-01  2010-06-30                2684               767      28.577                1917                  71.423
+1                6            60        2009-12-01      2010-05-31    2010-06-01  2010-07-30                2684              1115      41.542                1569                  58.458
+2                6            90        2009-12-01      2010-05-31    2010-06-01  2010-08-29                2684              1333      49.665                1351                  50.335
+3                6            30        2010-01-01      2010-06-30    2010-07-01  2010-07-30                2737               720      26.306                2017                  73.694
+4                6            60        2010-01-01      2010-06-30    2010-07-01  2010-08-29                2737              1087      39.715                1650                  60.285
+5                6            90        2010-01-01      2010-06-30    2010-07-01  2010-09-28                2737              1393      50.895                1344                  49.105
+6                6            30        2010-02-01      2010-07-31    2010-08-01  2010-08-30                2823               703      24.903                2120                  75.097
+7                6            60        2010-02-01      2010-07-31    2010-08-01  2010-09-29                2823              1210      42.862                1613                  57.138
+8                6            90        2010-02-01      2010-07-31    2010-08-01  2010-10-29                2823              1609      56.996                1214                  43.004
+9                6            30        2010-03-01      2010-08-31    2010-09-01  2010-09-30                2859               844      29.521                2015                  70.479
+10               6            60        2010-03-01      2010-08-31    2010-09-01  2010-10-30                2859              1421      49.703                1438                  50.297
+11               6            90        2010-03-01      2010-08-31    2010-09-01  2010-11-29                2859              1765      61.735                1094                  38.265
+12               6            30        2010-04-01      2010-09-30    2010-10-01  2010-10-30                2911               978      33.597                1933                  66.403
+13               6            60        2010-04-01      2010-09-30    2010-10-01  2010-11-29                2911              1542      52.971                1369                  47.029
+14               6            90        2010-04-01      2010-09-30    2010-10-01  2010-12-29                2911              1686      57.918                1225                  42.082
+15               6            30        2010-05-01      2010-10-31    2010-11-01  2010-11-30                3208              1167      36.378                2041                  63.622
+16               6            60        2010-05-01      2010-10-31    2010-11-01  2010-12-30                3208              1426      44.451                1782                  55.549
+17               6            90        2010-05-01      2010-10-31    2010-11-01  2011-01-29                3208              1579      49.221                1629                  50.779
+18               6            30        2010-06-01      2010-11-30    2010-12-01  2010-12-30                3482               770      22.114                2712                  77.886
+19               6            60        2010-06-01      2010-11-30    2010-12-01  2011-01-29                3482              1072      30.787                2410                  69.213
+20               6            90        2010-06-01      2010-11-30    2010-12-01  2011-02-28                3482              1322      37.967                2160                  62.033
+21              12            30        2009-12-01      2010-11-30    2010-12-01  2010-12-30                4239               807      19.038                3432                  80.962
+22              12            60        2009-12-01      2010-11-30    2010-12-01  2011-01-29                4239              1129      26.634                3110                  73.366
+23              12            90        2009-12-01      2010-11-30    2010-12-01  2011-02-28                4239              1407      33.192                2832                  66.808
+24               6            30        2010-07-01      2010-12-31    2011-01-01  2011-01-30                3415               607      17.775                2808                  82.225
+25               6            60        2010-07-01      2010-12-31    2011-01-01  2011-03-01                3415               991      29.019                2424                  70.981
+26               6            90        2010-07-01      2010-12-31    2011-01-01  2011-03-31                3415              1286      37.657                2129                  62.343
+27              12            30        2010-01-01      2010-12-31    2011-01-01  2011-01-30                4205               634      15.077                3571                  84.923
+28              12            60        2010-01-01      2010-12-31    2011-01-01  2011-03-01                4205              1054      25.065                3151                  74.935
+29              12            90        2010-01-01      2010-12-31    2011-01-01  2011-03-31                4205              1390      33.056                2815                  66.944
+30               6            30        2010-08-01      2011-01-31    2011-02-01  2011-03-02                3375               637      18.874                2738                  81.126
+31               6            60        2010-08-01      2011-01-31    2011-02-01  2011-04-01                3375              1067      31.615                2308                  68.385
+32               6            90        2010-08-01      2011-01-31    2011-02-01  2011-05-01                3375              1334      39.526                2041                  60.474
+33              12            30        2010-02-01      2011-01-31    2011-02-01  2011-03-02                4221               676      16.015                3545                  83.985
+34              12            60        2010-02-01      2011-01-31    2011-02-01  2011-04-01                4221              1150      27.245                3071                  72.755
+35              12            90        2010-02-01      2011-01-31    2011-02-01  2011-05-01                4221              1459      34.565                2762                  65.435
+36               6            30        2010-09-01      2011-02-28    2011-03-01  2011-03-30                3348               699      20.878                2649                  79.122
+37               6            60        2010-09-01      2011-02-28    2011-03-01  2011-04-29                3348              1115      33.303                2233                  66.697
+38               6            90        2010-09-01      2011-02-28    2011-03-01  2011-05-29                3348              1414      42.234                1934                  57.766
+39              12            30        2010-03-01      2011-02-28    2011-03-01  2011-03-30                4260               755      17.723                3505                  82.277
+40              12            60        2010-03-01      2011-02-28    2011-03-01  2011-04-29                4260              1230      28.873                3030                  71.127
+41              12            90        2010-03-01      2011-02-28    2011-03-01  2011-05-29                4260              1570      36.854                2690                  63.146
+42               6            30        2010-10-01      2011-03-31    2011-04-01  2011-04-30                3316               662      19.964                2654                  80.036
+43               6            60        2010-10-01      2011-03-31    2011-04-01  2011-05-30                3316              1156      34.861                2160                  65.139
+44               6            90        2010-10-01      2011-03-31    2011-04-01  2011-06-29                3316              1449      43.697                1867                  56.303
+45              12            30        2010-04-01      2011-03-31    2011-04-01  2011-04-30                4317               738      17.095                3579                  82.905
+46              12            60        2010-04-01      2011-03-31    2011-04-01  2011-05-30                4317              1292      29.928                3025                  70.072
+47              12            90        2010-04-01      2011-03-31    2011-04-01  2011-06-29                4317              1629      37.735                2688                  62.265
+48               6            30        2010-11-01      2011-04-30    2011-05-01  2011-05-30                3057               813      26.595                2244                  73.405
+49               6            60        2010-11-01      2011-04-30    2011-05-01  2011-06-29                3057              1223      40.007                1834                  59.993
+50               6            90        2010-11-01      2011-04-30    2011-05-01  2011-07-29                3057              1460      47.759                1597                  52.241
+51              12            30        2010-05-01      2011-04-30    2011-05-01  2011-05-30                4318               901      20.866                3417                  79.134
+52              12            60        2010-05-01      2011-04-30    2011-05-01  2011-06-29                4318              1379      31.936                2939                  68.064
+53              12            90        2010-05-01      2011-04-30    2011-05-01  2011-07-29                4318              1670      38.675                2648                  61.325
+54               6            30        2010-12-01      2011-05-31    2011-06-01  2011-06-30                2714               748      27.561                1966                  72.439
+55               6            60        2010-12-01      2011-05-31    2011-06-01  2011-07-30                2714              1133      41.746                1581                  58.254
+56               6            90        2010-12-01      2011-05-31    2011-06-01  2011-08-29                2714              1337      49.263                1377                  50.737
+57              12            30        2010-06-01      2011-05-31    2011-06-01  2011-06-30                4322               868      20.083                3454                  79.917
+58              12            60        2010-06-01      2011-05-31    2011-06-01  2011-07-30                4322              1328      30.727                2994                  69.273
+59              12            90        2010-06-01      2011-05-31    2011-06-01  2011-08-29                4322              1584      36.650                2738                  63.350
+60               6            30        2011-01-01      2011-06-30    2011-07-01  2011-07-30                2720               717      26.360                2003                  73.640
+61               6            60        2011-01-01      2011-06-30    2011-07-01  2011-08-29                2720              1080      39.706                1640                  60.294
+62               6            90        2011-01-01      2011-06-30    2011-07-01  2011-09-28                2720              1405      51.654                1315                  48.346
+63              12            30        2010-07-01      2011-06-30    2011-07-01  2011-07-30                4312               809      18.762                3503                  81.238
+64              12            60        2010-07-01      2011-06-30    2011-07-01  2011-08-29                4312              1237      28.687                3075                  71.313
+65              12            90        2010-07-01      2011-06-30    2011-07-01  2011-09-28                4312              1665      38.613                2647                  61.387
+66               6            30        2011-02-01      2011-07-31    2011-08-01  2011-08-30                2776               716      25.793                2060                  74.207
+67               6            60        2011-02-01      2011-07-31    2011-08-01  2011-09-29                2776              1223      44.056                1553                  55.944
+68               6            90        2011-02-01      2011-07-31    2011-08-01  2011-10-29                2776              1542      55.548                1234                  44.452
+69              12            30        2010-08-01      2011-07-31    2011-08-01  2011-08-30                4325               795      18.382                3530                  81.618
+70              12            60        2010-08-01      2011-07-31    2011-08-01  2011-09-29                4325              1420      32.832                2905                  67.168
+71              12            90        2010-08-01      2011-07-31    2011-08-01  2011-10-29                4325              1865      43.121                2460                  56.879
+72               6            30        2011-03-01      2011-08-31    2011-09-01  2011-09-30                2807               909      32.383                1898                  67.617
+73               6            60        2011-03-01      2011-08-31    2011-09-01  2011-10-30                2807              1361      48.486                1446                  51.514
+74               6            90        2011-03-01      2011-08-31    2011-09-01  2011-11-29                2807              1693      60.314                1114                  39.686
+75              12            30        2010-09-01      2011-08-31    2011-09-01  2011-09-30                4323              1043      24.127                3280                  75.873
+76              12            60        2010-09-01      2011-08-31    2011-09-01  2011-10-30                4323              1643      38.006                2680                  61.994
+77              12            90        2010-09-01      2011-08-31    2011-09-01  2011-11-29                4323              2142      49.549                2181                  50.451
+78               6            30        2011-04-01      2011-09-30    2011-10-01  2011-10-30                2933               902      30.753                2031                  69.247
+79               6            60        2011-04-01      2011-09-30    2011-10-01  2011-11-29                2933              1541      52.540                1392                  47.460
+80              12            30        2010-10-01      2011-09-30    2011-10-01  2011-10-30                4363              1048      24.020                3315                  75.980
+81              12            60        2010-10-01      2011-09-30    2011-10-01  2011-11-29                4363              1871      42.883                2492                  57.117
+82               6            30        2011-05-01      2011-10-31    2011-11-01  2011-11-30                3201              1224      38.238                1977                  61.762
+83              12            30        2010-11-01      2011-10-31    2011-11-01  2011-11-30                4342              1396      32.151                2946                  67.849
+
+Excluded horizon combinations, not counted as nonrepeaters:
+
+       cutoff  history_months  horizon_days                       reason
+0  2011-10-01               6            90  Incomplete future follow-up
+1  2011-10-01              12            90  Incomplete future follow-up
+2  2011-11-01               6            60  Incomplete future follow-up
+3  2011-11-01               6            90  Incomplete future follow-up
+4  2011-11-01              12            60  Incomplete future follow-up
+5  2011-11-01              12            90  Incomplete future follow-up
+
+
+MATCHED-CUTOFF COMPARISONS
+
+All 6 history/horizon combinations share 10 monthly cutoffs: 2010-12-01 through 2011-09-01.
+
+                             cutoffs  min_eligible  max_eligible  min_repeat_pct  max_repeat_pct
+history_months horizon_days                                                                     
+6              30                 10          2714          3482          17.775          32.383
+               60                 10          2714          3482          29.019          48.486
+               90                 10          2714          3482          37.657          60.314
+12             30                 10          4205          4325          15.077          24.127
+               60                 10          4205          4325          25.065          38.006
+               90                 10          4205          4325          33.056          49.549
+
+12 versus 6 months at the same cutoff and 90-day horizon:
+
+            eligible_customers_6m  eligible_customers_12m  repeat_pct_6m  repeat_pct_12m  additional_customers_12m  repeat_gap_12m_minus_6m_pp
+cutoff                                                                                                                                        
+2010-12-01              3,482.000               4,239.000         37.967          33.192                   757.000                      -4.775
+2011-01-01              3,415.000               4,205.000         37.657          33.056                   790.000                      -4.602
+2011-02-01              3,375.000               4,221.000         39.526          34.565                   846.000                      -4.961
+2011-03-01              3,348.000               4,260.000         42.234          36.854                   912.000                      -5.380
+2011-04-01              3,316.000               4,317.000         43.697          37.735                 1,001.000                      -5.963
+2011-05-01              3,057.000               4,318.000         47.759          38.675                 1,261.000                      -9.084
+2011-06-01              2,714.000               4,322.000         49.263          36.650                 1,608.000                     -12.613
+2011-07-01              2,720.000               4,312.000         51.654          38.613                 1,592.000                     -13.041
+2011-08-01              2,776.000               4,325.000         55.548          43.121                 1,549.000                     -12.426
+2011-09-01              2,807.000               4,323.000         60.314          49.549                 1,516.000                     -10.765
+
+Longer history admits customers with older purchases, changing the eligible population, not merely
+
+the amount of history available. Horizon comparisons at a fixed history/cutoff use the same customers.
+
+Cutoffs overlap and customers recur: these descriptive comparisons are not independent replications.
+
+Monthly cutoff differences combine seasonal activity, cohort composition and temporal changes;
+
+they cannot isolate a causal seasonal effect. Late 2011 comparisons use only fully observed horizons.
+
+
+CHRONOLOGICAL VALIDATION FEASIBILITY
+
+                         role  history_months  horizon_days observation_start observation_end outcome_start outcome_end  eligible_customers  repeat_pct
+0   Earlier training snapshot               6            30        2010-12-01      2011-05-31    2011-06-01  2011-06-30                2714      27.561
+1      Later testing snapshot               6            30        2011-03-01      2011-08-31    2011-09-01  2011-09-30                2807      32.383
+2   Earlier training snapshot               6            60        2010-12-01      2011-05-31    2011-06-01  2011-07-30                2714      41.746
+3      Later testing snapshot               6            60        2011-03-01      2011-08-31    2011-09-01  2011-10-30                2807      48.486
+4   Earlier training snapshot               6            90        2010-12-01      2011-05-31    2011-06-01  2011-08-29                2714      49.263
+5      Later testing snapshot               6            90        2011-03-01      2011-08-31    2011-09-01  2011-11-29                2807      60.314
+6   Earlier training snapshot              12            30        2010-06-01      2011-05-31    2011-06-01  2011-06-30                4322      20.083
+7      Later testing snapshot              12            30        2010-09-01      2011-08-31    2011-09-01  2011-09-30                4323      24.127
+8   Earlier training snapshot              12            60        2010-06-01      2011-05-31    2011-06-01  2011-07-30                4322      30.727
+9      Later testing snapshot              12            60        2010-09-01      2011-08-31    2011-09-01  2011-10-30                4323      38.006
+10  Earlier training snapshot              12            90        2010-06-01      2011-05-31    2011-06-01  2011-08-29                4322      36.650
+11     Later testing snapshot              12            90        2010-09-01      2011-08-31    2011-09-01  2011-11-29                4323      49.549
+
+At these illustrative cutoffs, even the 90-day training labels end August 29, 2011,
+
+before the September 1 test cutoff; the 90-day test outcome ends November 29, 2011.
+
+Both 6- and 12-month histories are available. No model or validation split has been fitted/finalized.
+
+Earliest feasible monthly training snapshot: June 2010 for 6-month history; December 2010 for 12-month history.
+
+Six months therefore allows more earlier validation snapshots; 12 months leaves fewer temporal comparisons.
+
+Customers can recur across snapshots, and history windows can overlap. This can represent forecasting
+
+existing customers later, but it is not an independent test on new customers. Do not use customer ID as
+
+a predictor, and acknowledge dependence if snapshots are pooled. A disjoint-customer test asks a different question.
+
+All predictors would need to use data available before their cutoff; tuning must precede the final test.
+
+Training outcomes must finish by the test cutoff. Adjacent monthly cutoffs fail that rule for 60/90-day labels.
+
+
+PROVISIONAL RECOMMENDATION AND TRADE-OFFS
+
+Use 6-month history with a 90-day outcome as a leading exploratory design, with 60 days as
+
+a shorter-cycle sensitivity comparison and 12-month history as a broader-coverage comparison.
+
+Six months focuses on recently active customers and permits more historical validation snapshots.
+
+Twelve months captures annual/less frequent buyers and spans more seasons but changes the target population.
+
+Ninety days allows more delayed purchases and supports a quarterly marketing question; 60 days offers
+
+faster feedback. This marketing cadence is a proposed use case, not a documented business requirement.
+
+Thirty days suits immediate-response campaigns but classifies slower returners as nonrepeaters for that horizon.
+
+Do not select solely for class balance: check coverage, the intended marketing decision and stability across cutoffs.
+
+June 1 training and September 1 testing are feasible illustrations. The autumn test coincides with higher
+
+activity, so it tests a seasonal shift and cannot establish year-round performance on its own.
+
+Within each horizon, no observed purchase means none recorded during that finite window, not permanent churn.
+
+These aggregate comparisons do not establish predictive performance. No dependent variable, model-ready
+
+customer table, observation/outcome period or train/test split has been finalized or saved.

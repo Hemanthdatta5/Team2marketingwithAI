@@ -1,0 +1,37 @@
+CUSTOMER OUTCOME CONSTRUCTION
+Source: online_retail_II_clean.csv; full imported line count: 1,032,883; extra CSV quoting layer: True
+Method: model/logistic_methodology.md; only CustomerID and repeat_purchase saved.
+Distinct invoices; earliest invoice timestamp; identifiable owner; strictly positive invoice total.
+Free lines inside positive invoices, distinct same-day invoices, repeats and extreme values retained.
+Multiple-customer invoices: 0; mixed present/missing-ID invoices: 0.
+Qualifying identified invoices across full dataset: 36,587.
+Identified zero-value invoices excluded as events: 5.
+Identified negative-value invoices excluded as events: 0.
+Observation: [2011-03-01 00:00:00, 2011-09-01 00:00:00).
+Outcome: [2011-09-01 00:00:00, 2011-11-30 00:00:00), exactly 90 days.
+Qualifying observation invoices: 7,970; outcome invoices: 6,185 (all identifiable customers).
+Overlapping observation/outcome invoices: 0; time periods do not overlap.
+Source date coverage: 2009-12-01 07:45:00 to 2011-12-09 12:50:00; selected follow-up is within coverage.
+Total eligible customers: 2,807
+
+OUTCOME DISTRIBUTION
+                 customers  percentage
+repeat_purchase                       
+0                     1114       39.69
+1                     1693       60.31
+
+MISSING VALUES
+CustomerID         0
+repeat_purchase    0
+Duplicate Customer IDs: 0; one row per eligible customer.
+
+COMPARISON WITH EXISTING EXPLORATION
+                     expected_exploration  constructed  difference
+Eligible customers                   2807         2807           0
+repeat_purchase = 1                  1693         1693           0
+repeat_purchase = 0                  1114         1114           0
+Exact agreement with exploratory counts; no discrepancies found.
+CustomerID is a pandas string and is exported unchanged. CSV has no datatype metadata:
+reload with pd.read_csv("logistic_customer_outcomes.csv", dtype={"CustomerID": "string"}).
+repeat_purchase = 0 means no observed qualifying purchase in this finite outcome window, not permanent churn.
+No independent variables, earlier snapshot, or regression models were created.

@@ -1,0 +1,315 @@
+CUSTOMER PREDICTOR EXPLORATION — UNADJUSTED DESCRIPTIVE RELATIONSHIPS
+
+Customers: 2,807; duplicates: 0.
+
+                     missing
+CustomerID                 0
+repeat_purchase            0
+recency                    0
+frequency                  0
+monetary                   0
+average_order_value        0
+product_variety            0
+customer_tenure            0
+frequency_change           0
+country                    0
+
+Overall observed repeat-purchase rate: 60.31%.
+
+
+NUMERICAL DISTRIBUTIONS (sample SD and pandas adjusted Fisher-Pearson skewness)
+
+                        count      mean       std     min     1%      5%     25%     50%       75%       90%       95%        99%         max  skewness
+recency             2,807.000    68.317    51.999   1.000  1.000   7.000  23.000  56.000   106.000   153.000   167.000    181.940     184.000     0.586
+frequency           2,807.000     2.839     4.126   1.000  1.000   1.000   1.000   2.000     3.000     5.000     8.000     17.940      82.000     8.451
+monetary            2,807.000 1,263.333 4,431.997   2.900 39.127 101.115 244.745 481.460 1,101.985 2,189.100 3,505.977 11,853.666 117,493.770    15.196
+average_order_value 2,807.000   383.467   653.054   2.900 31.281  84.573 165.968 286.797   413.337   664.108   913.778  2,183.437  21,535.900    17.619
+product_variety     2,807.000    42.345    55.342   1.000  1.000   3.000  12.000  26.000    53.000    95.000   131.400    234.880   1,030.000     6.219
+customer_tenure     2,807.000   398.651   207.450   1.000  9.060  41.000 183.000 463.000   585.000   633.000   637.000    639.000     639.000    -0.452
+frequency_change    2,807.000    -0.005     1.598 -12.000 -4.000  -2.000  -1.000   0.000     1.000     2.000     2.000      4.000       8.000    -0.148
+
+
+NUMERICAL CHARACTERISTICS BY OUTCOME
+
+                recency                      frequency                    monetary                             average_order_value                         product_variety                      customer_tenure                         frequency_change                    
+                  count   mean median    std     count  mean median   std    count      mean  median       std               count    mean  median     std           count   mean median    std           count    mean  median     std            count   mean median   std
+repeat_purchase                                                                                                                                                                                                                                                             
+0                  1114 86.052 83.000 53.871      1114 1.588  1.000 1.087     1114   561.490 312.075 1,506.397                1114 355.475 236.920 856.835            1114 25.469 18.000 27.327            1114 352.749 378.000 207.380             1114 -0.100  0.000 1.286
+1                  1693 56.647 42.000 47.241      1693 3.663  2.000 5.074     1693 1,725.148 726.490 5,526.728                1693 401.886 304.300 472.735            1693 53.449 36.000 65.400            1693 428.854 507.000 201.941             1693  0.057  0.000 1.771
+
+
+EXTREME OBSERVATIONS
+
+              variable  lower_1.5IQR_fence  upper_1.5IQR_fence  below_fence  above_fence
+0              recency            -101.500             230.500            0            0
+1            frequency              -2.000               6.000            0          205
+2             monetary          -1,041.115           2,387.845            0          243
+3  average_order_value            -205.086             784.390            0          198
+4      product_variety             -49.500             114.500            0          195
+5      customer_tenure            -420.000           1,188.000            0            0
+6     frequency_change              -4.000               4.000           18           20
+
+Boxplot fences are descriptive flags, not evidence of errors or instructions to remove customers.
+
+Largest five values of frequency:
+
+     CustomerID  frequency  repeat_purchase
+208       12748         82                1
+1244      14911         80                1
+2604      17841         56                1
+361       13089         45                1
+305       12971         44                1
+
+Largest five values of monetary:
+
+     CustomerID    monetary  repeat_purchase
+1115      14646 117,493.770                1
+2718      18102  92,167.140                1
+35        12415  75,883.110                1
+2421      17450  62,677.700                1
+874       14156  58,304.450                1
+
+Largest five values of average_order_value:
+
+     CustomerID  average_order_value  repeat_purchase
+1637      15749           21,535.900                0
+1336      15098           13,305.500                0
+120       12590            9,139.660                0
+35        12415            8,431.457                1
+31        12409            6,207.080                1
+
+Largest five values of product_variety:
+
+     CustomerID  product_variety  repeat_purchase
+1244      14911             1030                1
+2604      17841              906                1
+208       12748              747                1
+947       14298              543                1
+1095      14606              532                1
+
+
+OBSERVED REPEAT PURCHASE BY recency RANGE
+
+         customers  repeat_customers  repeat_pct
+recency                                         
+1–30           910               682      74.945
+31–60          570               373      65.439
+61–90          439               251      57.175
+91–120         372               193      51.882
+121–150        227                88      38.767
+151–184        289               106      36.678
+
+
+OBSERVED REPEAT PURCHASE BY frequency RANGE
+
+           customers  repeat_customers  repeat_pct
+frequency                                         
+1               1281               556      43.404
+2                605               360      59.504
+3                316               236      74.684
+4–5              325               274      84.308
+6–10             192               180      93.750
+11+               88                87      98.864
+
+
+OBSERVED REPEAT PURCHASE BY monetary RANGE
+
+             customers  repeat_customers  repeat_pct
+monetary                                            
+(0,250]            719               282      39.221
+(250,500]          711               369      51.899
+(500,1000]         597               390      65.327
+(1000,2500]        552               445      80.616
+(2500,5000]        142               126      88.732
+>5000               86                81      94.186
+
+
+OBSERVED REPEAT PURCHASE BY average_order_value RANGE
+
+                     customers  repeat_customers  repeat_pct
+average_order_value                                         
+(0,100]                    200                72      36.000
+(100,200]                  739               399      53.992
+(200,300]                  552               346      62.681
+(300,500]                  825               541      65.576
+(500,1000]                 371               255      68.733
+>1000                      120                80      66.667
+
+
+OBSERVED REPEAT PURCHASE BY product_variety RANGE
+
+                 customers  repeat_customers  repeat_pct
+product_variety                                         
+1–10                   591               234      39.594
+11–25                  781               404      51.729
+26–50                  684               441      64.474
+51–100                 489               380      77.710
+101–200                216               191      88.426
+201+                    46                43      93.478
+
+
+OBSERVED REPEAT PURCHASE BY customer_tenure RANGE
+
+                 customers  repeat_customers  repeat_pct
+customer_tenure                                         
+1–30                   102                53      51.961
+31–90                  205               104      50.732
+91–184                 404               173      42.822
+185–365                434               270      62.212
+366–550                725               414      57.103
+551–639                937               679      72.465
+
+
+OBSERVED REPEAT PURCHASE BY frequency_change RANGE
+
+                  customers  repeat_customers  repeat_pct
+frequency_change                                         
+≤−3                     107                90      84.112
+−2 to −1               1101               579      52.589
+0                       454               318      70.044
++1                      782               431      55.115
++2 to +3                318               234      73.585
+≥+4                      45                41      91.111
+
+
+PURCHASING ACTIVITY CHANGE
+
+            customers  repeat_customers  repeat_pct
+activity                                           
+Declining        1208               669      55.381
+Stable            454               318      70.044
+Increasing       1145               706      61.659
+
+History split: tenure >184 days means first observed before March 1; tenure <=184 means first observed within the observation period.
+
+                                             customers  repeat_customers  repeat_pct
+history_group                    activity                                           
+First observed March–August 2011 Declining         282                99      35.106
+                                 Increasing        357               192      53.782
+                                 Stable             72                39      54.167
+First observed before March 2011 Declining         926               570      61.555
+                                 Increasing        788               514      65.228
+                                 Stable            382               279      73.037
+
+
+PEARSON CORRELATIONS
+
+                     recency  frequency  monetary  average_order_value  product_variety  customer_tenure  frequency_change
+recency                1.000     -0.345    -0.176               -0.044           -0.306           -0.042            -0.484
+frequency             -0.345      1.000     0.546                0.065            0.673            0.199             0.018
+monetary              -0.176      0.546     1.000                0.479            0.416            0.117             0.059
+average_order_value   -0.044      0.065     0.479                1.000            0.174            0.030             0.037
+product_variety       -0.306      0.673     0.416                0.174            1.000            0.158             0.070
+customer_tenure       -0.042      0.199     0.117                0.030            0.158            1.000            -0.104
+frequency_change      -0.484      0.018     0.059                0.037            0.070           -0.104             1.000
+
+
+SPEARMAN CORRELATIONS (average ranks for ties)
+
+                     recency  frequency  monetary  average_order_value  product_variety  customer_tenure  frequency_change
+recency                1.000     -0.563    -0.469               -0.146           -0.384           -0.066            -0.556
+frequency             -0.563      1.000     0.737                0.137            0.588            0.284             0.028
+monetary              -0.469      0.737     1.000                0.738            0.706            0.271             0.036
+average_order_value   -0.146      0.137     0.738                1.000            0.453            0.137             0.031
+product_variety       -0.384      0.588     0.706                0.453            1.000            0.185             0.050
+customer_tenure       -0.066      0.284     0.271                0.137            0.185            1.000            -0.108
+frequency_change      -0.556      0.028     0.036                0.031            0.050           -0.108             1.000
+
+Largest absolute Spearman correlations:
+
+             variable_1           variable_2  pearson  spearman
+11             monetary  average_order_value    0.479     0.738
+6             frequency             monetary    0.546     0.737
+12             monetary      product_variety    0.416     0.706
+8             frequency      product_variety    0.673     0.588
+0               recency            frequency   -0.345    -0.563
+5               recency     frequency_change   -0.484    -0.556
+1               recency             monetary   -0.176    -0.469
+15  average_order_value      product_variety    0.174     0.453
+
+Maximum absolute monetary - frequency * average_order_value: 1.45519152284e-11.
+
+
+INDIVIDUAL COUNTRY COUNTS AND OUTCOMES
+
+                    customers  repeat_customers  no_repeat_customers  repeat_pct  sparse_n_below_20  single_outcome_category
+country                                                                                                                     
+United Kingdom           2535              1517                 1018      59.842              False                    False
+Germany                    63                45                   18      71.429              False                    False
+France                     55                41                   14      74.545              False                    False
+Belgium                    20                15                    5      75.000              False                    False
+Spain                      19                13                    6      68.421               True                    False
+Switzerland                13                 8                    5      61.538               True                    False
+Portugal                    9                 4                    5      44.444               True                    False
+Sweden                      7                 4                    3      57.143               True                    False
+Channel Islands             7                 4                    3      57.143               True                    False
+Netherlands                 7                 5                    2      71.429               True                    False
+Austria                     7                 2                    5      28.571               True                    False
+Australia                   6                 5                    1      83.333               True                    False
+Finland                     6                 4                    2      66.667               True                    False
+Poland                      6                 3                    3      50.000               True                    False
+Japan                       6                 2                    4      33.333               True                    False
+Denmark                     6                 5                    1      83.333               True                    False
+Norway                      5                 5                    0     100.000               True                     True
+Italy                       5                 4                    1      80.000               True                    False
+Unspecified                 4                 0                    4       0.000               True                     True
+EIRE                        3                 2                    1      66.667               True                    False
+Canada                      3                 0                    3       0.000               True                     True
+Malta                       2                 1                    1      50.000               True                    False
+Israel                      2                 0                    2       0.000               True                     True
+Greece                      2                 0                    2       0.000               True                     True
+Cyprus                      2                 2                    0     100.000               True                     True
+Bahrain                     2                 0                    2       0.000               True                     True
+European Community          1                 0                    1       0.000               True                     True
+Singapore                   1                 1                    0     100.000               True                     True
+Brazil                      1                 0                    1       0.000               True                     True
+USA                         1                 0                    1       0.000               True                     True
+Iceland                     1                 1                    0     100.000               True                     True
+
+Sparse means n<20 as a descriptive review flag, not a finalized modeling rule.
+
+
+DESCRIPTIVE MARKET GROUPS — NOT SAVED INTO THE FEATURE DATASET
+
+                    customers  repeat_customers  repeat_pct
+descriptive_market                                         
+Known non-UK              268               176      65.672
+United Kingdom           2535              1517      59.842
+Unspecified                 4                 0       0.000
+
+
+INTERPRETATION AND SPECIFICATION CONSIDERATIONS
+
+Histograms and boxplots use all observations. Supplemental logarithmic display axes change only the plots, not feature values.
+
+Positive spending/count predictors have long tails; compare medians, high percentiles and ranks rather than relying on means alone.
+
+The binned rate curves may reveal plateaus, reversals or thresholds. They do not establish linearity or nonlinearity on the log-odds scale;
+
+curvature in probability can occur even with a linear logit. Ranges are descriptive choices and sparse bins have unstable rates.
+
+Activity change partly reflects recency and purchase frequency. Customers first observed late in the observation period have less
+
+opportunity to purchase in March–May, so increasing activity is not necessarily acceleration in an established relationship.
+
+The history strata describe first observed purchases, not verified acquisition dates; this is not a formal interaction test.
+
+monetary = frequency * average_order_value creates deterministic redundancy. This is not automatically exact linear collinearity
+
+among raw main-effect columns, but all three carry linked information. If all three were logged later, their logs would be exactly
+
+linearly dependent. No such transformations are performed here. Product variety may overlap strongly with frequency and monetary.
+
+Pearson correlations can be driven by extremes; Spearman assesses ranked monotonic association. Pairwise correlations alone
+
+do not settle conditional redundancy or dictate which variables belong in a model.
+
+Countries with fewer than 20 customers: 27 of 31; countries with only one observed outcome class: 12.
+
+Sparse country indicators may give imprecise estimates or separation when a category has only one outcome class.
+
+Unspecified is an unknown geographic market, not a known non-UK market. The three-market comparison is descriptive only.
+
+Every relationship reported is unadjusted. Associations can weaken, reverse or disappear after controlling for other predictors.
+
+These results identify questions for specification; they neither select predictors/interactions nor establish causal effects or predictive performance.

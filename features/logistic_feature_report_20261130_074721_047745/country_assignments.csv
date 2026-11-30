@@ -1,0 +1,3 @@
+CustomerID,original_country_evidence,assigned_country,justification
+12417,"Belgium: 4 invoices, latest 2011-08-25 10:26:00; Spain: 1 invoices, latest 2011-04-28 13:09:00",Belgium,Greatest number of distinct qualifying invoices
+12429,"Austria: 1 invoices, latest 2011-04-26 11:44:00; Denmark: 1 invoices, latest 2011-06-20 12:14:00",Denmark,Invoice counts tied; most recent qualifying invoice among tied countries

@@ -1,0 +1,112 @@
+CUSTOMER FEATURE CONSTRUCTION
+
+           variable                                                                     definition         purchase_history
+            recency   Calendar days from latest qualifying observation purchase date to 2011-09-01 2011-03-01 to 2011-08-31
+          frequency                                   Count of distinct qualifying invoice numbers 2011-03-01 to 2011-08-31
+           monetary                  Sum of qualifying invoice totals, retaining all invoice lines 2011-03-01 to 2011-08-31
+average_order_value                                                           monetary / frequency 2011-03-01 to 2011-08-31
+    product_variety Distinct StockCodes on qualifying invoices with possible_non_merchandise=False 2011-03-01 to 2011-08-31
+    customer_tenure Calendar days from first observed qualifying historical purchase to 2011-09-01 2009-12-01 to 2011-08-31
+   frequency_change                       Distinct qualifying invoices June-August minus March-May 2011-03-01 to 2011-08-31
+            country         Unique observed country if complete and consistent; blank if ambiguous 2011-03-01 to 2011-08-31
+
+Eligible customers and repeat_purchase values match the existing outcomes exactly; CustomerID remains string.
+
+Customers retained                           True
+No duplicate customer IDs                    True
+No missing numerical features                True
+Finite numerical features                    True
+Positive frequency                           True
+Positive monetary and average order value    True
+Calendar recency in observation range        True
+Tenure at least recency                      True
+Tenure within available history              True
+Nonnegative product variety                  True
+Frequency equals sum of halves               True
+Frequency change within frequency            True
+Monetary equals frequency times AOV          True
+Integer count and day features               True
+
+Observation source timestamps: 2011-03-01 08:30:00 through 2011-08-31 17:16:00; historical source timestamps: 2009-12-01 07:45:00 through 2011-08-31 17:16:00.
+
+All feature contributions precede September 1, 2011. Outcome information is used only in the preserved dependent variable.
+
+MISSING VALUES
+CustomerID             0
+repeat_purchase        0
+recency                0
+frequency              0
+monetary               0
+average_order_value    0
+product_variety        0
+customer_tenure        0
+frequency_change       0
+country                2
+
+NUMERICAL DESCRIPTIVE STATISTICS
+                        count      mean       std     min      5%     25%     50%       75%       90%       95%        99%         max
+recency             2,807.000    68.317    51.999   1.000   7.000  23.000  56.000   106.000   153.000   167.000    181.940     184.000
+frequency           2,807.000     2.839     4.126   1.000   1.000   1.000   2.000     3.000     5.000     8.000     17.940      82.000
+monetary            2,807.000 1,263.333 4,431.997   2.900 101.115 244.745 481.460 1,101.985 2,189.100 3,505.977 11,853.666 117,493.770
+average_order_value 2,807.000   383.467   653.054   2.900  84.573 165.968 286.797   413.337   664.108   913.778  2,183.437  21,535.900
+product_variety     2,807.000    42.345    55.342   1.000   3.000  12.000  26.000    53.000    95.000   131.400    234.880   1,030.000
+customer_tenure     2,807.000   398.651   207.450   1.000  41.000 183.000 463.000   585.000   633.000   637.000    639.000     639.000
+frequency_change    2,807.000    -0.005     1.598 -12.000  -2.000  -1.000   0.000     1.000     2.000     2.000      4.000       8.000
+
+CUSTOMER DISTRIBUTION ACROSS COUNTRIES (missing includes unresolved conflicts)
+                    customers  percentage
+country                                  
+United Kingdom           2535      90.310
+Germany                    63       2.244
+France                     55       1.959
+Spain                      19       0.677
+Belgium                    19       0.677
+Switzerland                13       0.463
+Portugal                    9       0.321
+Sweden                      7       0.249
+Netherlands                 7       0.249
+Austria                     7       0.249
+Channel Islands             7       0.249
+Poland                      6       0.214
+Finland                     6       0.214
+Japan                       6       0.214
+Australia                   6       0.214
+Denmark                     5       0.178
+Norway                      5       0.178
+Italy                       5       0.178
+Unspecified                 4       0.143
+EIRE                        3       0.107
+Canada                      3       0.107
+Malta                       2       0.071
+Greece                      2       0.071
+Israel                      2       0.071
+<NA>                        2       0.071
+Cyprus                      2       0.071
+Bahrain                     2       0.071
+Singapore                   1       0.036
+USA                         1       0.036
+Brazil                      1       0.036
+European Community          1       0.036
+Iceland                     1       0.036
+
+Customers with first observed qualifying purchase before March 1, 2011: 2,096 (74.67%).
+
+Multiple-country customers: 2; customers with missing source country: 0.
+
+COUNTRY CONFLICT DETAILS
+                    distinct_invoices  records    latest_timestamp   amount
+CustomerID Country                                                         
+12417      Belgium                  4       94 2011-08-25 10:26:00  1576.44
+           Spain                    1       22 2011-04-28 13:09:00    352.3
+12429      Austria                  1       20 2011-04-26 11:44:00   381.98
+           Denmark                  1       27 2011-06-20 12:14:00    940.0
+
+Country assignment is left blank for conflicting customers, who remain in the dataset. Recommended rule for a later decision: country on the largest number of distinct qualifying observation invoices; break ties with the latest qualifying invoice, and leave unresolved if the latest tied invoices disagree. This rule is not applied here.
+
+Observation lines flagged possible_non_merchandise=True: 0. Merchandise status follows the supplied flag; the original classifier is undocumented. No new taxonomy is inferred from code shape. PADS (PADS TO MATCH ALL CUSHIONS) is retained as merchandise. Product variety includes free merchandise lines in positive-value invoices.
+
+Recency and tenure subtract normalized calendar dates rather than truncating fractional elapsed days. Tenure uses all available qualifying history from December 1, 2009, not just the six-month observation period. It measures observed purchase-history duration, not actual relationship age: prior purchases and purchases without IDs may be unobserved.
+
+Monetary uses dataset monetary units and is not verified net spending after returns. Zero-invoice counts in either three-month half are represented as zero counts, not missing-value imputation. Same-day invoices, repeated lines and extreme values are retained.
+
+No outlier removal, transformations, country grouping, predictor selection, interaction selection, earlier snapshot or regression was performed.

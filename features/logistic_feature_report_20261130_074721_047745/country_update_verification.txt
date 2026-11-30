@@ -1,0 +1,1 @@
+Customers retained: 2,807; duplicate IDs: 0; country values changed: 2; dependent variable and every numerical feature unchanged exactly.

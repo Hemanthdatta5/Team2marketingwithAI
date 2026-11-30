@@ -1,0 +1,32 @@
+country,customers,repeat_customers,no_repeat_customers,repeat_pct,sparse_n_below_20,single_outcome_category
+United Kingdom,2535,1517,1018,59.84220907297831,False,False
+Germany,63,45,18,71.42857142857143,False,False
+France,55,41,14,74.54545454545455,False,False
+Belgium,20,15,5,75.0,False,False
+Spain,19,13,6,68.42105263157895,True,False
+Switzerland,13,8,5,61.53846153846154,True,False
+Portugal,9,4,5,44.44444444444444,True,False
+Sweden,7,4,3,57.14285714285714,True,False
+Channel Islands,7,4,3,57.14285714285714,True,False
+Netherlands,7,5,2,71.42857142857143,True,False
+Austria,7,2,5,28.57142857142857,True,False
+Australia,6,5,1,83.33333333333334,True,False
+Finland,6,4,2,66.66666666666666,True,False
+Poland,6,3,3,50.0,True,False
+Japan,6,2,4,33.33333333333333,True,False
+Denmark,6,5,1,83.33333333333334,True,False
+Norway,5,5,0,100.0,True,True
+Italy,5,4,1,80.0,True,False
+Unspecified,4,0,4,0.0,True,True
+EIRE,3,2,1,66.66666666666666,True,False
+Canada,3,0,3,0.0,True,True
+Malta,2,1,1,50.0,True,False
+Israel,2,0,2,0.0,True,True
+Greece,2,0,2,0.0,True,True
+Cyprus,2,2,0,100.0,True,True
+Bahrain,2,0,2,0.0,True,True
+European Community,1,0,1,0.0,True,True
+Singapore,1,1,0,100.0,True,True
+Brazil,1,0,1,0.0,True,True
+USA,1,0,1,0.0,True,True
+Iceland,1,1,0,100.0,True,True
