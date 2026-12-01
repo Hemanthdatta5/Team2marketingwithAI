@@ -1,0 +1,6 @@
+term,raw_knot_1,raw_knot_2,raw_knot_3,raw_knot_4
+recency_centered,7.0,34.0,85.0,167.0
+frequency_centered,1.0,2.0,4.0,8.0
+ln_average_order_value,84.57300000000001,207.16266666666667,347.431,913.7779999999998
+ln_product_variety,3.0,18.0,40.0,131.39999999999964
+tenure_30_days,41.0,318.0,545.0,637.0

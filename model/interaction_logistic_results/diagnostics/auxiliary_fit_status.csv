@@ -1,0 +1,13 @@
+fit,n,parameters,rank,converged,warnings
+omit_17504,2806,7,7,True,
+omit_18073,2806,7,7,True,
+omit_16180,2806,7,7,True,
+omit_top3_interaction,2804,7,7,True,
+omit_sparse_high_frequency_long_recency,2804,7,7,True,
+all_five_main_effect_curvature,2807,17,17,True,
+curvature_reduced_recency_centered,2807,15,15,True,
+curvature_reduced_frequency_centered,2807,15,15,True,
+curvature_reduced_ln_average_order_value,2807,15,15,True,
+curvature_reduced_ln_product_variety,2807,15,15,True,
+curvature_reduced_tenure_30_days,2807,15,15,True,
+nonlinear_moderation_diagnostic,2807,21,21,True,

@@ -1,0 +1,2 @@
+n,parameters_including_intercept,repeat_purchase_1,repeat_purchase_0,converged,iterations,log_likelihood,McFadden_R2,AIC,BIC,null_log_likelihood,warnings
+2807,7,1693,1114,True,7,-1604.1300379294978,0.14923648200266915,3222.2600758589956,3263.839176893529,-1885.5181304736325,

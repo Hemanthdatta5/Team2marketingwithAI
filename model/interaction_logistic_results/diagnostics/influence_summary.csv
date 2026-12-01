@@ -1,0 +1,2 @@
+max_leverage,leverage_threshold,leverage_flags,max_cooks_distance,cooks_threshold,cooks_flags,max_abs_interaction_DFBETA,DFBETA_threshold,interaction_DFBETA_flags,max_abs_standardized_pearson_residual,abs_standardized_residual_above_3
+0.038364366639331356,0.004987531172069825,155,0.033364735541840454,0.0014250089063056644,86,0.328551093125925,0.03774929014306977,109,8.221574952290236,11

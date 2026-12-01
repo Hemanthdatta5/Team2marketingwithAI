@@ -2,7 +2,7 @@
 
 The primary analysis will use a single temporal snapshot with six months of purchasing history and a 90-day future outcome period for identifiable, recently active customers. Its objective is to identify and interpret factors associated with repeat purchasing to inform customer retention and targeted marketing. An original binary logistic regression model and an extended model with a theoretically meaningful interaction term will be estimated and compared using the same estimation sample from this snapshot.
 
-The earlier snapshot is retained only as an option for supplementary robustness analysis. Estimating an earlier model or performing temporal predictive validation is not a prerequisite for the primary analysis. The dependent variable and candidate features have now been constructed, and the mixed specification has been adopted and estimated as the original model. Choosing and estimating an interaction remains a separate future task.
+The earlier snapshot is retained only as an option for supplementary robustness analysis. Estimating an earlier model or performing temporal predictive validation is not a prerequisite for the primary analysis. The dependent variable and candidate features have now been constructed, and the mixed specification has been adopted and estimated as the original model. The agreed centered recency–frequency interaction has now been estimated as an initial extension; detailed interpretation, diagnostics and formal comparison remain separate future tasks.
 
 ## Selected primary snapshot
 
@@ -20,7 +20,7 @@ The following counts and rates come from the existing exploratory comparison, no
 
 Dates in the table are inclusive. Observation ends immediately before midnight on September 1; the outcome runs from September 1 inclusive to November 30 exclusive, exactly 90 days. It has complete calendar follow-up within the recorded dataset, which ends December 9, 2011 at 12:50. December 2011 is not treated as a complete month. Calendar coverage does not independently establish exhaustive transaction capture.
 
-All 2,807 eligible customers are retained in the estimated original model, with complete model variables and unique Customer IDs. The future interaction model must use this same estimation sample.
+All 2,807 eligible customers are retained in the estimated original model, with complete model variables and unique Customer IDs. The interaction model uses this same estimation sample, with exact customer-ID and outcome agreement verified.
 
 The exploratory counts use the previously agreed provisional event rules: identifiable customers, distinct invoice numbers, earliest timestamp per invoice, and positive invoice totals. Positive-value invoices may contain zero-price lines; entirely zero-value invoices do not qualify. Distinct same-day invoices, repeated business records, and extreme values are retained. The numerical results depend on these rules. [Source: candidate comparison](../explore/customer_id_review_20261130_060453_614830/candidate_period_summary.csv).
 
@@ -42,7 +42,7 @@ The candidate-period customer rates answer a different question: among customers
 
 ## Original model and interaction extension
 
-Both models will address the same primary snapshot and use the constructed repeat_purchase outcome and the same 2,807-customer estimation sample. The extended model will retain the original model's terms, definitions, coding, and transformations and add a theoretically meaningful interaction term. The interaction is intended to examine whether an association differs according to another characteristic, rather than to select a specification solely because it improves statistical significance or fit. The original predictors and transformations are specified below; the interaction and its constituent terms have not yet been selected.
+Both models will address the same primary snapshot and use the constructed repeat_purchase outcome and the same 2,807-customer estimation sample. The extended model retains all five original predictors and their transformations, centers recency at 60 days and frequency at 3 invoices, and adds only their product as specified below. The interaction is intended to examine whether an association differs according to another characteristic, rather than to select a specification solely because it improves statistical significance or fit. The selected interaction investigates whether the association of purchasing inactivity with repeat purchase differs by historical purchase frequency. Initial estimation is documented below; no alternative interactions were tested.
 
 Holding the estimation sample constant makes differences between the models attributable to the specification change rather than changes in which customers are analyzed. Any later exclusions or missing-data decisions must therefore yield one common sample for both models. The eventual comparison should consider substantive interpretation, uncertainty, and model fit together; it should not rely only on whether a coefficient crosses a significance threshold. Interaction interpretation must account for the nonlinear relationship between logistic regression coefficients and predicted probabilities.
 
@@ -70,7 +70,7 @@ If pursued, this supplementary analysis can examine whether the primary findings
 
 The existing [exploration script](../explore/logistic_explore.py), [84 candidate combinations](../explore/customer_id_review_20261130_060453_614830/candidate_period_summary.csv), [candidate report](../explore/customer_id_review_20261130_060453_614830/candidate_period_report.txt), [repeat-rate plot](../explore/customer_id_review_20261130_060453_614830/candidate_repeat_rates.png), and [customer-coverage plot](../explore/customer_id_review_20261130_060453_614830/candidate_customer_coverage.png) remain the exploratory record. Their provisional recommendations describe the earlier stage; the selected decisions above govern the next stage.
 
-The original model has now been estimated as documented below. The cleaned dataset, customer features, outcomes, and previous analytical outputs are preserved. Selection and estimation of a theoretically meaningful interaction remain future work.
+The original model has now been estimated as documented below. The cleaned dataset, customer features, outcomes, and previous analytical outputs are preserved. The agreed recency–frequency interaction has now been estimated. Conditional interpretation and formal model comparison remain future work.
 
 
 ## Adopted original logistic regression model
@@ -154,3 +154,64 @@ verified unchanged. Only the adopted original model was estimated in this run; n
 odds ratios, separate prediction analysis, average marginal effects, new case-omission
 fits, or interaction models were calculated. Inverse-logit evaluations internal to
 maximum-likelihood optimization are intrinsic to estimation, not a prediction analysis.
+
+
+## Initial centered recency–frequency interaction model
+
+The agreed extension uses the same 2,807 customers, repeat_purchase outcome,
+March 1–August 31, 2011 observation window, and September 1–November 29, 2011
+outcome window as the original model. All five main effects remain included.
+Only one interaction is added; no alternative interaction terms were tested.
+
+Define `R_c = (recency - 60)/30`, `F_c = frequency - 3`,
+`A = average_order_value`, `V = product_variety`, and `T = customer_tenure`.
+
+`Y_i | X_i ~ Bernoulli(p_i)`
+
+`log[p_i/(1-p_i)] = beta_0 + beta_R*R_ci + beta_F*F_ci + beta_A*ln(A_i) + beta_V*ln(V_i) + beta_T*(T_i/30) + beta_RF*R_ci*F_ci`
+
+Logs are natural without offsets. Centering is a reparameterization and does not
+remove either main effect. The recency main coefficient is the association per
+30 additional days at frequency 3; the frequency main coefficient is the
+association per additional invoice at recency 60 days. The interaction coefficient
+measures variation in those slopes on the log-odds scale, not directly on the
+probability scale. The intercept also assumes A=1, V=1 and T=0 and is not a
+representative customer profile. These remain conditional, noncausal associations.
+
+Estimation uses the same unpenalized Bernoulli maximum likelihood with logit link
+and GLM IRLS settings as the original: maxiter=200, tol=1e-10, model-based standard
+errors, normal z-tests and pointwise 95% Wald intervals. No train/test split or
+customer exclusions were introduced. The model converged in seven iterations
+without fitting warnings. Convergence is not a substitute for detailed diagnostics.
+
+Initial fit: N=2,807 (1,693 repeat purchasers and 1,114 non-repeat purchasers),
+seven parameters including the intercept, log-likelihood -1604.130038,
+McFadden pseudo-R-squared 0.149236, AIC 3222.260076 and BIC 3263.839177.
+These statistics are reported without a formal comparison or preferred-model decision.
+
+The interaction estimate is -0.046324 (SE 0.029199, z=-1.586480, p=0.112630;
+95% CI -0.103554 to 0.010905). Its negative direction is uncertain: the interval
+includes zero and does not establish an interaction at the conventional 5% level.
+It also does not establish that the association is identical across frequencies.
+
+Sample verification compared exact CustomerID/outcome pairs with both the saved
+outcome dataset and the historical mixed-model customer-level artifact. The
+original script used all feature-file rows and its saved results matched that
+adopted mixed model. Counts alone were not used as evidence of sample identity.
+A new interaction estimation-sample manifest is saved for subsequent analysis.
+
+- [Execution script](logistic_interaction.py): `.venv/bin/python -B model/logistic_interaction.py`;
+  refuses an existing output directory.
+- [Initial report](interaction_logistic_results/interaction_model_report.txt)
+- [Coefficients](interaction_logistic_results/coefficients.csv)
+- [Full coefficient covariance](interaction_logistic_results/coefficient_covariance.csv)
+- [Fit statistics](interaction_logistic_results/model_fit.csv)
+- [Sample verification](interaction_logistic_results/sample_verification.csv)
+- [Customer/outcome manifest](interaction_logistic_results/estimation_sample.csv)
+
+The original model was not refitted or changed. No detailed diagnostics,
+conditional odds ratios, separate predicted-probability analysis, alternative
+interaction estimates or formal model comparisons were performed. Inverse-logit
+evaluations internal to likelihood estimation are intrinsic to fitting.
+All prior analytical results and inputs were preserved; this methodology document
+was intentionally updated after estimation to record the agreed specification.

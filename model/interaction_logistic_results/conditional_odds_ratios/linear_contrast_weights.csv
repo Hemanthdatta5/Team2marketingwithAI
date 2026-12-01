@@ -1,0 +1,7 @@
+association,conditioning_value,const,recency_centered,frequency_centered,ln_average_order_value,ln_product_variety,tenure_30_days,recency_frequency_interaction
+Recency +30 days,1,0.0,1.0,0.0,0.0,0.0,0.0,-2.0
+Recency +30 days,3,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Recency +30 days,6,0.0,1.0,0.0,0.0,0.0,0.0,3.0
+Frequency +1 invoice,30,0.0,0.0,1.0,0.0,0.0,0.0,-1.0
+Frequency +1 invoice,60,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+Frequency +1 invoice,90,0.0,0.0,1.0,0.0,0.0,0.0,1.0
