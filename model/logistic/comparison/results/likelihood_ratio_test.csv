@@ -1,0 +1,2 @@
+null,alternative,LR_statistic,df,p_value,alpha,reject_null_at_5pct,conclusion
+beta_RF = 0 (original additive logit),beta_RF != 0 (agreed interaction logit),2.5295851854712055,1,0.11172958494387247,0.05,False,Insufficient evidence of improved fit from the added interaction at 5%

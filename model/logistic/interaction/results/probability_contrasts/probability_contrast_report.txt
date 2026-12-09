@@ -1,0 +1,223 @@
+INTERACTION VISUALIZATIONS AND EXPLORATORY PROBABILITY CONTRASTS
+================================================================
+
+No requested output directory existed. Saved predictions, confidence intervals, profile controls and
+covariance SEs verified for both models. Nine original pairwise contrasts agree with the previous
+original-model contrast table; original-model differences-in-changes are calculated here from saved
+estimates without refitting. Prior empirical support classifications are unchanged.
+
+CONTROLS: AOV=286.7966666666667; variety=26; observed tenure=463 days. Agreed centering, logs and
+30-day scaling are retained. Primary contrasts use only R=30,60,90 and F=1,3.
+
+DIRECTIONS: Recency contrast=p(later R,F)-p(earlier R,F). Frequency contrast=p(R,3)-p(R,1).
+Difference in changes=[p(later R,3)-p(earlier R,3)]-[p(later R,1)-p(earlier R,1)]. A negative
+difference in changes means the estimated decline is larger at three invoices. These are finite
+hypothetical conditional comparisons, not changes observed within the same customers over time.
+
+INTERACTION RESULTS (percentage points)
+---------------------------------------
+
+Panel A
+Model       | Contrast             | Estimate (pp) | SE (pp)  | 95% CI lower (pp) | 95% CI upper (pp) | z         | p-value
+------------+----------------------+---------------+----------+-------------------+-------------------+-----------+-------------
+interaction | F=1: R 30→60         | -2.707097     | 0.712615 | -4.103798         | -1.310397         | -3.798820 | 1.453869e-04
+interaction | F=1: R 60→90         | -2.734842     | 0.731264 | -4.168094         | -1.301591         | -3.739882 | 1.841069e-04
+interaction | F=1: R 30→90         | -5.441940     | 1.443849 | -8.271832         | -2.612047         | -3.769050 | 1.638700e-04
+interaction | F=3: R 30→60         | -4.116054     | 1.133786 | -6.338234         | -1.893874         | -3.630362 | 2.830239e-04
+interaction | F=3: R 60→90         | -4.453501     | 1.306272 | -7.013747         | -1.893256         | -3.409323 | 6.512441e-04
+interaction | F=3: R 30→90         | -8.569555     | 2.439875 | -13.351623        | -3.787488         | -3.512292 | 4.442590e-04
+interaction | R=30: F 1→3          | 16.272931     | 1.954342 | 12.442491         | 20.103371         | 8.326553  | 8.323028e-17
+interaction | R=60: F 1→3          | 14.863974     | 2.078673 | 10.789851         | 18.938098         | 7.150705  | 8.633326e-13
+interaction | R=90: F 1→3          | 13.145316     | 2.956212 | 7.351247          | 18.939385         | 4.446676  | 8.720941e-06
+interaction | R 30→60: change at   | -1.408957     | 1.267763 | -3.893727         | 1.075814          | -1.111372 | 2.664082e-01
+            | F=3 minus change at  |               |          |                   |                   |           |
+            | F=1                  |               |          |                   |                   |           |
+interaction | R 60→90: change at   | -1.718659     | 1.415226 | -4.492451         | 1.055133          | -1.214406 | 2.245927e-01
+            | F=3 minus change at  |               |          |                   |                   |           |
+            | F=1                  |               |          |                   |                   |           |
+interaction | R 30→90: change at   | -3.127616     | 2.681569 | -8.383395         | 2.128164          | -1.166338 | 2.434779e-01
+            | F=3 minus change at  |               |          |                   |                   |           |
+            | F=1                  |               |          |                   |                   |           |
+
+Panel B
+Model       | Contrast             | type
+------------+----------------------+---------------------
+interaction | F=1: R 30→60         | Recency
+interaction | F=1: R 60→90         | Recency
+interaction | F=1: R 30→90         | Recency
+interaction | F=3: R 30→60         | Recency
+interaction | F=3: R 60→90         | Recency
+interaction | F=3: R 30→90         | Recency
+interaction | R=30: F 1→3          | Frequency
+interaction | R=60: F 1→3          | Frequency
+interaction | R=90: F 1→3          | Frequency
+interaction | R 30→60: change at   | Difference in
+            | F=3 minus change at  | changes
+            | F=1                  |
+interaction | R 60→90: change at   | Difference in
+            | F=3 minus change at  | changes
+            | F=1                  |
+interaction | R 30→90: change at   | Difference in
+            | F=3 minus change at  | changes
+            | F=1                  |
+
+ORIGINAL RESULTS (percentage points)
+------------------------------------
+
+Panel A
+Model    | Contrast             | Estimate (pp) | SE (pp)  | 95% CI lower (pp) | 95% CI upper (pp) | z         | p-value
+---------+----------------------+---------------+----------+-------------------+-------------------+-----------+-------------
+original | F=1: R 30→60         | -3.114385     | 0.661131 | -4.410178         | -1.818592         | -4.710691 | 2.468779e-06
+original | F=1: R 60→90         | -3.150958     | 0.682259 | -4.488161         | -1.813755         | -4.618418 | 3.866762e-06
+original | F=1: R 30→90         | -6.265343     | 1.343334 | -8.898229         | -3.632456         | -4.664024 | 3.100851e-06
+original | F=3: R 30→60         | -2.541627     | 0.541830 | -3.603595         | -1.479659         | -4.690815 | 2.721184e-06
+original | F=3: R 60→90         | -2.679382     | 0.600719 | -3.856770         | -1.501994         | -4.460290 | 8.184879e-06
+original | F=3: R 30→90         | -5.221009     | 1.142494 | -7.460255         | -2.981763         | -4.569837 | 4.881044e-06
+original | R=30: F 1→3          | 15.685592     | 1.859995 | 12.040068         | 19.331115         | 8.433136  | 3.365240e-17
+original | R=60: F 1→3          | 16.258350     | 1.853442 | 12.625671         | 19.891029         | 8.771978  | 1.755552e-18
+original | R=90: F 1→3          | 16.729926     | 1.860020 | 13.084353         | 20.375498         | 8.994486  | 2.373392e-19
+original | R 30→60: change at   | 0.572758      | 0.139131 | 0.300067          | 0.845449          | 4.116696  | 3.843418e-05
+         | F=3 minus change at  |               |          |                   |                   |           |
+         | F=1                  |               |          |                   |                   |           |
+original | R 60→90: change at   | 0.471576      | 0.103787 | 0.268156          | 0.674995          | 4.543673  | 5.528230e-06
+         | F=3 minus change at  |               |          |                   |                   |           |
+         | F=1                  |               |          |                   |                   |           |
+original | R 30→90: change at   | 1.044334      | 0.242185 | 0.569660          | 1.519008          | 4.312131  | 1.616884e-05
+         | F=3 minus change at  |               |          |                   |                   |           |
+         | F=1                  |               |          |                   |                   |           |
+
+Panel B
+Model    | Contrast             | type
+---------+----------------------+---------------------
+original | F=1: R 30→60         | Recency
+original | F=1: R 60→90         | Recency
+original | F=1: R 30→90         | Recency
+original | F=3: R 30→60         | Recency
+original | F=3: R 60→90         | Recency
+original | F=3: R 30→90         | Recency
+original | R=30: F 1→3          | Frequency
+original | R=60: F 1→3          | Frequency
+original | R=90: F 1→3          | Frequency
+original | R 30→60: change at   | Difference in
+         | F=3 minus change at  | changes
+         | F=1                  |
+original | R 60→90: change at   | Difference in
+         | F=3 minus change at  | changes
+         | F=1                  |
+original | R 30→90: change at   | Difference in
+         | F=3 minus change at  | changes
+         | F=1                  |
+
+DELTA METHOD: For each scenario, p_i=expit(x_i beta) and gradient J_i=p_i(1-p_i)x_i. For signed
+contrast weights c, effect=sum(c_i*p_i), g=sum(c_i*J_i), SE=sqrt(g^T V g). CI=effect +/-
+1.959964*SE; z=effect/SE; p=2*Phi(-abs(z)). Multiply effects, SEs and interval endpoints by 100 for
+percentage points. Full covariance propagates shared parameter uncertainty across all two or four
+probabilities; individual probability-CI endpoints are never subtracted. Analytic gradients pass
+numerical central-difference verification.
+
+Tests and intervals are pointwise and exploratory, with no multiplicity adjustment. They condition
+on the fixed profiles and selected model, and exclude uncertainty from model selection and
+functional-form misspecification. Cross-model differences are descriptive only; no cross-model SEs
+or tests are calculated.
+
+DESCRIPTIVE PREDICTION COMPARISON (percent probabilities and percentage-point differences)
+------------------------------------------------------------------------------------------
+
+Recency | Frequency | interaction | original  | interaction minus
+        |           |             |           | original pp
+        |           |             |           | descriptive
+--------+-----------+-------------+-----------+---------------------
+30      | 1         | 57.351165   | 57.733192 | -0.382027
+30      | 3         | 73.624096   | 73.418784 | 0.205312
+60      | 1         | 54.644068   | 54.618807 | 0.025261
+60      | 3         | 69.508042   | 70.877157 | -1.369115
+90      | 1         | 51.909225   | 51.467849 | 0.441376
+90      | 3         | 65.054541   | 68.197775 | -3.143234
+
+DESCRIPTIVE CONTRAST COMPARISON (percentage points)
+---------------------------------------------------
+
+Term       | type       | Contrast             | interaction | original  | interaction minus
+           |            |                      |             |           | original pp
+           |            |                      |             |           | descriptive
+-----------+------------+----------------------+-------------+-----------+---------------------
+Difference | in changes | R 30→60: change at   | -1.408957   | 0.572758  | -1.981715
+           |            | F=3 minus change at  |             |           |
+           |            | F=1                  |             |           |
+Difference | in changes | R 30→90: change at   | -3.127616   | 1.044334  | -4.171950
+           |            | F=3 minus change at  |             |           |
+           |            | F=1                  |             |           |
+Difference | in changes | R 60→90: change at   | -1.718659   | 0.471576  | -2.190235
+           |            | F=3 minus change at  |             |           |
+           |            | F=1                  |             |           |
+           | Frequency  | R=30: F 1→3          | 16.272931   | 15.685592 | 0.587340
+           | Frequency  | R=60: F 1→3          | 14.863974   | 16.258350 | -1.394375
+           | Frequency  | R=90: F 1→3          | 13.145316   | 16.729926 | -3.584610
+           | Recency    | F=1: R 30→60         | -2.707097   | -3.114385 | 0.407288
+           | Recency    | F=1: R 30→90         | -5.441940   | -6.265343 | 0.823403
+           | Recency    | F=1: R 60→90         | -2.734842   | -3.150958 | 0.416115
+           | Recency    | F=3: R 30→60         | -4.116054   | -2.541627 | -1.574427
+           | Recency    | F=3: R 30→90         | -8.569555   | -5.221009 | -3.348547
+           | Recency    | F=3: R 60→90         | -4.453501   | -2.679382 | -1.774119
+
+INTERPRETATION: Both models estimate lower repeat propensity with longer inactivity and higher
+propensity with three versus one invoice. The interaction model’s declines are steeper for the
+three-invoice profiles; examine the difference-in-changes intervals before attributing evidence to
+this pattern. These conditional probabilities are not observed group rates, and no causal response
+to waiting or increasing invoice counts is identified.
+
+NONLINEARITY: Even without an explicit interaction, logistic probabilities are nonlinear in the
+additive linear predictor. The derivative with respect to recency is beta_R*p*(1-p), which varies
+with frequency through p. Finite recency changes can consequently differ by frequency in the
+original model. Probability-scale difference-in-changes is a different estimand from beta_RF;
+neither a plot’s nonparallel lines nor its separate significant slopes establishes a log-odds
+interaction. The saved interaction p-value remains 0.1126.
+
+DIAGNOSTICS: Frequency/product VIFs 11.85/9.92 reflect coefficient dependence. Only three customers
+have frequency >=6 and recency >90; no six-invoice customer has recency beyond 104 days. All
+fixed-control six-invoice scenarios are sparse, with 120/150 extrapolated. Frequency-3 profiles at
+120/150 are sparse. The supplementary plot distinguishes these explicitly; its shaded recency region
+indicates the six-invoice range limit only, not a reclassification of frequency-1 profiles. Lines
+merely connect evaluated profiles, not additional evaluated scenarios.
+
+Targeted omissions retained negative interaction estimates but p-values ranged approximately
+0.068–0.214. Joint main-effect curvature p=0.0412 and exploratory nonlinear moderation p=0.00841
+leave important specification concerns. Confidence intervals do not compensate for sparse support,
+influential-case dependence or misspecification. Better-supported does not mean free of these
+limitations.
+
+MANAGERIAL INTERPRETATION: Frequency and recency may help describe retention propensity and motivate
+tests of outreach timing. A probability-point contrast describes an estimated absolute change in
+propensity, not odds or causal uplift from an intervention. Do not assume frequent buyers respond
+more strongly to retention offers. Incremental-response experiments, costs and margins are needed
+for targeting; no business materiality threshold is supplied, so effect size alone cannot establish
+managerial value.
+
+No refitting, alternative specifications, formal original-versus-interaction model comparison, or
+preferred-model selection. Primary estimates and all earlier analytical results are preserved.
+
+NUMERICAL INTERPRETATION AND MATERIALITY
+========================================
+
+From 30 to 90 recency days, the interaction model estimates a 5.44-point decline at one invoice and
+an 8.57-point decline at three invoices. Their difference is -3.13 points (95% CI -8.38 to 2.13,
+p=0.243). All three difference-in-changes intervals include zero; separate significant recency
+declines do not establish stronger inactivity sensitivity for frequent customers. The
+frequency-1-to-3 advantage is estimated at 16.27, 14.86 and 13.15 points at recencies 30, 60 and 90.
+These are conditional associations, not incremental marketing responses.
+
+The original model predicts 57.73/54.62/51.47 percent for frequency 1 and 73.42/70.88/68.20 percent
+for frequency 3 across 30/60/90 days. Interaction predictions are 57.35/54.64/51.91 and
+73.62/69.51/65.05 percent. The largest absolute difference is 3.14 points, at frequency 3 and
+recency 90. Both models retain the same broad ordering. However, the interaction model suggests a
+narrowing frequency gap with inactivity, whereas the original model suggests slight widening. This
+descriptive difference could matter for presentation and potential targeting hypotheses, but
+business materiality requires a decision threshold and cost/benefit context; it is not established
+here.
+
+For the original model, the 30-to-90 difference in recency changes (three invoices minus one) is
++1.04 points (95% CI 0.57 to 1.52), even though its linear predictor has no interaction. This arises
+from the inverse-logit transformation, not evidence of an omitted or estimated log-odds product
+coefficient. The original-model pointwise test can therefore differ from the interaction-model
+difference-in-changes test without contradiction. No significance test of the cross-model difference
+is performed.

@@ -1,0 +1,767 @@
+PRELIMINARY BINARY LOGISTIC REGRESSION — SAME FULL ESTIMATION SAMPLE
+====================================================================
+
+N=2807; repeat_purchase=1: 1693; repeat_purchase=0: 1114; no missing model variables or duplicate
+IDs.
+
+Software: pandas 2.2.3, numpy 2.3.5, scipy 1.18.1, statsmodels 0.15.0.
+
+Y_i | X_i ~ Bernoulli(p_i), p_i = exp(eta_i)/(1+exp(eta_i)); log(p_i/(1-p_i)) = eta_i.
+
+Raw: eta_i = beta_0 + beta_R*recency_i + beta_F*frequency_i + beta_A*average_order_value_i +
+beta_V*product_variety_i + beta_T*customer_tenure_i.
+
+Transformed: eta_i = gamma_0 + gamma_R*(recency_i/30) + gamma_F*ln(frequency_i) +
+gamma_A*ln(average_order_value_i) + gamma_V*ln(product_variety_i) + gamma_T*(customer_tenure_i/30).
+
+Mixed: eta_i = delta_0 + delta_R*(recency_i/30) + delta_F*frequency_i +
+delta_A*ln(average_order_value_i) + delta_V*ln(product_variety_i) + delta_T*(customer_tenure_i/30).
+
+All slopes and intercepts are estimated separately in each model. Logs are natural, with no added
+constants.
+
+Dividing days by 30 changes units only, not the fitted functional form. A 30-day unit is not a
+calendar month.
+
+Models use unpenalized maximum likelihood and model-based asymptotic standard errors. No train/test
+split or deletion.
+
+Fit statistics are in-sample descriptive comparisons, not independent predictive validation.
+
+RAW COEFFICIENTS (units follow its specification)
+
+Panel A
+Term                | Coefficient  | SE          | z         | p-value     | 95% CI lower | 95% CI upper
+--------------------+--------------+-------------+-----------+-------------+--------------+-------------
+Intercept           | -0.734888    | 0.137697    | -5.337010 | 9.44943e-08 | -1.004770    | -0.465008
+Recency             | -0.0043776   | 0.000911836 | -4.800870 | 1.57981e-06 | -0.00616477  | -0.00259044
+Frequency           | 0.339459     | 0.0401417   | 8.456520  | 2.75486e-17 | 0.260783     | 0.418135
+Average order value | -3.44099e-05 | 7.27466e-05 | -0.473010 | 0.636206    | -0.000176991 | 0.000108171
+Product variety     | 0.00946909   | 0.00167667  | 5.647560  | 1.62746e-08 | 0.00618288   | 0.0127553
+Observed tenure     | 0.00106708   | 0.000207547 | 5.141400  | 2.72692e-07 | 0.000660297  | 0.00147386
+
+Panel B
+Term                | odds ratio per model | coefficient per      | SE per predictor SD
+                    | unit                 | predictor SD         |
+--------------------+----------------------+----------------------+--------------------
+Intercept           | 0.479559             | -0                   | 0
+Recency             | 0.995632             | -0.227629            | 0.0474142
+Frequency           | 1.404190             | 1.400720             | 0.165638
+Average order value | 0.999966             | -0.0224715           | 0.0475074
+Product variety     | 1.009510             | 0.524039             | 0.0927904
+Observed tenure     | 1.001070             | 0.221366             | 0.0430556
+
+Warnings: None
+
+Top 10 Cook's distances, raw:
+
+Panel A
+Row | Customer ID | Repeat purchase | fitted probability | leverage   | cooks distance | studentized residual | max abs DFBETA
+----+-------------+-----------------+--------------------+------------+----------------+----------------------+---------------
+0   | 15098       | 0               | 0.391823           | 0.221581   | 0.0392658      | -0.909753            | 0.482025
+1   | 15749       | 0               | 0.192188           | 0.372604   | 0.0375342      | -0.615796            | 0.473977
+2   | 18073       | 0               | 0.972745           | 0.00451312 | 0.0270904      | -5.987730            | 0.394090
+3   | 12378       | 0               | 0.870242           | 0.0161592  | 0.0186604      | -2.610900            | 0.234915
+4   | 17337       | 0               | 0.931414           | 0.00793984 | 0.0182597      | -3.699860            | 0.324353
+5   | 12688       | 0               | 0.731244           | 0.0276144  | 0.0132438      | -1.672760            | 0.204609
+6   | 12590       | 0               | 0.387996           | 0.0948033  | 0.0122253      | -0.836884            | 0.266969
+7   | 13869       | 0               | 0.915629           | 0.00657473 | 0.0120499      | -3.305190            | 0.254664
+8   | 16553       | 0               | 0.955075           | 0.00323768 | 0.0115464      | -4.618250            | 0.256624
+9   | 16919       | 0               | 0.972726           | 0.0019068  | 0.0113775      | -5.977670            | 0.221981
+
+Panel B
+Row | Customer ID | leverage above 2p    | cooks above 4 over n | DFBETA above 2 over  | Recency | Frequency
+    |             | over n               |                      | sqrt n               |         |
+----+-------------+----------------------+----------------------+----------------------+---------+----------
+0   | 15098       | True                 | True                 | True                 | 83      | 3
+1   | 15749       | True                 | True                 | True                 | 136     | 1
+2   | 18073       | True                 | True                 | True                 | 15      | 12
+3   | 12378       | True                 | True                 | True                 | 30      | 1
+4   | 17337       | True                 | True                 | True                 | 52      | 3
+5   | 12688       | True                 | True                 | True                 | 14      | 1
+6   | 12590       | True                 | True                 | True                 | 112     | 1
+7   | 13869       | True                 | True                 | True                 | 24      | 2
+8   | 16553       | False                | True                 | True                 | 64      | 9
+9   | 16919       | False                | True                 | True                 | 57      | 9
+
+Panel C
+Row | Customer ID | Average order value | Product variety | Observed tenure
+----+-------------+---------------------+-----------------+----------------
+0   | 15098       | 13305.500000        | 1               | 83
+1   | 15749       | 21535.900000        | 5               | 233
+2   | 18073       | 318.127000          | 22              | 98
+3   | 12378       | 4008.620000         | 219             | 463
+4   | 17337       | 326.990000          | 247             | 211
+5   | 12688       | 4854.010000         | 170             | 14
+6   | 12590       | 9139.660000         | 66              | 112
+7   | 13869       | 1072.970000         | 206             | 592
+8   | 16553       | 419.376000          | 45              | 567
+9   | 16919       | 226.843000          | 117             | 378
+
+TRANSFORMED COEFFICIENTS (units follow its specification)
+
+Panel A
+Term                | Coefficient | SE         | z         | p-value     | 95% CI lower | 95% CI upper
+--------------------+-------------+------------+-----------+-------------+--------------+-------------
+Intercept           | -1.672670   | 0.332089   | -5.036800 | 4.7337e-07  | -2.323550    | -1.021790
+Recency             | -0.116843   | 0.0282405  | -4.137430 | 3.51216e-05 | -0.172194    | -0.0614928
+Frequency           | 0.874702    | 0.0909064  | 9.622000  | 6.45608e-22 | 0.696528     | 1.052870
+Average order value | 0.126090    | 0.063296   | 1.992070  | 0.0463634   | 0.00203218   | 0.250148
+Product variety     | 0.247747    | 0.0516768  | 4.794160  | 1.6336e-06  | 0.146462     | 0.349031
+Observed tenure     | 0.0311883   | 0.00629429 | 4.955020  | 7.23216e-07 | 0.0188518    | 0.0435249
+
+Panel B
+Term                | odds ratio per model | coefficient per      | SE per predictor SD
+                    | unit                 | predictor SD         |
+--------------------+----------------------+----------------------+--------------------
+Intercept           | 0.187745             | -0                   | 0
+Recency             | 0.889725             | -0.202523            | 0.0489489
+Frequency           | 2.398160             | 0.662653             | 0.0688685
+Average order value | 1.134380             | 0.0987595            | 0.0495763
+Product variety     | 1.281140             | 0.281216             | 0.058658
+Observed tenure     | 1.031680             | 0.215668             | 0.0435251
+
+Warnings: None
+
+Top 10 Cook's distances, transformed:
+
+Panel A
+Row | Customer ID | Repeat purchase | fitted probability | leverage   | cooks distance | studentized residual | max abs DFBETA
+----+-------------+-----------------+--------------------+------------+----------------+----------------------+---------------
+0   | 15098       | 0               | 0.561845           | 0.0371377  | 0.00856097     | -1.154020            | 0.198531
+1   | 17816       | 1               | 0.185489           | 0.00859306 | 0.0063984      | 2.104570             | 0.150365
+2   | 14285       | 1               | 0.251293           | 0.0100225  | 0.00507816     | 1.734820             | 0.151207
+3   | 18073       | 0               | 0.884599           | 0.00379491 | 0.0048853      | -2.773930            | 0.153000
+4   | 12980       | 0               | 0.798148           | 0.00666093 | 0.00444877     | -1.995160            | 0.131225
+5   | 13027       | 0               | 0.834683           | 0.00516946 | 0.00439542     | -2.252830            | 0.125565
+6   | 18080       | 1               | 0.225881           | 0.00754742 | 0.00437679     | 1.858270             | 0.135642
+7   | 14096       | 1               | 0.272666           | 0.00924651 | 0.00418791     | 1.640850             | 0.154112
+8   | 18037       | 0               | 0.698489           | 0.0106167  | 0.00418759     | -1.530190            | 0.139115
+9   | 17788       | 1               | 0.218243           | 0.00667442 | 0.0040384      | 1.898980             | 0.151698
+
+Panel B
+Row | Customer ID | leverage above 2p    | cooks above 4 over n | DFBETA above 2 over  | Recency | Frequency
+    |             | over n               |                      | sqrt n               |         |
+----+-------------+----------------------+----------------------+----------------------+---------+----------
+0   | 15098       | True                 | True                 | True                 | 83      | 3
+1   | 17816       | True                 | True                 | True                 | 170     | 1
+2   | 14285       | True                 | True                 | True                 | 77      | 1
+3   | 18073       | False                | True                 | True                 | 15      | 12
+4   | 12980       | True                 | True                 | True                 | 58      | 5
+5   | 13027       | True                 | True                 | True                 | 14      | 5
+6   | 18080       | True                 | True                 | True                 | 143     | 1
+7   | 14096       | True                 | True                 | True                 | 2       | 1
+8   | 18037       | True                 | True                 | True                 | 55      | 4
+9   | 17788       | True                 | True                 | True                 | 30      | 1
+
+Panel C
+Row | Customer ID | Average order value | Product variety | Observed tenure
+----+-------------+---------------------+-----------------+----------------
+0   | 15098       | 13305.500000        | 1               | 83
+1   | 17816       | 5.100000            | 1               | 625
+2   | 14285       | 5.900000            | 1               | 632
+3   | 18073       | 318.127000          | 22              | 98
+4   | 12980       | 907.992000          | 4               | 638
+5   | 13027       | 1094.400000         | 6               | 589
+6   | 18080       | 841.500000          | 1               | 143
+7   | 14096       | 10.670000           | 5               | 2
+8   | 18037       | 7.617500            | 11              | 639
+9   | 17788       | 11.750000           | 2               | 30
+
+MIXED COEFFICIENTS (units follow its specification)
+
+Panel A
+Term                | Coefficient | SE         | z         | p-value     | 95% CI lower | 95% CI upper
+--------------------+-------------+------------+-----------+-------------+--------------+-------------
+Intercept           | -1.881120   | 0.337735   | -5.569800 | 2.55029e-08 | -2.543070    | -1.219170
+Recency             | -0.126550   | 0.0275316  | -4.596520 | 4.29611e-06 | -0.180511    | -0.0725886
+Frequency           | 0.352072    | 0.0399554  | 8.811650  | 1.23322e-18 | 0.273761     | 0.430383
+Average order value | 0.110482    | 0.0631948  | 1.748280  | 0.0804164   | -0.0133776   | 0.234341
+Product variety     | 0.264039    | 0.0509972  | 5.177510  | 2.24869e-07 | 0.164086     | 0.363991
+Observed tenure     | 0.0312292   | 0.00626779 | 4.982490  | 6.27722e-07 | 0.0189445    | 0.0435138
+
+Panel B
+Term                | odds ratio per model | coefficient per      | SE per predictor SD
+                    | unit                 | predictor SD         |
+--------------------+----------------------+----------------------+--------------------
+Intercept           | 0.152420             | -0                   | 0
+Recency             | 0.881130             | -0.219347            | 0.0477202
+Frequency           | 1.422010             | 1.452770             | 0.164869
+Average order value | 1.116820             | 0.0865345            | 0.0494971
+Product variety     | 1.302180             | 0.299709             | 0.0578867
+Observed tenure     | 1.031720             | 0.215950             | 0.0433419
+
+Warnings: None
+
+Top 10 Cook's distances, mixed:
+
+Panel A
+Row | Customer ID | Repeat purchase | fitted probability | leverage   | cooks distance | studentized residual | max abs DFBETA
+----+-------------+-----------------+--------------------+------------+----------------+----------------------+---------------
+0   | 18073       | 0               | 0.978861           | 0.00341586 | 0.026544       | -6.816570            | 0.389975
+1   | 16553       | 0               | 0.963739           | 0.00259171 | 0.011540       | -5.162050            | 0.255193
+2   | 16919       | 0               | 0.964335           | 0.0023656  | 0.0107109      | -5.206000            | 0.236198
+3   | 16180       | 0               | 0.966521           | 0.00181566 | 0.0087681      | -5.377950            | 0.201308
+4   | 14364       | 0               | 0.941476           | 0.00315347 | 0.00850863     | -4.017220            | 0.207399
+5   | 13082       | 0               | 0.960489           | 0.0018642  | 0.00758112     | -4.935050            | 0.197333
+6   | 17816       | 1               | 0.195360           | 0.00888782 | 0.00621104     | 2.038550             | 0.148152
+7   | 15098       | 0               | 0.490128           | 0.0358045  | 0.00617028     | -0.998486            | 0.170375
+8   | 17504       | 0               | 0.926505           | 0.00286273 | 0.00604935     | -3.555630            | 0.170268
+9   | 17723       | 0               | 0.811974           | 0.00819995 | 0.00599978     | -2.086650            | 0.157913
+
+Panel B
+Row | Customer ID | leverage above 2p    | cooks above 4 over n | DFBETA above 2 over  | Recency | Frequency
+    |             | over n               |                      | sqrt n               |         |
+----+-------------+----------------------+----------------------+----------------------+---------+----------
+0   | 18073       | False                | True                 | True                 | 15      | 12
+1   | 16553       | False                | True                 | True                 | 64      | 9
+2   | 16919       | False                | True                 | True                 | 57      | 9
+3   | 16180       | False                | True                 | True                 | 1       | 8
+4   | 14364       | False                | True                 | True                 | 9       | 8
+5   | 13082       | False                | True                 | True                 | 27      | 8
+6   | 17816       | True                 | True                 | True                 | 170     | 1
+7   | 15098       | True                 | True                 | True                 | 83      | 3
+8   | 17504       | False                | True                 | True                 | 107     | 7
+9   | 17723       | True                 | True                 | True                 | 28      | 6
+
+Panel C
+Row | Customer ID | Average order value | Product variety | Observed tenure
+----+-------------+---------------------+-----------------+----------------
+0   | 18073       | 318.127000          | 22              | 98
+1   | 16553       | 419.376000          | 45              | 567
+2   | 16919       | 226.843000          | 117             | 378
+3   | 16180       | 1281.770000         | 90              | 435
+4   | 14364       | 464.669000          | 61              | 112
+5   | 13082       | 404.274000          | 56              | 618
+6   | 17816       | 5.100000            | 1               | 625
+7   | 15098       | 13305.500000        | 1               | 83
+8   | 17504       | 315.657000          | 85              | 570
+9   | 17723       | 546.067000          | 4               | 276
+
+COMPARISON OF THE THREE NON-NESTED SPECIFICATIONS — NO LR TEST BETWEEN THEM
+===========================================================================
+
+Row | Model       | N    | Parameters (incl.    | Log-likelihood | AIC         | BIC         | McFadden pseudo-R2
+    |             |      | intercept)           |                |             |             |
+----+-------------+------+----------------------+----------------+-------------+-------------+-------------------
+0   | raw         | 2807 | 6                    | -1613          | 3238.010000 | 3273.650000 | 0.144530
+1   | transformed | 2807 | 6                    | -1612.950000   | 3237.900000 | 3273.540000 | 0.144560
+2   | mixed       | 2807 | 6                    | -1605.390000   | 3222.790000 | 3258.430000 | 0.148566
+
+Intercept-only log-likelihood: -1885.518130. AIC=-2LL+2k; BIC=-2LL+k*ln(n); McFadden
+R2=1-LL/LL_null.
+
+PREDICTOR VIF (intercept included in auxiliary regressions, not reported as a predictor)
+
+Row | Model       | Predictor           | VIF
+----+-------------+---------------------+---------
+0   | raw         | Recency             | 1.149600
+1   | raw         | Frequency           | 1.943520
+2   | raw         | Average order value | 1.036640
+3   | raw         | Product variety     | 1.908590
+4   | raw         | Observed tenure     | 1.043590
+5   | transformed | Recency             | 1.450780
+6   | transformed | Frequency           | 1.970040
+7   | transformed | Average order value | 1.313170
+8   | transformed | Product variety     | 1.856350
+9   | transformed | Observed tenure     | 1.103350
+10  | mixed       | Recency             | 1.221750
+11  | mixed       | Frequency           | 1.305230
+12  | mixed       | Average order value | 1.284900
+13  | mixed       | Product variety     | 1.607210
+14  | mixed       | Observed tenure     | 1.056630
+
+CONVERGENCE, SEPARATION AND INFLUENCE
+=====================================
+
+Panel A
+Row | Model       | converged | iterations | design rank | max abs standardized | information          | complete separation
+    |             |           |            |             | score                | condition            |
+    |             |           |            |             |                      | standardized         |
+----+-------------+-----------+------------+-------------+----------------------+----------------------+--------------------
+0   | raw         | True      | 7          | 6           | 3.43583e-11          | 22.613500            | False
+1   | transformed | True      | 5          | 6           | 1.14664e-12          | 6.787200             | False
+2   | mixed       | True      | 7          | 6           | 6.36824e-13          | 25.829000            | False
+
+Panel B
+Row | Model       | quasi or complete    | quasi margin         | min probability | max probability | probabilities below
+    |             | separation           | objective            |                 |                 | 1e 6
+----+-------------+----------------------+----------------------+-----------------+-----------------+---------------------
+0   | raw         | False                | -0                   | 0.192188        | 1               | 0
+1   | transformed | False                | -0                   | 0.144306        | 0.995238        | 0
+2   | mixed       | False                | -0                   | 0.151304        | 1               | 0
+
+Panel C
+Row | Model       | probabilities above  | max leverage | leverage above 2p    | max cooks distance | cooks above 4 over n
+    |             | 1 minus 1e 6         |              | over n               |                    |
+----+-------------+----------------------+--------------+----------------------+--------------------+---------------------
+0   | raw         | 7                    | 0.372604     | 96                   | 0.0392658          | 66
+1   | transformed | 0                    | 0.0371377    | 150                  | 0.00856097         | 83
+2   | mixed       | 7                    | 0.0358045    | 142                  | 0.026544           | 84
+
+Panel D
+Row | Model       | max abs DFBETA | DFBETA flag          | finite coefficients  | max abs coefficient  | max SE per SD
+    |             |                | customers            | and SE               | per SD               |
+----+-------------+----------------+----------------------+----------------------+----------------------+--------------
+0   | raw         | 0.482025       | 440                  | True                 | 1.400720             | 0.165638
+1   | transformed | 0.198531       | 503                  | True                 | 0.662653             | 0.0688685
+2   | mixed       | 0.389975       | 461                  | True                 | 1.452770             | 0.164869
+
+Panel E
+Row | Model       | fit warnings | influence warnings   | all influence
+    |             |              |                      | measures finite
+----+-------------+--------------+----------------------+---------------------
+0   | raw         |              | divide by zero       | True
+    |             |              | encountered in       |
+    |             |              | divide; invalid      |
+    |             |              | value encountered in |
+    |             |              | multiply             |
+1   | transformed |              |                      | True
+2   | mixed       |              |                      | True
+
+Separation checked by linear programming on standardized design columns: complete separation
+requires all signed margins >=1;
+
+quasi separation permits nonnegative margins with some positive. These checks do not rely only on
+optimizer convergence.
+
+Influence thresholds 2p/n, 4/n and 2/sqrt(n) are review flags, not automatic exclusion rules.
+DFBETAs and Cook's distances
+
+use one-step deletion approximations, which may understate very large changes. All primary fits
+retain every customer;
+
+separately labeled actual case-omission refits below assess sensitivity without changing the feature
+dataset.
+
+Coefficient magnitudes depend on units; SD-scaled coefficients/SEs, confidence intervals and
+information conditioning are supplied.
+
+The raw model can round extreme fitted probabilities to exactly one. Influence diagnostics use
+expected information,
+
+which equals observed information for canonical logit, to avoid an unstable observed-Hessian
+calculation. Internal influence
+
+warnings are preserved in the diagnostic table; all returned leverage, Cook's distance, DFBETAs and
+residuals are checked finite.
+
+ADJUSTED FUNCTIONAL-FORM DIAGNOSTICS
+====================================
+
+Panel A
+Row | Model       | Curvature test      | df  | LR statistic | p-value     | restricted ll | flexible ll  | flexible AIC | converged
+----+-------------+---------------------+-----+--------------+-------------+---------------+--------------+--------------+----------
+0   | raw         | All five predictors | 10  | 31.463100    | 0.000491813 | -1613         | -1597.270000 | 3226.540000  | True
+1   | raw         | Recency             | 2   | 1.467700     | 0.480057    | -1598.010000  | -1597.270000 | 3226.540000  | True
+2   | raw         | Frequency           | 2   | 1.765460     | 0.413652    | -1598.150000  | -1597.270000 | 3226.540000  | True
+3   | raw         | Average order value | 2   | 10.093900    | 0.00642878  | -1602.320000  | -1597.270000 | 3226.540000  | True
+4   | raw         | Product variety     | 2   | 3.980280     | 0.136677    | -1599.260000  | -1597.270000 | 3226.540000  | True
+5   | raw         | Observed tenure     | 2   | 7.041090     | 0.0295833   | -1600.790000  | -1597.270000 | 3226.540000  | True
+6   | transformed | All five predictors | 10  | 29.377100    | 0.00108235  | -1612.950000  | -1598.260000 | 3228.520000  | True
+7   | transformed | Recency             | 2   | 1.396250     | 0.497518    | -1598.960000  | -1598.260000 | 3228.520000  | True
+8   | transformed | Frequency           | 2   | 15.855500    | 0.000360597 | -1606.190000  | -1598.260000 | 3228.520000  | True
+9   | transformed | Average order value | 2   | 3.062220     | 0.216295    | -1599.790000  | -1598.260000 | 3228.520000  | True
+10  | transformed | Product variety     | 2   | 1.650740     | 0.438072    | -1599.080000  | -1598.260000 | 3228.520000  | True
+11  | transformed | Observed tenure     | 2   | 7.280190     | 0.0262498   | -1601.900000  | -1598.260000 | 3228.520000  | True
+12  | mixed       | All five predictors | 10  | 14.553100    | 0.149226    | -1605.390000  | -1598.120000 | 3228.240000  | True
+13  | mixed       | Recency             | 2   | 1.393770     | 0.498135    | -1598.820000  | -1598.120000 | 3228.240000  | True
+14  | mixed       | Frequency           | 2   | 1.803620     | 0.405833    | -1599.020000  | -1598.120000 | 3228.240000  | True
+15  | mixed       | Average order value | 2   | 3.086590     | 0.213676    | -1599.660000  | -1598.120000 | 3228.240000  | True
+16  | mixed       | Product variety     | 2   | 1.690110     | 0.429533    | -1598.960000  | -1598.120000 | 3228.240000  | True
+17  | mixed       | Observed tenure     | 2   | 7.233180     | 0.0268741   | -1601.730000  | -1598.120000 | 3228.240000  | True
+
+Panel B
+Row | Model       | Curvature test      | Holm p within five
+    |             |                     | predictor tests
+----+-------------+---------------------+---------------------
+0   | raw         | All five predictors | NaN
+1   | raw         | Recency             | 0.827305
+2   | raw         | Frequency           | 0.827305
+3   | raw         | Average order value | 0.0321439
+4   | raw         | Product variety     | 0.410030
+5   | raw         | Observed tenure     | 0.118333
+6   | transformed | All five predictors | NaN
+7   | transformed | Recency             | 0.876145
+8   | transformed | Frequency           | 0.00180299
+9   | transformed | Average order value | 0.648885
+10  | transformed | Product variety     | 0.876145
+11  | transformed | Observed tenure     | 0.104999
+12  | mixed       | All five predictors | NaN
+13  | mixed       | Recency             | 1
+14  | mixed       | Frequency           | 1
+15  | mixed       | Average order value | 0.854704
+16  | mixed       | Product variety     | 1
+17  | mixed       | Observed tenure     | 0.134371
+
+Spline diagnostics use four knots and two nonlinear terms beyond each linear component, with linear
+tails.
+
+Knots are 5th/35th/65th/95th percentiles, except frequency uses 1,2,4,8 invoices to avoid repeated
+quantiles.
+
+The omnibus LR test is candidate versus its own nested flexible extension (10 extra df). Individual
+tests remove two nonlinear
+
+terms for one predictor from the fully flexible fit, retaining flexible controls for the other four.
+Holm correction covers five
+
+predictor tests within each specification. These are exploratory auxiliary fits, not comparisons of
+the non-nested candidates.
+
+Not rejecting curvature does not establish correct specification. Knot choices, correlated
+predictors and influential cases can affect results.
+
+Each functional-form plot shows adjusted log-odds contrasts centered at that predictor's median,
+with other predictors held fixed.
+
+Only the plot range is restricted to central 98%; fits and diagnostics retain all observations.
+Confidence bands are pointwise, not simultaneous.
+
+For transformed coefficients, a doubling of frequency/AOV/variety changes log-odds by gamma*ln(2);
+the corresponding odds ratio is 2**gamma.
+
+For recency/tenure, exp(gamma) is the odds ratio for 30 additional days, holding the other
+predictors constant.
+
+Skewness is not a logistic-regression normality violation and alone does not justify logarithms.
+Functional-form evidence and substantive
+
+interpretation, rather than individual p-values or information criteria alone, should guide the next
+specification decision.
+
+ESTIMATED MIXED EQUATION
+========================
+
+logit(p) = -1.88111819 -0.12654966*(recency/30) +0.35207242*frequency
++0.11048191*ln(average_order_value) +0.26403850*ln(product_variety)
++0.03122919*(customer_tenure/30).
+
+Row | Model       | Predictor           | scale         | Coefficient  | SE          | p-value
+----+-------------+---------------------+---------------+--------------+-------------+------------
+0   | raw         | Recency             | original unit | -0.0043776   | 0.000911836 | 1.57981e-06
+1   | raw         | Frequency           | original unit | 0.339459     | 0.0401417   | 2.75486e-17
+2   | raw         | Average order value | original unit | -3.44099e-05 | 7.27466e-05 | 0.636206
+3   | raw         | Product variety     | original unit | 0.00946909   | 0.00167667  | 1.62746e-08
+4   | raw         | Observed tenure     | original unit | 0.00106708   | 0.000207547 | 2.72692e-07
+5   | transformed | Recency             | per 30 days   | -0.116843    | 0.0282405   | 3.51216e-05
+6   | transformed | Frequency           | natural log   | 0.874702     | 0.0909064   | 6.45608e-22
+7   | transformed | Average order value | natural log   | 0.126090     | 0.063296    | 0.0463634
+8   | transformed | Product variety     | natural log   | 0.247747     | 0.0516768   | 1.6336e-06
+9   | transformed | Observed tenure     | per 30 days   | 0.0311883    | 0.00629429  | 7.23216e-07
+10  | mixed       | Recency             | per 30 days   | -0.126550    | 0.0275316   | 4.29611e-06
+11  | mixed       | Frequency           | original unit | 0.352072     | 0.0399554   | 1.23322e-18
+12  | mixed       | Average order value | natural log   | 0.110482     | 0.0631948   | 0.0804164
+13  | mixed       | Product variety     | natural log   | 0.264039     | 0.0509972   | 2.24869e-07
+14  | mixed       | Observed tenure     | per 30 days   | 0.0312292    | 0.00626779  | 6.27722e-07
+
+COMMON-PROFILE PREDICTION CONTRASTS
+===================================
+
+Other predictors held at raw sample medians: {'recency': 56.0, 'frequency': 2.0,
+'average_order_value': 286.7966666666667, 'product_variety': 26.0, 'customer_tenure': 463.0}
+
+Panel A
+Row | Model       | Predictor           | low | high | probability low | probability high | difference pp
+----+-------------+---------------------+-----+------+-----------------+------------------+--------------
+0   | raw         | Recency             | 30  | 90   | 0.632530        | 0.569652         | -6.287840
+1   | transformed | Recency             | 30  | 90   | 0.693986        | 0.642248         | -5.173800
+2   | mixed       | Recency             | 30  | 90   | 0.660137        | 0.601280         | -5.885600
+3   | raw         | Frequency           | 1   | 3    | 0.522438        | 0.683246         | 16.080800
+4   | transformed | Frequency           | 1   | 3    | 0.527786        | 0.745019         | 21.723200
+5   | mixed       | Frequency           | 1   | 3    | 0.550367        | 0.712242         | 16.187500
+6   | raw         | Average order value | 200 | 500  | 0.606412        | 0.603946         | -0.246653
+7   | transformed | Average order value | 200 | 500  | 0.661975        | 0.687325         | 2.535000
+8   | mixed       | Average order value | 200 | 500  | 0.625838        | 0.649225         | 2.338740
+9   | raw         | Product variety     | 10  | 50   | 0.568998        | 0.658480         | 8.948200
+10  | transformed | Product variety     | 10  | 50   | 0.617944        | 0.706732         | 8.878770
+11  | mixed       | Product variety     | 10  | 50   | 0.574915        | 0.674122         | 9.920670
+12  | raw         | Observed tenure     | 185 | 550  | 0.533107        | 0.627640         | 9.453320
+13  | transformed | Observed tenure     | 185 | 550  | 0.605526        | 0.691684         | 8.615760
+14  | mixed       | Observed tenure     | 185 | 550  | 0.565825        | 0.655836         | 9.001100
+
+Panel B
+Row | Model       | Predictor           | 95% CI lower (pp) | 95% CI upper (pp)
+----+-------------+---------------------+-------------------+------------------
+0   | raw         | Recency             | -8.811600         | -3.764080
+1   | transformed | Recency             | -7.598530         | -2.749070
+2   | mixed       | Recency             | -8.351110         | -3.420100
+3   | raw         | Frequency           | 12.392600         | 19.769000
+4   | transformed | Frequency           | 17.291000         | 26.155400
+5   | mixed       | Frequency           | 12.554700         | 19.820300
+6   | raw         | Average order value | -1.268850         | 0.775540
+7   | transformed | Average order value | 0.053935          | 5.016070
+8   | mixed       | Average order value | -0.276529         | 4.954020
+9   | raw         | Product variety     | 5.839100          | 12.057300
+10  | transformed | Product variety     | 5.218290          | 12.539300
+11  | mixed       | Product variety     | 6.177850          | 13.663500
+12  | raw         | Observed tenure     | 5.866490          | 13.040200
+13  | transformed | Observed tenure     | 5.196230          | 12.035300
+14  | mixed       | Observed tenure     | 5.471490          | 12.530700
+
+These are conditional hypothetical profiles, not average marginal effects or causal effects.
+Correlated predictors mean some combinations may be uncommon. Intervals are model-based pointwise
+delta-method intervals.
+
+INFLUENTIAL CUSTOMER PURCHASING CHARACTERISTICS
+===============================================
+
+Panel A
+Row  | Customer ID | Recency | Frequency | Repeat purchase | monetary     | Average order value | Product variety | Observed tenure
+-----+-------------+---------+-----------+-----------------+--------------+---------------------+-----------------+----------------
+1336 | 15098       | 83      | 3         | 0               | 39916.500000 | 13305.500000        | 1               | 83
+1637 | 15749       | 136     | 1         | 0               | 21535.900000 | 21535.900000        | 5               | 233
+2006 | 16553       | 64      | 9         | 0               | 3774.380000  | 419.376000          | 45              | 567
+2183 | 16919       | 57      | 9         | 0               | 2041.590000  | 226.843000          | 117             | 378
+2704 | 18073       | 15      | 12        | 0               | 3817.520000  | 318.127000          | 22              | 98
+
+Panel B
+Row  | Customer ID | Recency | Frequency | frequency change | country
+-----+-------------+---------+-----------+------------------+---------------
+1336 | 15098       | 83      | 3         | 3                | United Kingdom
+1637 | 15749       | 136     | 1         | -1               | United Kingdom
+2006 | 16553       | 64      | 9         | -3               | United Kingdom
+2183 | 16919       | 57      | 9         | -5               | United Kingdom
+2704 | 18073       | 15      | 12        | 8                | United Kingdom
+
+Panel A
+Row | Customer ID | Repeat purchase | fitted probability | leverage   | cooks distance | studentized residual | max abs DFBETA
+----+-------------+-----------------+--------------------+------------+----------------+----------------------+---------------
+0   | 15098       | 0               | 0.391823           | 0.221581   | 0.0392658      | -0.909753            | 0.482025
+1   | 15749       | 0               | 0.192188           | 0.372604   | 0.0375342      | -0.615796            | 0.473977
+2   | 16553       | 0               | 0.955075           | 0.00323768 | 0.0115464      | -4.618250            | 0.256624
+3   | 16919       | 0               | 0.972726           | 0.0019068  | 0.0113775      | -5.977670            | 0.221981
+4   | 18073       | 0               | 0.972745           | 0.00451312 | 0.0270904      | -5.987730            | 0.394090
+5   | 15098       | 0               | 0.561845           | 0.0371377  | 0.00856097     | -1.154020            | 0.198531
+6   | 15749       | 0               | 0.424742           | 0.0254163  | 0.00329295     | -0.870406            | 0.135417
+7   | 16553       | 0               | 0.908375           | 0.00183507 | 0.00304333     | -3.151560            | 0.121131
+8   | 16919       | 0               | 0.907541           | 0.00175929 | 0.00288824     | -3.135750            | 0.100186
+9   | 18073       | 0               | 0.884599           | 0.00379491 | 0.0048853      | -2.773930            | 0.153000
+10  | 15098       | 0               | 0.490128           | 0.0358045  | 0.00617028     | -0.998486            | 0.170375
+11  | 15749       | 0               | 0.417534           | 0.0253542  | 0.00318879     | -0.857604            | 0.133237
+12  | 16553       | 0               | 0.963739           | 0.00259171 | 0.011540       | -5.162050            | 0.255193
+13  | 16919       | 0               | 0.964335           | 0.0023656  | 0.0107109      | -5.206000            | 0.236198
+14  | 18073       | 0               | 0.978861           | 0.00341586 | 0.026544       | -6.816570            | 0.389975
+
+Panel B
+Row | Customer ID | leverage above 2p    | cooks above 4 over n | DFBETA above 2 over  | Model
+    |             | over n               |                      | sqrt n               |
+----+-------------+----------------------+----------------------+----------------------+------------
+0   | 15098       | True                 | True                 | True                 | raw
+1   | 15749       | True                 | True                 | True                 | raw
+2   | 16553       | False                | True                 | True                 | raw
+3   | 16919       | False                | True                 | True                 | raw
+4   | 18073       | True                 | True                 | True                 | raw
+5   | 15098       | True                 | True                 | True                 | transformed
+6   | 15749       | True                 | True                 | True                 | transformed
+7   | 16553       | False                | True                 | True                 | transformed
+8   | 16919       | False                | True                 | True                 | transformed
+9   | 18073       | False                | True                 | True                 | transformed
+10  | 15098       | True                 | True                 | True                 | mixed
+11  | 15749       | True                 | True                 | True                 | mixed
+12  | 16553       | False                | True                 | True                 | mixed
+13  | 16919       | False                | True                 | True                 | mixed
+14  | 18073       | False                | True                 | True                 | mixed
+
+Large observed order values alone do not establish data errors. These summaries describe retained
+qualifying purchases; customer tenure is observed history, not actual relationship duration.
+
+SUPPLEMENTARY ACTUAL CASE-OMISSION REFITS
+=========================================
+
+Panel A
+Row | omission             | Model       | N    | converged | warnings | max coefficient      | mean absolute
+    |                      |             |      |           |          | change in full SE    | probability change
+    |                      |             |      |           |          | units                | pp
+----+----------------------+-------------+------+-----------+----------+----------------------+---------------------
+0   | omit_15098           | raw         | 2806 | True      |          | 0.438288             | 0.122859
+1   | omit_15098           | transformed | 2806 | True      |          | 0.198612             | 0.132278
+2   | omit_15098           | mixed       | 2806 | True      |          | 0.170386             | 0.112686
+3   | omit_15749           | raw         | 2806 | True      |          | 0.468025             | 0.128835
+4   | omit_15749           | transformed | 2806 | True      |          | 0.135456             | 0.0851199
+5   | omit_15749           | mixed       | 2806 | True      |          | 0.133244             | 0.0839884
+6   | omit_18073           | raw         | 2806 | True      |          | 0.400936             | 0.228478
+7   | omit_18073           | transformed | 2806 | True      |          | 0.153480             | 0.110163
+8   | omit_18073           | mixed       | 2806 | True      |          | 0.397134             | 0.229547
+9   | omit_16553           | raw         | 2806 | True      |          | 0.259857             | 0.144498
+10  | omit_16553           | transformed | 2806 | True      |          | 0.121508             | 0.0856225
+11  | omit_16553           | mixed       | 2806 | True      |          | 0.258559             | 0.146050
+12  | omit_16919           | raw         | 2806 | True      |          | 0.224834             | 0.149780
+13  | omit_16919           | transformed | 2806 | True      |          | 0.100495             | 0.084749
+14  | omit_16919           | mixed       | 2806 | True      |          | 0.239249             | 0.141241
+15  | omit_15098_and_15749 | raw         | 2805 | True      |          | 1.671750             | 0.459006
+16  | omit_15098_and_15749 | transformed | 2805 | True      |          | 0.344219             | 0.219069
+17  | omit_15098_and_15749 | mixed       | 2805 | True      |          | 0.312776             | 0.199251
+
+Panel B
+Row | omission             | Model       | max absolute
+    |                      |             | probability change
+    |                      |             | pp
+----+----------------------+-------------+---------------------
+0   | omit_15098           | raw         | 12.750600
+1   | omit_15098           | transformed | 2.154570
+2   | omit_15098           | mixed       | 1.820640
+3   | omit_15749           | raw         | 13.742200
+4   | omit_15749           | transformed | 1.247060
+5   | omit_15749           | mixed       | 1.232490
+6   | omit_18073           | raw         | 1.723620
+7   | omit_18073           | transformed | 0.930609
+8   | omit_18073           | mixed       | 1.849390
+9   | omit_16553           | raw         | 0.995087
+10  | omit_16553           | transformed | 0.553063
+11  | omit_16553           | mixed       | 1.028880
+12  | omit_16919           | raw         | 0.667450
+13  | omit_16919           | transformed | 0.314740
+14  | omit_16919           | mixed       | 0.651804
+15  | omit_15098_and_15749 | raw         | 56.880700
+16  | omit_15098_and_15749 | transformed | 3.483250
+17  | omit_15098_and_15749 | mixed       | 3.142550
+
+Panel A
+Row | omission             | Model | Term                | full coefficient | sensitivity          | full SE    | sensitivity SE
+    |                      |       |                     |                  | coefficient          |            |
+----+----------------------+-------+---------------------+------------------+----------------------+------------+---------------
+12  | omit_15098           | mixed | Intercept           | -1.881120        | -1.920760            | 0.337735   | 0.340288
+13  | omit_15098           | mixed | Recency             | -0.126550        | -0.126125            | 0.0275316  | 0.0275329
+14  | omit_15098           | mixed | Frequency           | 0.352072         | 0.355373             | 0.0399554  | 0.0402125
+15  | omit_15098           | mixed | Average order value | 0.110482         | 0.121249             | 0.0631948  | 0.0641204
+16  | omit_15098           | mixed | Product variety     | 0.264039         | 0.256494             | 0.0509972  | 0.0515265
+17  | omit_15098           | mixed | Observed tenure     | 0.0312292        | 0.0309244            | 0.00626779 | 0.00627459
+30  | omit_15749           | mixed | Intercept           | -1.881120        | -1.916560            | 0.337735   | 0.340469
+31  | omit_15749           | mixed | Recency             | -0.126550        | -0.125947            | 0.0275316  | 0.0275381
+32  | omit_15749           | mixed | Frequency           | 0.352072         | 0.353251             | 0.0399554  | 0.0400151
+33  | omit_15749           | mixed | Average order value | 0.110482         | 0.118902             | 0.0631948  | 0.0639681
+34  | omit_15749           | mixed | Product variety     | 0.264039         | 0.259896             | 0.0509972  | 0.0512059
+35  | omit_15749           | mixed | Observed tenure     | 0.0312292        | 0.0310799            | 0.00626779 | 0.00626966
+48  | omit_18073           | mixed | Intercept           | -1.881120        | -1.911710            | 0.337735   | 0.338392
+49  | omit_18073           | mixed | Recency             | -0.126550        | -0.123754            | 0.0275316  | 0.0275554
+50  | omit_18073           | mixed | Frequency           | 0.352072         | 0.367940             | 0.0399554  | 0.0407266
+51  | omit_18073           | mixed | Average order value | 0.110482         | 0.115901             | 0.0631948  | 0.0632804
+52  | omit_18073           | mixed | Product variety     | 0.264039         | 0.256041             | 0.0509972  | 0.0510889
+53  | omit_18073           | mixed | Observed tenure     | 0.0312292        | 0.0304253            | 0.00626779 | 0.0062751
+66  | omit_16553           | mixed | Intercept           | -1.881120        | -1.911700            | 0.337735   | 0.338346
+67  | omit_16553           | mixed | Recency             | -0.126550        | -0.124107            | 0.0275316  | 0.0275548
+68  | omit_16553           | mixed | Frequency           | 0.352072         | 0.362403             | 0.0399554  | 0.040490
+69  | omit_16553           | mixed | Average order value | 0.110482         | 0.114089             | 0.0631948  | 0.0632704
+70  | omit_16553           | mixed | Product variety     | 0.264039         | 0.260105             | 0.0509972  | 0.051073
+71  | omit_16553           | mixed | Observed tenure     | 0.0312292        | 0.0311345            | 0.00626779 | 0.00627356
+84  | omit_16919           | mixed | Intercept           | -1.881120        | -1.897300            | 0.337735   | 0.338240
+85  | omit_16919           | mixed | Recency             | -0.126550        | -0.124067            | 0.0275316  | 0.0275542
+86  | omit_16919           | mixed | Frequency           | 0.352072         | 0.361632             | 0.0399554  | 0.0404579
+87  | omit_16919           | mixed | Average order value | 0.110482         | 0.110453             | 0.0631948  | 0.0632644
+88  | omit_16919           | mixed | Product variety     | 0.264039         | 0.263345             | 0.0509972  | 0.0510812
+89  | omit_16919           | mixed | Observed tenure     | 0.0312292        | 0.030929             | 0.00626779 | 0.00627398
+102 | omit_15098_and_15749 | mixed | Intercept           | -1.881120        | -1.958530            | 0.337735   | 0.343205
+103 | omit_15098_and_15749 | mixed | Recency             | -0.126550        | -0.125492            | 0.0275316  | 0.0275398
+104 | omit_15098_and_15749 | mixed | Frequency           | 0.352072         | 0.356688             | 0.0399554  | 0.0402814
+105 | omit_15098_and_15749 | mixed | Average order value | 0.110482         | 0.130248             | 0.0631948  | 0.0649434
+106 | omit_15098_and_15749 | mixed | Product variety     | 0.264039         | 0.252017             | 0.0509972  | 0.0517554
+107 | omit_15098_and_15749 | mixed | Observed tenure     | 0.0312292        | 0.0307625            | 0.00626779 | 0.00627673
+
+Panel B
+Row | omission             | Model | Term                | change in full SE    | full p-value | sensitivity p-value
+    |                      |       |                     | units                |              |
+----+----------------------+-------+---------------------+----------------------+--------------+--------------------
+12  | omit_15098           | mixed | Intercept           | -0.117385            | 2.55029e-08  | 1.65648e-08
+13  | omit_15098           | mixed | Recency             | 0.0154076            | 4.29611e-06  | 4.62991e-06
+14  | omit_15098           | mixed | Frequency           | 0.0825991            | 1.23322e-18  | 9.79928e-19
+15  | omit_15098           | mixed | Average order value | 0.170386             | 0.0804164    | 0.0586291
+16  | omit_15098           | mixed | Product variety     | -0.147938            | 2.24869e-07  | 6.4277e-07
+17  | omit_15098           | mixed | Observed tenure     | -0.048629            | 6.27722e-07  | 8.28565e-07
+30  | omit_15749           | mixed | Intercept           | -0.104947            | 2.55029e-08  | 1.81063e-08
+31  | omit_15749           | mixed | Recency             | 0.0218979            | 4.29611e-06  | 4.7952e-06
+32  | omit_15749           | mixed | Frequency           | 0.0294938            | 1.23322e-18  | 1.06627e-18
+33  | omit_15749           | mixed | Average order value | 0.133244             | 0.0804164    | 0.0630593
+34  | omit_15749           | mixed | Product variety     | -0.0812217           | 2.24869e-07  | 3.86448e-07
+35  | omit_15749           | mixed | Observed tenure     | -0.023816            | 6.27722e-07  | 7.15198e-07
+48  | omit_18073           | mixed | Intercept           | -0.0905745           | 2.55029e-08  | 1.61013e-08
+49  | omit_18073           | mixed | Recency             | 0.101555             | 4.29611e-06  | 7.08631e-06
+50  | omit_18073           | mixed | Frequency           | 0.397134             | 1.23322e-18  | 1.64905e-19
+51  | omit_18073           | mixed | Average order value | 0.085753             | 0.0804164    | 0.0670189
+52  | omit_18073           | mixed | Product variety     | -0.156814            | 2.24869e-07  | 5.39552e-07
+53  | omit_18073           | mixed | Observed tenure     | -0.128256            | 6.27722e-07  | 1.2435e-06
+66  | omit_16553           | mixed | Intercept           | -0.0905608           | 2.55029e-08  | 1.60313e-08
+67  | omit_16553           | mixed | Recency             | 0.0887261            | 4.29611e-06  | 6.66843e-06
+68  | omit_16553           | mixed | Frequency           | 0.258559             | 1.23322e-18  | 3.54041e-19
+69  | omit_16553           | mixed | Average order value | 0.0570861            | 0.0804164    | 0.0713559
+70  | omit_16553           | mixed | Product variety     | -0.0771238           | 2.24869e-07  | 3.52783e-07
+71  | omit_16553           | mixed | Observed tenure     | -0.0151076           | 6.27722e-07  | 6.94803e-07
+84  | omit_16919           | mixed | Intercept           | -0.0479127           | 2.55029e-08  | 2.03106e-08
+85  | omit_16919           | mixed | Recency             | 0.0901689            | 4.29611e-06  | 6.71111e-06
+86  | omit_16919           | mixed | Frequency           | 0.239249             | 1.23322e-18  | 3.94564e-19
+87  | omit_16919           | mixed | Average order value | -0.000451801         | 0.0804164    | 0.080828
+88  | omit_16919           | mixed | Product variety     | -0.0135915           | 2.24869e-07  | 2.53051e-07
+89  | omit_16919           | mixed | Observed tenure     | -0.0478882           | 6.27722e-07  | 8.23423e-07
+102 | omit_15098_and_15749 | mixed | Intercept           | -0.229218            | 2.55029e-08  | 1.15255e-08
+103 | omit_15098_and_15749 | mixed | Recency             | 0.0383982            | 4.29611e-06  | 5.19476e-06
+104 | omit_15098_and_15749 | mixed | Frequency           | 0.115519             | 1.23322e-18  | 8.37544e-19
+105 | omit_15098_and_15749 | mixed | Average order value | 0.312776             | 0.0804164    | 0.0449035
+106 | omit_15098_and_15749 | mixed | Product variety     | -0.235725            | 2.24869e-07  | 1.11942e-06
+107 | omit_15098_and_15749 | mixed | Observed tenure     | -0.0744516           | 6.27722e-07  | 9.53256e-07
+
+Omissions are temporary diagnostic fits only. Primary estimates retain all 2,807 customers.
+Coefficient changes use each full model's SE to account for scale; probability changes are evaluated
+on all original customers. No information-criterion comparison across different samples is made.
+Influence-selected sensitivity fits are exploratory, not independent validation.
+
+RECOMMENDATION
+==============
+
+Review mixed fit, conditional spline tests and actual omission stability together. AIC/BIC compare
+equally sized full-sample models without non-nested LR tests. Holm correction is within each model's
+five tests, not across the entire exploratory modeling sequence.
+
+The mixed specification is the preferred working candidate among these three, pending review rather
+than automatic finalization. Its AIC/BIC improve by about 15 points over both alternatives, with the
+same six parameters and customers. Its omnibus spline test p=0.149 offers no strong evidence of
+remaining curvature under this diagnostic; this is not proof of correct form.
+
+Mixed frequency curvature p=0.406 (Holm 1.000) and log-AOV p=0.214 (Holm 0.855) support their
+plausibility relative to the earlier concerns about log-frequency and raw AOV. Log-variety and
+linear recency also show no strong omitted-curvature evidence. Tenure remains the main form to
+investigate if further refinement is pursued: p=0.0269 before correction, Holm p=0.134. Plot shape
+and uncertainty should accompany this weak signal; scaling tenure by 30 does not remove curvature.
+
+Recency is negative, and frequency, variety and tenure are positive with p<0.001 in all three
+specifications. AOV is negative and nonsignificant raw (p=0.636), positive in transformed (p=0.046)
+and mixed (p=0.080). Thus the AOV direction/inference is specification-sensitive; do not interpret a
+threshold crossing as a substantive reversal or remove AOV on that basis.
+
+Mixed VIFs range 1.057–1.607. All three main fits converge, have full-rank designs, finite moderate
+scale-adjusted coefficients/SEs and no LP evidence of separation. Mixed maximum leverage is 0.0358
+versus raw 0.3726 and transformed 0.0371; maximum Cook's distance is 0.0265 versus 0.0393 and
+0.00856. Mixed retains seven probabilities above 1-1e-6: high-frequency tail predictions warrant
+caution despite no separation. Threshold flags are not grounds for deletion.
+
+15098 has three invoices, spending 39,916.50, AOV 13,305.50 and one merchandise code; 15749 has one
+invoice, spending/AOV 21,535.90 and five codes. Neither repeats. Their very large spending per order
+makes them especially influential for raw AOV. Mixed top-Cook customers 18073, 16553 and 16919 have
+12, 9 and 9 invoices respectively but no observed repeat purchase; they challenge strong positive
+frequency predictions. Their observed histories do not establish invalid transactions.
+
+Jointly omitting 15098 and 15749 changes mixed coefficients by at most 0.313 full-model SE, versus
+1.672 for raw and 0.344 for transformed. Mixed mean absolute prediction change is 0.199 percentage
+points (maximum 3.143 across all original customers); raw maximum change is 56.881 points. Mixed
+log-AOV rises from 0.1105 to 0.1302, with p changing 0.0804 to 0.0449. This is modest magnitude
+change but fragile conventional significance. Individual mixed top-case omissions change
+coefficients by at most 0.397 SE; directions remain stable. None justify permanent removal.
+
+At shared median profiles, frequency 1 to 3 invoices corresponds to about +16.1, +21.7 and +16.2
+percentage points in raw, transformed and mixed models. Mixed AOV 200 to 500 corresponds to +2.34
+points (95% CI -0.28 to 4.95), emphasizing uncertainty. Plots show these common-unit comparisons and
+conditional curvature, not causal marketing effects. The mixed model offers interpretable per-order
+frequency and proportional AOV/variety associations while preserving all five predictors.
+
+Results are observational conditional associations, not causal effects. Prior exploration, selected
+identifiable customers, a single
+
+seasonal outcome window, correlated predictors and unresolved source-data validity limit
+generalization.
+
+Method references:
+https://www.statsmodels.org/stable/generated/statsmodels.genmod.generalized_linear_model.GLMResults.html
+; https://www.statsmodels.org/stable/examples/notebooks/generated/influence_glm_logit.html ;
+https://www.statsmodels.org/stable/pitfalls.html
+
+Source CSV checksum unchanged. All 2,807 observations retained; no interactions, outlier removal or
+predictor exclusions applied.

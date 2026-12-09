@@ -1,0 +1,7 @@
+check,passed
+outcome file exact IDs/outcomes match original feature-file sample,True
+adopted mixed-fit historical sample exact IDs/outcomes match original feature-file sample,True
+interaction estimation sample exact IDs/outcomes match original feature-file sample,True
+Original saved coefficients match adopted mixed fit,True
+Same N and intercept-only likelihood,True
+Centered main effects reconstruct original columns with intercept,True

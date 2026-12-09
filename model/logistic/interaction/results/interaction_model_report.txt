@@ -1,0 +1,80 @@
+INITIAL RECENCY-FREQUENCY INTERACTION LOGISTIC ESTIMATION
+=========================================================
+
+Y_i | X_i ~ Bernoulli(p_i); log[p_i/(1-p_i)] = beta_0 + beta_R*((R_i-60)/30) + beta_F*(F_i-3) +
+beta_A*ln(A_i) + beta_V*ln(V_i) + beta_T*(T_i/30) + beta_RF*((R_i-60)/30)*(F_i-3).
+
+R=recency in calendar days; F=distinct qualifying observation invoices; A=average order value;
+V=merchandise product variety; T=observed tenure in calendar days. Natural logs, no offsets.
+
+Observation March 1–August 31, 2011; outcome September 1–November 29, 2011. repeat_purchase=1
+denotes at least one qualifying outcome purchase; 0 denotes none observed within that 90-day period.
+
+Unpenalized Bernoulli maximum likelihood, logit link, statsmodels GLM IRLS (maxiter=200, tol=1e-10).
+Model-based standard errors, asymptotic normal z-tests and pointwise 95% Wald intervals. No random
+split or exclusions.
+
+All five original main effects retained. Centering recency/frequency is a reparameterization of
+their main effects; only their product is an added model term.
+
+Term                 | Coefficient | SE       | z         | p-value      | 95% CI lower | 95% CI upper
+---------------------+-------------+----------+-----------+--------------+--------------+-------------
+Intercept            | -1.127126   | 0.322289 | -3.497253 | 4.700758e-04 | -1.758802    | -0.495451
+recency_centered     | -0.202542   | 0.055020 | -3.681253 | 2.320910e-04 | -0.310379    | -0.094705
+frequency_centered   | 0.318840    | 0.045247 | 7.046638  | 1.832917e-12 | 0.230157     | 0.407523
+ln_average_order_val | 0.103655    | 0.063338 | 1.636541  | 1.017264e-01 | -0.020485    | 0.227794
+ue                   |             |          |           |              |              |
+ln_product_variety   | 0.271640    | 0.051297 | 5.295472  | 1.187092e-07 | 0.171100     | 0.372180
+tenure_30_days       | 0.031070    | 0.006270 | 4.955702  | 7.206962e-07 | 0.018782     | 0.043359
+recency_frequency_in | -0.046324   | 0.029199 | -1.586480 | 1.126304e-01 | -0.103554    | 0.010905
+teraction            |             |          |           |              |              |
+
+Statistic                    | Value
+-----------------------------+-------------
+N                            | 2807
+Parameters (incl. intercept) | 7
+repeat purchase 1            | 1693
+repeat purchase 0            | 1114
+converged                    | True
+iterations                   | 7
+Log-likelihood               | -1604.130038
+McFadden pseudo-R2           | 0.149236
+AIC                          | 3222.260076
+BIC                          | 3263.839177
+null log likelihood          | -1885.518130
+warnings                     |
+
+SAMPLE VERIFICATION
+-------------------
+
+Term  | source               | N    | repeat | nonrepeat | exact ID outcome
+      |                      |      |        |           | match
+------+----------------------+------+--------+-----------+---------------------
+      | features             | 2807 | 1693   | 1114      | True
+      | outcomes             | 2807 | 1693   | 1114      | True
+saved | adopted mixed sample | 2807 | 1693   | 1114      | True
+
+The original script used all feature-file customers without filtering. The original results matched
+the saved mixed specification. Exact CustomerID/outcome equality was verified against both the
+outcome file and the historical mixed-fit customer manifest, not merely counts. A manifest for this
+interaction fit is saved.
+
+MAIN-EFFECT REFERENCES: beta_R is the recency association per 30 days at F=3. beta_F is the
+per-invoice frequency association at R=60 days. beta_RF is the change in the recency log-odds slope
+per additional invoice (equivalently the change in the frequency log-odds slope per additional 30
+recency days). This is a logit-scale interaction; it is not itself a probability-point interaction
+effect.
+
+Intercept is at R=60, F=3, A=1, V=1, T=0; that full reference profile is not substantively
+representative. AOV, variety and tenure coefficients remain conditional on all other modeled terms.
+
+Initial estimation only: no original-model refit, alternative interactions, detailed diagnostics,
+conditional odds ratios, probability analysis or formal model comparison. Likelihood optimization
+internally evaluates the inverse-logit link as part of estimation.
+
+Prior analytical files and all three input datasets retain identical SHA-256 checksums. Inference
+remains observational and conditional, with the prior same-sample selection, seasonal cohort,
+missing-ID selection and incomplete-history limitations. Convergence alone does not establish
+adequacy; detailed assessment and model comparison remain pending.
+
+Software: numpy 2.3.5, pandas 2.2.3, statsmodels 0.15.0.

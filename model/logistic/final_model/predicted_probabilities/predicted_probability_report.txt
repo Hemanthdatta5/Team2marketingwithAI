@@ -1,0 +1,362 @@
+ORIGINAL LOGISTIC MODEL — CONDITIONAL PREDICTED PROBABILITIES
+=============================================================
+
+All results use saved full-precision coefficients. No model was fitted; specification and
+2,807-customer estimation sample unchanged.
+
+Observation: March 1–August 31, 2011. Predicted outcome: qualifying repeat purchase September
+1–November 29, 2011 (90 days).
+
+FIXED SAMPLE MEDIANS
+--------------------
+
+Average order value | 286.796666667
+--------------------+--------------
+Product variety     | 26.000000000
+Observed tenure     | 463.000000000
+
+Transformations: recency/30; raw frequency; ln(AOV); ln(variety); tenure/30. Natural logs, no
+offsets. Fixed transformed values: {'average_order_value': np.float64(5.658773486156761),
+'product_variety': np.float64(3.258096538021482), 'customer_tenure': np.float64(15.433333333333334)}
+
+SUPPORT ASSESSMENT (performed before predictions)
+-------------------------------------------------
+
+Panel A
+Frequency | Recency | frequency group n | group recency min | group recency max | within 15 days n | within 15 days and
+          |         |                   |                   |                   |                  | controls in overall
+          |         |                   |                   |                   |                  | IQR n
+----------+---------+-------------------+-------------------+-------------------+------------------+---------------------
+1         | 30      | 1281              | 1                 | 184               | 192              | 22
+1         | 60      | 1281              | 1                 | 184               | 192              | 28
+1         | 90      | 1281              | 1                 | 184               | 226              | 45
+1         | 120     | 1281              | 1                 | 184               | 212              | 31
+1         | 150     | 1281              | 1                 | 184               | 280              | 67
+3         | 30      | 316               | 1                 | 178               | 120              | 22
+3         | 60      | 316               | 1                 | 178               | 72               | 10
+3         | 90      | 316               | 1                 | 178               | 53               | 12
+3         | 120     | 316               | 1                 | 178               | 14               | 4
+3         | 150     | 316               | 1                 | 178               | 3                | 0
+6         | 30      | 75                | 1                 | 104               | 44               | 0
+6         | 60      | 75                | 1                 | 104               | 12               | 0
+6         | 90      | 75                | 1                 | 104               | 4                | 0
+6         | 120     | 75                | 1                 | 104               | 0                | 0
+6         | 150     | 75                | 1                 | 104               | 0                | 0
+
+Panel B
+Frequency | Recency | outside group        | support flag
+          |         | recency range        |
+----------+---------+----------------------+---------------------
+1         | 30      | False                | Broader local
+          |         |                      | support
+1         | 60      | False                | Broader local
+          |         |                      | support
+1         | 90      | False                | Broader local
+          |         |                      | support
+1         | 120     | False                | Broader local
+          |         |                      | support
+1         | 150     | False                | Broader local
+          |         |                      | support
+3         | 30      | False                | Broader local
+          |         |                      | support
+3         | 60      | False                | Broader local
+          |         |                      | support
+3         | 90      | False                | Broader local
+          |         |                      | support
+3         | 120     | False                | Sparse joint
+          |         |                      | neighborhood
+3         | 150     | False                | Sparse joint
+          |         |                      | neighborhood
+6         | 30      | False                | Sparse joint
+          |         |                      | neighborhood
+6         | 60      | False                | Sparse joint
+          |         |                      | neighborhood
+6         | 90      | False                | Sparse joint
+          |         |                      | neighborhood
+6         | 120     | True                 | Outside
+          |         |                      | frequency-specific
+          |         |                      | recency range
+6         | 150     | True                 | Outside
+          |         |                      | frequency-specific
+          |         |                      | recency range
+
+Nearby means exact requested frequency and recency within +/-15 days inclusive. Joint neighborhood
+additionally requires all three controls within their overall sample interquartile ranges. Fewer
+than 10 joint neighbors is a descriptive sparsity flag, not a statistical cutoff or guarantee of
+invalidity. These broad neighborhoods do not establish dense support at the exact median vector;
+adjacent windows can overlap. Exact continuous-value matches are not required.
+
+All profiles are logically possible: tenure 463 exceeds recency, variety 26 is an integer, and
+multiple distinct invoices can occur on the same day. However, logical feasibility and univariate
+ranges do not imply joint empirical support.
+
+Frequency 1: all requested recencies have broader local support. Frequency 3: 120 days has 14 nearby
+customers and 4 joint neighbors; 150 days has 3 nearby and 0 joint neighbors. Frequency 6: only 75
+customers total, recency range 1–104 days, with 44/12/4 nearby at 30/60/90 days and none at 120/150.
+No requested frequency-6 neighborhood has all controls in the overall IQRs. This is limited support,
+not proof of impossibility.
+
+Frequency-6 medians are recency 27, AOV 290.245, variety 77, tenure 587. Overall median variety 26
+is below that group’s first quartile 55.5, and tenure 463 is below its median. The fixed-control
+six-invoice profiles should not be described as typical six-invoice customers.
+
+ALTERNATIVES: For a comparison with better observed support and identical controls, prioritize
+frequencies 1 and 3 at recencies 30, 60 and 90. For a separate representative six-invoice
+illustration, consider recency 27–30 with its group medians (AOV 290.245, variety 77, tenure 587),
+subject to a new joint-support assessment. Changing controls would change the estimand and would not
+isolate frequency. Do not use 120/150 days as representative six-invoice profiles. All 15 requested
+scenarios are retained here; no alternative predictions were substituted or calculated.
+
+PROBABILITIES AND POINTWISE 95% CONFIDENCE INTERVALS (percent)
+--------------------------------------------------------------
+
+Frequency | Recency | probability | 95% CI lower | 95% CI upper | support flag
+----------+---------+-------------+--------------+--------------+---------------------
+1         | 30      | 57.733      | 53.726       | 61.641       | Broader local
+          |         |             |              |              | support
+1         | 60      | 54.619      | 51.335       | 57.863       | Broader local
+          |         |             |              |              | support
+1         | 90      | 51.468      | 48.490       | 54.435       | Broader local
+          |         |             |              |              | support
+1         | 120     | 48.305      | 45.078       | 51.546       | Broader local
+          |         |             |              |              | support
+1         | 150     | 45.156      | 41.257       | 49.115       | Broader local
+          |         |             |              |              | support
+3         | 30      | 73.419      | 70.865       | 75.825       | Broader local
+          |         |             |              |              | support
+3         | 60      | 70.877      | 68.438       | 73.202       | Broader local
+          |         |             |              |              | support
+3         | 90      | 68.198      | 65.364       | 70.903       | Broader local
+          |         |             |              |              | support
+3         | 120     | 65.392      | 61.721       | 68.889       | Sparse joint
+          |         |             |              |              | neighborhood
+3         | 150     | 62.475      | 57.695       | 67.024       | Sparse joint
+          |         |             |              |              | neighborhood
+6         | 30      | 88.817      | 85.416       | 91.504       | Sparse joint
+          |         |             |              |              | neighborhood
+6         | 60      | 87.497      | 83.625       | 90.557       | Sparse joint
+          |         |             |              |              | neighborhood
+6         | 90      | 86.046      | 81.535       | 89.595       | Sparse joint
+          |         |             |              |              | neighborhood
+6         | 120     | 84.456      | 79.125       | 88.621       | Outside
+          |         |             |              |              | frequency-specific
+          |         |             |              |              | recency range
+6         | 150     | 82.721      | 76.389       | 87.630       | Outside
+          |         |             |              |              | frequency-specific
+          |         |             |              |              | recency range
+
+UNCERTAINTY: The saved artifacts do not include a full coefficient covariance matrix. Recover
+model-based covariance V=(X^T W X)^(-1) using all original design rows and saved beta,
+W_ii=p_i(1-p_i). No optimization or coefficient update occurs. Recovered diagonal standard errors
+match saved SEs with rtol=1e-6 and atol=1e-9; see covariance_verification.csv. For scenario vector
+s, eta=s^T beta and SE(eta)=sqrt(s^T V s). CI=expit(eta +/- 1.959964*SE(eta)). This logit-scale Wald
+interval remains inside [0,1]. It is a confidence interval for the conditional mean probability, not
+a prediction interval for an individual binary outcome.
+
+Intervals condition on the chosen profiles, sample medians and specification. They do not account
+for prior model selection, uncertainty in estimating medians, missing-ID selection, measurement
+error or misspecification. Narrow intervals in sparse/extrapolated profiles do not establish
+reliability. Intervals are pointwise, not simultaneous across 15 profiles.
+
+PROBABILITY DIFFERENCES (percentage points; higher requested value minus lower)
+-------------------------------------------------------------------------------
+
+Panel A
+fixed variable | fixed value | from value | to value | contrast type | difference pp | 95% CI lower (pp) | 95% CI upper (pp)
+---------------+-------------+------------+----------+---------------+---------------+-------------------+------------------
+Frequency      | 1           | 30         | 60       | Recency       | -3.114000     | -4.410000         | -1.819000
+Frequency      | 1           | 30         | 90       | Recency       | -6.265000     | -8.898000         | -3.632000
+Frequency      | 1           | 30         | 120      | Recency       | -9.428000     | -13.408000        | -5.448000
+Frequency      | 1           | 30         | 150      | Recency       | -12.577000    | -17.883000        | -7.272000
+Frequency      | 1           | 60         | 90       | Recency       | -3.151000     | -4.488000         | -1.814000
+Frequency      | 1           | 60         | 120      | Recency       | -6.314000     | -8.998000         | -3.629000
+Frequency      | 1           | 60         | 150      | Recency       | -9.463000     | -13.473000        | -5.452000
+Frequency      | 1           | 90         | 120      | Recency       | -3.163000     | -4.510000         | -1.815000
+Frequency      | 1           | 90         | 150      | Recency       | -6.312000     | -8.985000         | -3.638000
+Frequency      | 1           | 120        | 150      | Recency       | -3.149000     | -4.475000         | -1.823000
+Frequency      | 3           | 30         | 60       | Recency       | -2.542000     | -3.604000         | -1.480000
+Frequency      | 3           | 30         | 90       | Recency       | -5.221000     | -7.460000         | -2.982000
+Frequency      | 3           | 30         | 120      | Recency       | -8.027000     | -11.543000        | -4.510000
+Frequency      | 3           | 30         | 150      | Recency       | -10.943000    | -15.816000        | -6.071000
+Frequency      | 3           | 60         | 90       | Recency       | -2.679000     | -3.857000         | -1.502000
+Frequency      | 3           | 60         | 120      | Recency       | -5.485000     | -7.940000         | -3.030000
+Frequency      | 3           | 60         | 150      | Recency       | -8.402000     | -12.213000        | -4.591000
+Frequency      | 3           | 90         | 120      | Recency       | -2.806000     | -4.083000         | -1.528000
+Frequency      | 3           | 90         | 150      | Recency       | -5.722000     | -8.356000         | -3.088000
+Frequency      | 3           | 120        | 150      | Recency       | -2.917000     | -4.274000         | -1.560000
+Frequency      | 6           | 30         | 60       | Recency       | -1.320000     | -2.014000         | -0.626000
+Frequency      | 6           | 30         | 90       | Recency       | -2.771000     | -4.273000         | -1.270000
+Frequency      | 6           | 30         | 120      | Recency       | -4.361000     | -6.793000         | -1.930000
+Frequency      | 6           | 30         | 150      | Recency       | -6.096000     | -9.584000         | -2.608000
+Frequency      | 6           | 60         | 90       | Recency       | -1.451000     | -2.259000         | -0.643000
+Frequency      | 6           | 60         | 120      | Recency       | -3.041000     | -4.779000         | -1.303000
+Frequency      | 6           | 60         | 150      | Recency       | -4.776000     | -7.572000         | -1.980000
+Frequency      | 6           | 90         | 120      | Recency       | -1.590000     | -2.520000         | -0.659000
+Frequency      | 6           | 90         | 150      | Recency       | -3.325000     | -5.313000         | -1.336000
+Frequency      | 6           | 120        | 150      | Recency       | -1.735000     | -2.793000         | -0.676000
+Recency        | 30          | 1          | 3        | Frequency     | 15.686000     | 12.040000         | 19.331000
+Recency        | 30          | 1          | 6        | Frequency     | 31.084000     | 25.326000         | 36.842000
+Recency        | 30          | 3          | 6        | Frequency     | 15.398000     | 13.187000         | 17.610000
+Recency        | 60          | 1          | 3        | Frequency     | 16.258000     | 12.626000         | 19.891000
+Recency        | 60          | 1          | 6        | Frequency     | 32.878000     | 27.177000         | 38.580000
+Recency        | 60          | 3          | 6        | Frequency     | 16.620000     | 14.475000         | 18.765000
+Recency        | 90          | 1          | 3        | Frequency     | 16.730000     | 13.084000         | 20.375000
+Recency        | 90          | 1          | 6        | Frequency     | 34.578000     | 28.815000         | 40.341000
+Recency        | 90          | 3          | 6        | Frequency     | 17.848000     | 15.648000         | 20.047000
+Recency        | 120         | 1          | 3        | Frequency     | 17.087000     | 13.411000         | 20.763000
+Recency        | 120         | 1          | 6        | Frequency     | 36.151000     | 30.228000         | 42.073000
+Recency        | 120         | 3          | 6        | Frequency     | 19.064000     | 16.690000         | 21.437000
+Recency        | 150         | 1          | 3        | Frequency     | 17.319000     | 13.600000         | 21.039000
+Recency        | 150         | 1          | 6        | Frequency     | 37.565000     | 31.414000         | 43.716000
+Recency        | 150         | 3          | 6        | Frequency     | 20.246000     | 17.610000         | 22.881000
+
+Panel B
+fixed variable | fixed value | from value | to value | limited support
+               |             |            |          | endpoint
+---------------+-------------+------------+----------+---------------------
+Frequency      | 1           | 30         | 60       | False
+Frequency      | 1           | 30         | 90       | False
+Frequency      | 1           | 30         | 120      | False
+Frequency      | 1           | 30         | 150      | False
+Frequency      | 1           | 60         | 90       | False
+Frequency      | 1           | 60         | 120      | False
+Frequency      | 1           | 60         | 150      | False
+Frequency      | 1           | 90         | 120      | False
+Frequency      | 1           | 90         | 150      | False
+Frequency      | 1           | 120        | 150      | False
+Frequency      | 3           | 30         | 60       | False
+Frequency      | 3           | 30         | 90       | False
+Frequency      | 3           | 30         | 120      | True
+Frequency      | 3           | 30         | 150      | True
+Frequency      | 3           | 60         | 90       | False
+Frequency      | 3           | 60         | 120      | True
+Frequency      | 3           | 60         | 150      | True
+Frequency      | 3           | 90         | 120      | True
+Frequency      | 3           | 90         | 150      | True
+Frequency      | 3           | 120        | 150      | True
+Frequency      | 6           | 30         | 60       | True
+Frequency      | 6           | 30         | 90       | True
+Frequency      | 6           | 30         | 120      | True
+Frequency      | 6           | 30         | 150      | True
+Frequency      | 6           | 60         | 90       | True
+Frequency      | 6           | 60         | 120      | True
+Frequency      | 6           | 60         | 150      | True
+Frequency      | 6           | 90         | 120      | True
+Frequency      | 6           | 90         | 150      | True
+Frequency      | 6           | 120        | 150      | True
+Recency        | 30          | 1          | 3        | False
+Recency        | 30          | 1          | 6        | True
+Recency        | 30          | 3          | 6        | True
+Recency        | 60          | 1          | 3        | False
+Recency        | 60          | 1          | 6        | True
+Recency        | 60          | 3          | 6        | True
+Recency        | 90          | 1          | 3        | False
+Recency        | 90          | 1          | 6        | True
+Recency        | 90          | 3          | 6        | True
+Recency        | 120         | 1          | 3        | True
+Recency        | 120         | 1          | 6        | True
+Recency        | 120         | 3          | 6        | True
+Recency        | 150         | 1          | 3        | True
+Recency        | 150         | 1          | 6        | True
+Recency        | 150         | 3          | 6        | True
+
+Difference intervals use the joint delta method: gradient g=p_b(1-p_b)s_b-p_a(1-p_a)s_a;
+SE(delta)=sqrt(g^T V g). CI=100*(delta +/- 1.959964*SE(delta)). This accounts for shared coefficient
+uncertainty; endpoints of separate probability CIs are not subtracted. These are finite conditional
+contrasts, not average marginal effects; no multiplicity adjustment is applied.
+
+INTERPRETATION: Within each frequency, longer recency is associated with lower predicted
+probability. At each recency, higher frequency is associated with higher predicted probability. The
+following compact tables quantify all adjacent recency contrasts and all frequency contrasts; the
+full CSV also contains every nonadjacent recency pair.
+
+Panel A
+fixed variable | fixed value | from value | to value | contrast type | difference pp | 95% CI lower (pp) | 95% CI upper (pp)
+---------------+-------------+------------+----------+---------------+---------------+-------------------+------------------
+Frequency      | 1           | 30         | 60       | Recency       | -3.114000     | -4.410000         | -1.819000
+Frequency      | 1           | 60         | 90       | Recency       | -3.151000     | -4.488000         | -1.814000
+Frequency      | 1           | 90         | 120      | Recency       | -3.163000     | -4.510000         | -1.815000
+Frequency      | 1           | 120        | 150      | Recency       | -3.149000     | -4.475000         | -1.823000
+Frequency      | 3           | 30         | 60       | Recency       | -2.542000     | -3.604000         | -1.480000
+Frequency      | 3           | 60         | 90       | Recency       | -2.679000     | -3.857000         | -1.502000
+Frequency      | 3           | 90         | 120      | Recency       | -2.806000     | -4.083000         | -1.528000
+Frequency      | 3           | 120        | 150      | Recency       | -2.917000     | -4.274000         | -1.560000
+Frequency      | 6           | 30         | 60       | Recency       | -1.320000     | -2.014000         | -0.626000
+Frequency      | 6           | 60         | 90       | Recency       | -1.451000     | -2.259000         | -0.643000
+Frequency      | 6           | 90         | 120      | Recency       | -1.590000     | -2.520000         | -0.659000
+Frequency      | 6           | 120        | 150      | Recency       | -1.735000     | -2.793000         | -0.676000
+Recency        | 30          | 1          | 3        | Frequency     | 15.686000     | 12.040000         | 19.331000
+Recency        | 30          | 1          | 6        | Frequency     | 31.084000     | 25.326000         | 36.842000
+Recency        | 30          | 3          | 6        | Frequency     | 15.398000     | 13.187000         | 17.610000
+Recency        | 60          | 1          | 3        | Frequency     | 16.258000     | 12.626000         | 19.891000
+Recency        | 60          | 1          | 6        | Frequency     | 32.878000     | 27.177000         | 38.580000
+Recency        | 60          | 3          | 6        | Frequency     | 16.620000     | 14.475000         | 18.765000
+Recency        | 90          | 1          | 3        | Frequency     | 16.730000     | 13.084000         | 20.375000
+Recency        | 90          | 1          | 6        | Frequency     | 34.578000     | 28.815000         | 40.341000
+Recency        | 90          | 3          | 6        | Frequency     | 17.848000     | 15.648000         | 20.047000
+Recency        | 120         | 1          | 3        | Frequency     | 17.087000     | 13.411000         | 20.763000
+Recency        | 120         | 1          | 6        | Frequency     | 36.151000     | 30.228000         | 42.073000
+Recency        | 120         | 3          | 6        | Frequency     | 19.064000     | 16.690000         | 21.437000
+Recency        | 150         | 1          | 3        | Frequency     | 17.319000     | 13.600000         | 21.039000
+Recency        | 150         | 1          | 6        | Frequency     | 37.565000     | 31.414000         | 43.716000
+Recency        | 150         | 3          | 6        | Frequency     | 20.246000     | 17.610000         | 22.881000
+
+Panel B
+fixed variable | fixed value | from value | to value | limited support
+               |             |            |          | endpoint
+---------------+-------------+------------+----------+---------------------
+Frequency      | 1           | 30         | 60       | False
+Frequency      | 1           | 60         | 90       | False
+Frequency      | 1           | 90         | 120      | False
+Frequency      | 1           | 120        | 150      | False
+Frequency      | 3           | 30         | 60       | False
+Frequency      | 3           | 60         | 90       | False
+Frequency      | 3           | 90         | 120      | True
+Frequency      | 3           | 120        | 150      | True
+Frequency      | 6           | 30         | 60       | True
+Frequency      | 6           | 60         | 90       | True
+Frequency      | 6           | 90         | 120      | True
+Frequency      | 6           | 120        | 150      | True
+Recency        | 30          | 1          | 3        | False
+Recency        | 30          | 1          | 6        | True
+Recency        | 30          | 3          | 6        | True
+Recency        | 60          | 1          | 3        | False
+Recency        | 60          | 1          | 6        | True
+Recency        | 60          | 3          | 6        | True
+Recency        | 90          | 1          | 3        | False
+Recency        | 90          | 1          | 6        | True
+Recency        | 90          | 3          | 6        | True
+Recency        | 120         | 1          | 3        | True
+Recency        | 120         | 1          | 6        | True
+Recency        | 120         | 3          | 6        | True
+Recency        | 150         | 1          | 3        | True
+Recency        | 150         | 1          | 6        | True
+Recency        | 150         | 3          | 6        | True
+
+MARKETING: Recent and frequent buyers have higher conditional return propensity; this can inform
+retention monitoring and hypotheses for differentiated outreach. A longer lapse among otherwise
+similar buyers suggests a lower modeled return probability. Prioritize supported profiles when
+communicating this pattern; the six-invoice long-lapse scenarios require more evidence. Low
+propensity alone does not identify the customers most responsive to an offer, and high propensity
+may identify customers who would return without one. Test outreach incrementality, costs and margins
+before allocating spending. Repeat propensity is not customer lifetime value or profitability; AOV
+is fixed here and does not measure future profit.
+
+These are hypothetical adjusted model predictions, not observed group repeat rates. The sample
+observed repeat rate is 1,693/2,807 (60.31%), averaging actual outcomes across heterogeneous
+customers. Support counts are counts of covariate neighbors, not observed repeat rates. Profiles
+need not correspond to an actual individual.
+
+NONCAUSAL AND NO INTERACTION CLAIM: These are conditional associations, not effects of making a
+customer purchase more often or changing elapsed time. The logit model has no interaction.
+Probability-scale slopes and frequency gaps vary mechanically through the nonlinear inverse-logit
+even with constant additive logit coefficients; their differences are not evidence of a statistical
+interaction.
+
+LIMITATIONS: Single seasonal cohort, same-sample specification exploration, no independent
+predictive validation, missing IDs and incomplete observed tenure, retained extreme values, and
+uncertain AOV association. Confidence intervals do not resolve sparse support or establish
+out-of-sample performance.
+
+Preservation check: prior model files, feature dataset and outcome dataset have unchanged SHA-256
+hashes. No AMEs, interaction estimation or model comparison performed.

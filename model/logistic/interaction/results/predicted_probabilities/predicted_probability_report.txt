@@ -1,0 +1,109 @@
+INTERACTION MODEL: PREDICTED PROBABILITIES AT THE ORIGINAL ANALYSIS PROFILES
+============================================================================
+
+No prior output directory existed. Uses saved interaction coefficients and full saved covariance,
+with no refitting. All 15 raw profiles are taken directly from the original prediction table using
+round-trip float parsing, not rounded reconstructed medians.
+
+Fixed AOV=286.7966666666667, product variety=26, observed tenure=463 calendar days. Exact equality
+verified against the saved fixed-controls table and original profile columns.
+
+Model design: [1, (recency-60)/30, frequency-3, ln(AOV), ln(variety), tenure/30,
+((recency-60)/30)*(frequency-3)], reordered to saved coefficient labels. Natural logs; no offsets.
+
+COMPLETE TABLE: probabilities and pointwise 95% CIs in percent
+--------------------------------------------------------------
+
+Recency | Frequency | probability | 95% CI lower | 95% CI upper | support
+        |           |             |              |              | classification
+--------+-----------+-------------+--------------+--------------+---------------------
+30      | 1         | 57.351      | 53.280       | 61.325       | Better-supported
+60      | 1         | 54.644      | 51.340       | 57.908       | Better-supported
+90      | 1         | 51.909      | 48.875       | 54.929       | Better-supported
+120     | 1         | 49.163      | 45.768       | 52.565       | Better-supported
+150     | 1         | 46.422      | 42.219       | 50.675       | Better-supported
+30      | 3         | 73.624      | 71.015       | 76.077       | Better-supported
+60      | 3         | 69.508      | 66.461       | 72.393       | Better-supported
+90      | 3         | 65.055      | 60.064       | 69.735       | Better-supported
+120     | 3         | 60.322      | 52.779       | 67.404       | Sparse
+150     | 3         | 55.388      | 45.207       | 65.136       | Sparse
+30      | 6         | 89.302      | 85.803       | 92.020       | Sparse
+60      | 6         | 85.576      | 80.306       | 89.618       | Sparse
+90      | 6         | 80.830      | 70.483       | 88.159       | Sparse
+120     | 6         | 74.979      | 57.195       | 87.047       | Extrapolated
+150     | 6         | 68.047      | 42.409       | 86.032       | Extrapolated
+
+SIX EMPHASIZED BETTER-SUPPORTED PROFILES
+----------------------------------------
+
+Recency | Frequency | probability | 95% CI lower | 95% CI upper | support
+        |           |             |              |              | classification
+--------+-----------+-------------+--------------+--------------+---------------------
+30      | 1         | 57.351      | 53.280       | 61.325       | Better-supported
+60      | 1         | 54.644      | 51.340       | 57.908       | Better-supported
+90      | 1         | 51.909      | 48.875       | 54.929       | Better-supported
+30      | 3         | 73.624      | 71.015       | 76.077       | Better-supported
+60      | 3         | 69.508      | 66.461       | 72.393       | Better-supported
+90      | 3         | 65.055      | 60.064       | 69.735       | Better-supported
+
+VERIFICATION
+------------
+
+check                                              | passed
+---------------------------------------------------+-------
+15 exact requested recency-frequency pairs         | True
+Controls exactly equal saved medians               | True
+All five raw profile columns exactly match         | True
+original analysis                                  |
+Original support classifications unchanged         | True
+Six requested better-supported profiles retained   | True
+Covariance diagonal matches saved SEs              | True
+Row-wise linear predictor and full quadratic       | True
+variance verified                                  |
+
+CI METHOD: eta=x^T beta; SE(eta)=sqrt(x^T V x), using every covariance term. Probability=expit(eta);
+95% CI=[expit(eta-1.959964*SE), expit(eta+1.959964*SE)]. These are intervals for conditional mean
+probabilities, not individual binary-outcome prediction intervals. They condition on the selected
+specification and fixed median values, exclude selection/misspecification uncertainty, and are
+pointwise rather than simultaneous.
+
+SUPPORT: Existing classifications are preserved verbatim in support_flag; the additional display
+labels map broader local support to Better-supported, sparse joint neighborhood to Sparse, and
+outside frequency-specific recency range to Extrapolated. Frequency 1 at all five recencies remains
+better-supported; selecting six profiles for emphasis does not relabel the 120/150-day frequency-1
+profiles.
+
+The original assessment used exact frequency with recency +/-15 days, and a joint neighborhood
+requiring all three controls within their overall IQRs. Fewer than 10 joint neighbors was a
+descriptive flag, not a statistical test or guarantee of invalidity. Frequency 3 at 120/150 days is
+sparse. All six-invoice profiles have limited joint support at the fixed controls; 120/150 days
+additionally exceed its observed recency maximum of 104 days. The prior support counts are copied
+without reclassification.
+
+PRELIMINARY INTERPRETATION: Across the requested grid, predicted return probability decreases with
+longer recency at each frequency and increases with frequency at each recency. The six highlighted
+profiles illustrate the pattern in better-supported neighborhoods. Six-invoice/long-inactivity
+values are model extrapolations or sparse-profile estimates and should not be treated as
+representative observed customer groups. No formal probability contrasts have been computed.
+
+These are hypothetical conditional probabilities of at least one qualifying purchase during
+September 1–November 29, 2011, based on March–August purchasing history (with tenure from available
+pre-cutoff history). They are not observed segment repeat rates, individual guarantees or causal
+effects. Different probability slopes do not independently establish interaction evidence; the saved
+logit interaction remains uncertain (p=0.1126).
+
+DIAGNOSTIC LIMITATIONS: Only three customers have frequency >=6 with recency >90 days. Overall
+median variety 26 is low relative to six-invoice customers, whose median is 77. VIFs of 11.85 for
+frequency and 9.92 for the product indicate dependence; targeted omissions moved interaction
+p-values roughly from 0.068 to 0.214. Joint main-effect curvature p=0.0412 and exploratory
+nonlinear-moderation p=0.00841 leave substantive functional-form concerns. Numerical convergence
+does not resolve those issues. The CIs quantify coefficient uncertainty under the agreed model, not
+the additional uncertainty from weak support or misspecification.
+
+Marketing interpretation should be preliminary: recent and frequent purchasing characterize greater
+modeled return propensity at the selected profiles. These results may motivate retention hypotheses,
+but they do not show which customers will respond incrementally to offers, establish profitability,
+or justify targeting sparse extrapolated segments without further evidence.
+
+No interaction plots, formal probability contrasts, alternative specifications, formal model
+comparison or preferred-model selection were performed.

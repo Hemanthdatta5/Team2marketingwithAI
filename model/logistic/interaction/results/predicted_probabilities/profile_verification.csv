@@ -1,0 +1,8 @@
+check,passed
+15 exact requested recency-frequency pairs,True
+Controls exactly equal saved medians,True
+All five raw profile columns exactly match original analysis,True
+Original support classifications unchanged,True
+Six requested better-supported profiles retained,True
+Covariance diagonal matches saved SEs,True
+Row-wise linear predictor and full quadratic variance verified,True

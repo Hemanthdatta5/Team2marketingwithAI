@@ -1,0 +1,25 @@
+model,contrast,max_gradient_error
+interaction,F=1: R 30→60,3.887255031753689e-10
+interaction,F=1: R 60→90,2.1579627321188788e-10
+interaction,F=1: R 30→90,6.045217659789159e-10
+interaction,F=3: R 30→60,1.5725030166890974e-09
+interaction,F=3: R 60→90,1.5438872680295646e-09
+interaction,F=3: R 30→90,3.1163902569630864e-09
+interaction,R=30: F 1→3,5.051209339690388e-09
+interaction,R=60: F 1→3,3.867431708215463e-09
+interaction,R=90: F 1→3,2.5393407931950662e-09
+interaction,R 30→60: change at F=3 minus change at F=1,1.1782264330850722e-09
+interaction,R 60→90: change at F=3 minus change at F=1,1.3336421134102494e-09
+interaction,R 30→90: change at F=3 minus change at F=1,2.5118685464953217e-09
+original,F=1: R 30→60,4.594751315534218e-10
+original,F=1: R 60→90,2.3635982407399503e-10
+original,F=1: R 30→90,6.958349590968638e-10
+original,F=3: R 30→60,9.791394639524498e-10
+original,F=3: R 60→90,9.788894139717286e-10
+original,F=3: R 30→90,1.9580288501686027e-09
+original,R=30: F 1→3,4.8952403242097375e-09
+original,R=60: F 1→3,4.375575901605089e-09
+original,R=90: F 1→3,3.6330463082379083e-09
+original,R 30→60: change at F=3 minus change at F=1,5.196643254601341e-10
+original,R 60→90: change at F=3 minus change at F=1,7.536318236134321e-10
+original,R 30→90: change at F=3 minus change at F=1,1.2621939327051024e-09

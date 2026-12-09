@@ -62,73 +62,31 @@ model scripts read the customer features from the workspace root. Customer IDs
 must be loaded as strings. Environment verification does not require reading or
 reconstructing these datasets.
 
-### Preserved logistic results
+### Logistic analysis: navigation and execution
 
-- [Preliminary results](model/preliminary_logistic_results/preliminary_model_report.txt):
-  complete raw/transformed estimates and diagnostics, with the reasoning for the
-  subsequent mixed specification (20 files).
-- [Mixed review](model/mixed_logistic_results/mixed_model_review_report.txt):
-  all three specifications, spline diagnostics, influence and sensitivity analysis,
-  probability contrasts and recommendations (35 files).
-- [Methodology](model/logistic_methodology.md): snapshot and purchase-event decisions.
-- [Analysis script](model/logistic_model.py): reproducible calculations and reporting.
+The logistic modeling work now lives in [model/logistic](model/logistic/README.md).
+Four stage-selectable scripts cover preliminary review, the final model and its
+interpretations, the supplementary interaction analysis, and model comparison.
+See the [workflow guide](model/logistic/README.md) for stage commands, dependency
+locations, preservation records and deliberate reproduction into new destinations.
 
-The retained folders previously ended in `20261130_084356_745812` and
-`20261130_085318_911023`, respectively. All their file contents were preserved.
-The incomplete preliminary run ending `084222_523739`, superseded preliminary run
-ending `084242_577300`, and duplicate mixed run ending `085238_143942` were removed
-only after comparing their contents with the retained runs. The later reports
-supersede their narrative; no unique analytical results were discarded.
+- [Final model](model/logistic/final_model/estimation/original_model_report.txt)
+- [Interaction summary](model/logistic/interaction/results/interaction_summary.md)
+- [Model selection](model/logistic/comparison/results/model_selection_report.txt)
+- [Methodology](model/logistic/logistic_methodology.md)
 
-### Future execution and output policy
-
-Environment setup does not run preprocessing, feature construction, or models.
-When a new model execution is explicitly intended, use a descriptive, new output
-directory (relative paths are resolved from the project root):
+Safe prerequisite checks (no analysis or output writes):
 
 ```sh
-.venv/bin/python model/logistic_model.py --output-dir model/reviews/mixed_reproduction_v1
+.venv/bin/python -B model/logistic/final_model/final_model_analysis.py --stage all --check
+.venv/bin/python -B model/logistic/interaction/interaction_analysis.py --stage all --check
 ```
 
-This command estimates the existing models and sensitivity fits; **it was not run
-during this maintenance task**. It requires the existing customer feature CSV.
-The script now requires `--output-dir` and refuses an existing destination before
-reading data or fitting models. There is no automatic timestamped folder creation
-or overwrite option. Keep all completed result folders as immutable records;
-use a new named review only for a substantive change or deliberate reproduction.
-A failed run can still leave a partial folder; inspect it before deciding on cleanup.
-
-Numerical recommendation summaries are generated from calculated tables rather
-than copied constants. This changes reporting only; specifications, fitting,
-splines, thresholds and sensitivity definitions remain unchanged. Historical reports
-were not regenerated. The 2,807-customer eligibility assertion remains intentional.
-
-The saved raw-model influence warnings about division by zero/invalid multiplication
-remain documented. The script uses expected information and verifies finite influence
-measures; the warnings do not disappear simply by selecting the correct interpreter.
-Missing-import editor warnings, in contrast, arise from selecting an environment
-without the required libraries. No models were re-estimated to validate this setup.
-
-### Adopted original model
-
-The mixed specification has now been adopted and re-estimated as the original model.
-See [methodological decisions](model/logistic_methodology.md#adopted-original-logistic-regression-model) and
-[original results](model/original_logistic_results/original_model_report.txt).
-Run `.venv/bin/python model/logistic_original.py` only when a new original-model
-execution is intended; it refuses to overwrite the completed output directory.
-This original-only script does not perform the broader review script's odds-ratio,
-prediction, or case-omission analyses. Prior review results remain preserved.
-
-
-### Completed odds-ratio reporting
-
-See `model/original_logistic_odds_ratios/odds_ratio_report.txt` for the completed
-interpretation. `.venv/bin/python model/logistic_odds_ratios.py` reads the saved
-original coefficients without refitting, but refuses to overwrite its existing
-output directory. Likewise, `logistic_original.py` refuses its existing destination.
-These commands document the scripts; do not delete or rename completed output
-folders merely to rerun them. A future execution requires an explicitly agreed
-output plan. No analytical script is part of environment verification.
+No stage runs without an explicit `--stage`. Existing outputs are protected.
+Estimation and full-workflow stages must only be used when a model execution is
+intended; reorganization did not run them. Use a new `--output-root` for deliberate
+reproduction. Previous README instructions, historical folder naming details and
+standalone sources are preserved in `model/logistic/legacy_sources.zip`.
 
 ## Legacy brewery project notes (historical)
 

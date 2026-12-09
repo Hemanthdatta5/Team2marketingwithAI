@@ -1,0 +1,367 @@
+RECENCY × FREQUENCY INTERACTION — DIAGNOSTICS
+=============================================
+
+Primary estimates are loaded unchanged. All 2,807 CustomerID/outcome pairs match the saved
+interaction manifest. No primary or original model refit. Internal fitted means are used solely for
+residual, information and influence calculations; no scenario prediction analysis or conditional
+odds ratios.
+
+NUMERICAL STABILITY
+-------------------
+
+Statistic                                 | Value
+------------------------------------------+-----------------------------------------------------------------------
+N                                         | 2807
+saved converged                           | True
+saved iterations                          | 7
+design rank                               | 7
+finite coefficients SE covariance         | True
+covariance symmetry max error             | 0.000000
+covariance min eigenvalue                 | 0.000007
+covariance information max abs difference | 1.906002e-10
+saved recomputed LL abs difference        | 0.000000
+max abs standardized score                | 5.462297e-13
+raw information condition                 | 14402.933006
+standardized information condition        | 54.113979
+standardized design condition             | 7.302299
+newton correction max SE units            | 1.374089e-14
+complete separation                       | False
+quasi or complete separation              | False
+quasi margin objective                    | -0.000000
+complete LP status                        | The problem is infeasible. (HiGHS Status 8: model_status is
+                                          | Infeasible; primal_status is Infeasible)
+quasi LP status                           | Optimization terminated successfully. (HiGHS Status 7: Optimal)
+minimum internal fitted probability       | 0.157722
+maximum internal fitted probability       | 1.000000
+internal probabilities above 1 minus 1e 6 | 7
+
+Saved convergence is verified by finite coefficients/SEs, covariance symmetry and positive
+definiteness, agreement with inverse information, saved/recomputed likelihood and small score/Newton
+correction at saved beta. Condition numbers are reported after scaling as well as raw; differing
+units inflate raw conditioning. Complete separation LP seeks all signed margins >=1;
+quasi-separation LP seeks nonnegative margins with positive total, bounding coefficients to fix
+scale. Numerical threshold for positive total is 1e-7; optimizer success alone is not the separation
+test.
+
+MULTICOLLINEARITY
+-----------------
+
+Term                 | VIF       | VIF without product
+                     |           | column
+---------------------+-----------+---------------------
+recency_centered     | 3.309696  | 1.221748
+frequency_centered   | 11.847359 | 1.305226
+ln_average_order_val | 1.301335  | 1.284895
+ue                   |           |
+ln_product_variety   | 1.715262  | 1.607208
+tenure_30_days       | 1.064389  | 1.056625
+recency_frequency_in | 9.917007  | NaN
+teraction            |           |
+
+VIFs regress each design column on all other columns with an intercept. The no-product-column VIFs
+are design-only calculations, not fitted alternative outcome models. An interaction can be
+correlated with its parent terms despite centering, especially with skewness and uneven support.
+Main effects refer to F=3 and R=60; their conditional meanings and precision must be considered
+alongside VIFs, not a universal cutoff.
+
+JOINT SUPPORT
+-------------
+
+Frequency | 1   | 2   | 3   | 4–5 | 6–10 | 11+
+----------+-----+-----+-----+-----+------+----
+Recency   |     |     |     |     |      |
+1–30      | 183 | 182 | 120 | 200 | 141  | 84
+31–60     | 189 | 156 | 97  | 85  | 39   | 4
+61–90     | 214 | 125 | 62  | 29  | 9    | 0
+91–120    | 236 | 95  | 27  | 11  | 3    | 0
+121–150   | 190 | 30  | 7   | 0   | 0    | 0
+151–184   | 269 | 17  | 3   | 0   | 0    | 0
+
+Frequency >=6 and recency >90 has only three customers: 14227 (6,97), 17504 (7,107), 18008 (6,104).
+No frequency >=4 occurs beyond 120 days, and none with frequency >=11 beyond 60 days. There are 88
+customers with >=11 invoices, 84 at recency <=30. This wedge-shaped distribution limits independent
+information on the interaction and makes high-frequency/long-inactivity interpretation heavily
+dependent on extrapolation. Global ranges alone do not establish joint support. Counts use
+descriptive bins, not model terms.
+
+INFLUENCE SUMMARY
+-----------------
+
+Statistic                             | Value
+--------------------------------------+---------
+max leverage                          | 0.038364
+leverage threshold                    | 0.004988
+leverage flags                        | 155
+max cooks distance                    | 0.033365
+cooks threshold                       | 0.001425
+cooks flags                           | 86
+max abs interaction DFBETA            | 0.328551
+DFBETA threshold                      | 0.037749
+interaction DFBETA flags              | 109
+max abs standardized pearson residual | 8.221575
+abs standardized residual above 3     | 11
+
+TOP ABSOLUTE INTERACTION DFBETAs
+--------------------------------
+
+Panel A
+Customer ID | Recency | Frequency | Repeat purchase | Average order value | Product variety | Observed tenure | leverage | cooks distance
+------------+---------+-----------+-----------------+---------------------+-----------------+-----------------+----------+---------------
+17504       | 107     | 7         | 0               | 315.657143          | 85              | 570             | 0.019831 | 0.020402
+18073       | 15      | 12        | 0               | 318.126667          | 22              | 98              | 0.003443 | 0.033365
+16180       | 1       | 8         | 0               | 1281.772500         | 90              | 435             | 0.002725 | 0.016404
+14573       | 80      | 7         | 0               | 153.024286          | 78              | 601             | 0.007791 | 0.010379
+14364       | 9       | 8         | 0               | 464.668750          | 61              | 112             | 0.004202 | 0.013098
+15508       | 90      | 6         | 0               | 166.185000          | 77              | 136             | 0.013981 | 0.007835
+16553       | 64      | 9         | 0               | 419.375556          | 45              | 567             | 0.005194 | 0.014601
+17874       | 86      | 6         | 0               | 106.260000          | 36              | 156             | 0.014250 | 0.006630
+17770       | 99      | 5         | 0               | 228.654000          | 33              | 183             | 0.014355 | 0.004837
+13884       | 178     | 3         | 1               | 65.416667           | 10              | 371             | 0.016755 | 0.004004
+
+Panel B
+Customer ID | Recency | Frequency | pearson residual | standardized pearson | interaction DFBETA | max abs DFBETA | leverage flag
+            |         |           |                  | residual             |                    |                |
+------------+---------+-----------+------------------+----------------------+--------------------+----------------+--------------
+17504       | 107     | 7         | -2.630376        | -2.656851            | -0.328551          | 0.330243       | True
+18073       | 15      | 12        | -8.207408        | -8.221575            | 0.251473           | 0.259036       | False
+16180       | 1       | 8         | -6.473804        | -6.482642            | 0.240800           | 0.240800       | False
+14573       | 80      | 7         | -3.029836        | -3.041709            | -0.198253          | 0.225170       | True
+14364       | 9       | 8         | -4.651549        | -4.661353            | 0.189741           | 0.189741       | False
+15508       | 90      | 6         | -1.952946        | -1.966743            | -0.179457          | 0.189299       | True
+16553       | 64      | 9         | -4.412902        | -4.424407            | -0.174999          | 0.309557       | True
+17874       | 86      | 6         | -1.778951        | -1.791763            | -0.159603          | 0.180198       | True
+17770       | 99      | 5         | -1.513765        | -1.524748            | -0.149812          | 0.156029       | True
+13884       | 178     | 3         | 1.271710         | 1.282499             | 0.141034           | 0.155121       | True
+
+Panel C
+Customer ID | Recency | Frequency | cooks flag | interaction DFBETA   | standardized
+            |         |           |            | flag                 | residual abs above 3
+------------+---------+-----------+------------+----------------------+---------------------
+17504       | 107     | 7         | True       | True                 | False
+18073       | 15      | 12        | True       | True                 | True
+16180       | 1       | 8         | True       | True                 | True
+14573       | 80      | 7         | True       | True                 | True
+14364       | 9       | 8         | True       | True                 | True
+15508       | 90      | 6         | True       | True                 | False
+16553       | 64      | 9         | True       | True                 | True
+17874       | 86      | 6         | True       | True                 | False
+17770       | 99      | 5         | True       | True                 | False
+13884       | 178     | 3         | True       | True                 | False
+
+TOP COOK DISTANCES
+------------------
+
+Panel A
+Customer ID | Recency | Frequency | Repeat purchase | Average order value | Product variety | Observed tenure | leverage | cooks distance
+------------+---------+-----------+-----------------+---------------------+-----------------+-----------------+----------+---------------
+18073       | 15      | 12        | 0               | 318.126667          | 22              | 98              | 0.003443 | 0.033365
+17504       | 107     | 7         | 0               | 315.657143          | 85              | 570             | 0.019831 | 0.020402
+16180       | 1       | 8         | 0               | 1281.772500         | 90              | 435             | 0.002725 | 0.016404
+16553       | 64      | 9         | 0               | 419.375556          | 45              | 567             | 0.005194 | 0.014601
+14364       | 9       | 8         | 0               | 464.668750          | 61              | 112             | 0.004202 | 0.013098
+16919       | 57      | 9         | 0               | 226.843333          | 117             | 378             | 0.003681 | 0.011541
+14573       | 80      | 7         | 0               | 153.024286          | 78              | 601             | 0.007791 | 0.010379
+15508       | 90      | 6         | 0               | 166.185000          | 77              | 136             | 0.013981 | 0.007835
+13082       | 27      | 8         | 0               | 404.273750          | 56              | 618             | 0.002005 | 0.007800
+17874       | 86      | 6         | 0               | 106.260000          | 36              | 156             | 0.014250 | 0.006630
+
+Panel B
+Customer ID | Recency | Frequency | pearson residual | standardized pearson | interaction DFBETA | max abs DFBETA | leverage flag
+            |         |           |                  | residual             |                    |                |
+------------+---------+-----------+------------------+----------------------+--------------------+----------------+--------------
+18073       | 15      | 12        | -8.207408        | -8.221575            | 0.251473           | 0.259036       | False
+17504       | 107     | 7         | -2.630376        | -2.656851            | -0.328551          | 0.330243       | True
+16180       | 1       | 8         | -6.473804        | -6.482642            | 0.240800           | 0.240800       | False
+16553       | 64      | 9         | -4.412902        | -4.424407            | -0.174999          | 0.309557       | True
+14364       | 9       | 8         | -4.651549        | -4.661353            | 0.189741           | 0.189741       | False
+16919       | 57      | 9         | -4.667610        | -4.676224            | -0.118541          | 0.269028       | False
+14573       | 80      | 7         | -3.029836        | -3.041709            | -0.198253          | 0.225170       | True
+15508       | 90      | 6         | -1.952946        | -1.966743            | -0.179457          | 0.189299       | True
+13082       | 27      | 8         | -5.207741        | -5.212970            | 0.077189           | 0.152805       | False
+17874       | 86      | 6         | -1.778951        | -1.791763            | -0.159603          | 0.180198       | True
+
+Panel C
+Customer ID | Recency | Frequency | cooks flag | interaction DFBETA   | standardized
+            |         |           |            | flag                 | residual abs above 3
+------------+---------+-----------+------------+----------------------+---------------------
+18073       | 15      | 12        | True       | True                 | True
+17504       | 107     | 7         | True       | True                 | False
+16180       | 1       | 8         | True       | True                 | True
+16553       | 64      | 9         | True       | True                 | True
+14364       | 9       | 8         | True       | True                 | True
+16919       | 57      | 9         | True       | True                 | True
+14573       | 80      | 7         | True       | True                 | True
+15508       | 90      | 6         | True       | True                 | False
+13082       | 27      | 8         | True       | True                 | True
+17874       | 86      | 6         | True       | True                 | False
+
+Leverage h_i=q_i*x_i^T V x_i. Standardized residuals are Pearson residuals divided by sqrt(1-h_i).
+Cook distance=Pearson_i^2*h_i/[k*(1-h_i)^2]. DFBETA_j approximates
+(beta_full-beta_deleted)_j/SE_full_j using V*x_i*(y_i-p_i)/(1-h_i). Expected information is
+appropriate for canonical Bernoulli logit; stable inverse-logit complements avoid zero residual
+artifacts near p=1. These are one-step deletion approximations, not exact case-removal fits.
+Thresholds 2k/n, 4/n, 2/sqrt(n) are review flags, not deletion criteria.
+
+TARGETED SUPPLEMENTARY SENSITIVITY
+----------------------------------
+
+Panel A
+check                | justification        | omitted IDs       | N    | interaction          | interaction SE | interaction z
+                     |                      |                   |      | coefficient          |                |
+---------------------+----------------------+-------------------+------+----------------------+----------------+--------------
+omit_17504           | Top three absolute   | 17504             | 2806 | -0.036668            | 0.029506       | -1.242744
+                     | interaction DFBETA   |                   |      |                      |                |
+                     | or top three Cook    |                   |      |                      |                |
+                     | distance             |                   |      |                      |                |
+omit_18073           | Top three absolute   | 18073             | 2806 | -0.053926            | 0.029587       | -1.822595
+                     | interaction DFBETA   |                   |      |                      |                |
+                     | or top three Cook    |                   |      |                      |                |
+                     | distance             |                   |      |                      |                |
+omit_16180           | Top three absolute   | 16180             | 2806 | -0.053489            | 0.029460       | -1.815659
+                     | interaction DFBETA   |                   |      |                      |                |
+                     | or top three Cook    |                   |      |                      |                |
+                     | distance             |                   |      |                      |                |
+omit_top3_interactio | Joint influence of   | 17504,18073,16180 | 2804 | -0.051791            | 0.030172       | -1.716536
+n                    | top three            |                   |      |                      |                |
+                     | interaction DFBETA   |                   |      |                      |                |
+                     | cases                |                   |      |                      |                |
+omit_sparse_high_fre | Sparse joint cell:   | 14227,17504,18008 | 2804 | -0.039603            | 0.029831       | -1.327567
+quency_long_recency  | frequency >=6 and    |                   |      |                      |                |
+                     | recency >90 days     |                   |      |                      |                |
+                     | (predefined from     |                   |      |                      |                |
+                     | support inspection)  |                   |      |                      |                |
+
+Panel B
+check                | interaction p | 95% CI lower | 95% CI upper | coefficient change | change in primary SE
+                     |               |              |              |                    | units
+---------------------+---------------+--------------+--------------+--------------------+---------------------
+omit_17504           | 0.213962      | -0.094499    | 0.021162     | 0.009656           | 0.330687
+omit_18073           | 0.068365      | -0.111916    | 0.004064     | -0.007601          | -0.260327
+omit_16180           | 0.069423      | -0.111228    | 0.004251     | -0.007164          | -0.245360
+omit_top3_interactio | 0.086064      | -0.110927    | 0.007345     | -0.005467          | -0.187219
+n                    |               |              |              |                    |
+omit_sparse_high_fre | 0.184321      | -0.098070    | 0.018865     | 0.006722           | 0.230196
+quency_long_recency  |               |              |              |                    |
+
+Before fitting sensitivity models, selection was fixed to single omissions of the top three absolute
+interaction DFBETA and top three Cook cases (deduplicated), joint omission of the top three
+interaction cases, and joint omission of the three customers in the sparse >=6-invoice/>90-day
+group. These checks assess individual and tail support dependence. No threshold flags alone caused
+permanent deletion; no omission was sought to obtain significance. All primary estimates retain
+2,807 customers. Auxiliary coefficient tables, denominators, IDs and convergence statuses are saved.
+Sample-dependent p-value crossings are exploratory sensitivity evidence, not preferred
+specifications.
+
+FUNCTIONAL FORM
+---------------
+
+Term | test                 | df  | LR        | p-value  | Holm p five main
+     |                      |     |           |          | effect tests
+-----+----------------------+-----+-----------+----------+---------------------
+All  | five main-effect     | 10  | 18.926619 | 0.041205 | NaN
+     | curvatures           |     |           |          |
+     | recency_centered     | 2   | 5.028386  | 0.080928 | 0.323713
+     | frequency_centered   | 2   | 3.472444  | 0.176185 | 0.528554
+     | ln_average_order_val | 2   | 2.904194  | 0.234079 | 0.528554
+     | ue                   |     |           |          |
+     | ln_product_variety   | 2   | 1.706466  | 0.426035 | 0.528554
+     | tenure_30_days       | 2   | 6.921181  | 0.031411 | 0.157056
+
+All five main effects receive two restricted cubic spline nonlinear terms each while retaining the
+agreed product term. Four knots use 5th/35th/65th/95th percentiles except frequency uses 1,2,4,8 to
+avoid repeated quantiles, consistent with prior diagnostics. The omnibus diagnostic compares this
+nested flexible extension with the saved primary likelihood (10 df). Each two-df predictor test
+removes only its curvature from the flexible fit, leaving the other controls flexible. Holm
+adjustment covers these five tests, not the entire exploratory diagnostic sequence.
+
+LIMITED BILINEARITY CHECK
+-------------------------
+
+Term | test                 | df  | LR        | p-value
+-----+----------------------+-----+-----------+---------
+Four | nonlinear moderation | 4   | 13.675072 | 0.008408
+     | terms beyond         |     |           |
+     | flexible main        |     |           |
+     | effects              |     |           |
+
+The additional four terms are recency nonlinear spline bases times centered frequency, and frequency
+nonlinear bases times centered recency, retaining the flexible additive bases and original
+interaction. This is a targeted nonlinear-moderation diagnostic, not alternative-interaction
+selection. It is not a full arbitrary two-dimensional surface. Sparse support limits power and
+interpretability. Nested likelihood tests here assess functional form, not formal selection between
+the original and interaction models; no AIC/BIC ranking or preferred model is produced.
+
+AUXILIARY FIT STATUS
+--------------------
+
+fit                  | N    | parameters | rank | converged | warnings
+---------------------+------+------------+------+-----------+---------
+omit_17504           | 2806 | 7          | 7    | True      |
+omit_18073           | 2806 | 7          | 7    | True      |
+omit_16180           | 2806 | 7          | 7    | True      |
+omit_top3_interactio | 2804 | 7          | 7    | True      |
+n                    |      |            |      |           |
+omit_sparse_high_fre | 2804 | 7          | 7    | True      |
+quency_long_recency  |      |            |      |           |
+all_five_main_effect | 2807 | 17         | 17   | True      |
+_curvature           |      |            |      |           |
+curvature_reduced_re | 2807 | 15         | 15   | True      |
+cency_centered       |      |            |      |           |
+curvature_reduced_fr | 2807 | 15         | 15   | True      |
+equency_centered     |      |            |      |           |
+curvature_reduced_ln | 2807 | 15         | 15   | True      |
+_average_order_value |      |            |      |           |
+curvature_reduced_ln | 2807 | 15         | 15   | True      |
+_product_variety     |      |            |      |           |
+curvature_reduced_te | 2807 | 15         | 15   | True      |
+nure_30_days         |      |            |      |           |
+nonlinear_moderation | 2807 | 21         | 21   | True      |
+_diagnostic          |      |            |      |           |
+
+LIMITATIONS: Nonrejection does not establish correct functional form. Curvature, omitted variables
+and sparse tails can affect interaction estimates. Results remain conditional, noncausal
+associations in a selected seasonal cohort, with incomplete histories and prior same-sample
+specification exploration. Convergence and low VIF alone cannot establish stable interaction
+inference.
+
+Preservation verified: all prior model files, saved estimates and datasets retain identical SHA-256
+hashes. No permanent exclusions or primary specification changes.
+
+DIAGNOSTIC SUMMARY AND READINESS
+================================
+
+The primary fit is numerically stable: convergence, score, covariance and separation checks are
+satisfactory. Seven fitted means lie extremely near one; these are internal diagnostics, not
+evidence of separation or validated tail predictions. The large raw condition number is partly
+scaling; standardized information conditioning is much less extreme.
+
+Introducing the product column materially increases linear dependence for frequency and the product
+term, and moderately for recency. This does not invalidate the model or justify removing required
+main effects, but contributes to uncertainty about separate conditional slopes. Centering improves
+reference interpretation; it does not remove dependence created by the skewed joint distribution.
+
+The largest interaction-influence case is customer 17504: seven invoices, recency 107 days, no
+observed repeat. This customer is one of only three high-frequency/long-recency customers. Customers
+18073 and 16180 are frequent, recently active non-repeaters. Their influence is substantively
+understandable rather than evidence of invalid transactions. All targeted omission estimates remain
+negative and all 95% intervals include zero. Direction and the conventional 5% conclusion are stable
+in these checks; magnitude and p-values move enough to retain an uncertainty caveat. These few
+checks do not establish global robustness.
+
+Functional-form adequacy is a material unresolved concern: the omnibus main-effect curvature
+diagnostic rejects at 5%, although no individual predictor does after the five-test Holm adjustment.
+The targeted nonlinear-moderation diagnostic also rejects. This suggests the simple bilinear
+interaction may leave structure unmodeled; it does not isolate the correct replacement, establish
+causal moderation, or prove the evidence is independent of sparse-tail observations. The moderation
+test is exploratory and not adjusted across the broader diagnostic sequence. All auxiliary fits
+converged without fitting warnings and had full-rank designs.
+
+The saved model is computationally usable for cautious further interpretation, but it should not be
+described as having passed functional-form adequacy or as providing robust evidence of a
+recency-frequency interaction. Sparse high-frequency/long-inactivity support, collinearity and
+curvature deserve explicit qualifications. No preferred model is selected. The primary
+2,807-customer model remains unchanged.
+
+IMPLEMENTATION NOTE: A pandas dtype FutureWarning occurred during standardized-design construction,
+not during estimation. Casting the diagnostic copy explicitly to float resolves it for future
+execution without changing the calculations or saved results.

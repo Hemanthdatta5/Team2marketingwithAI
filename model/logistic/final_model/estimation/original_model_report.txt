@@ -1,0 +1,144 @@
+FINALIZED ORIGINAL LOGISTIC SPECIFICATION — FULL SAMPLE
+=======================================================
+
+N=2807; repeat_purchase=1: 1693; repeat_purchase=0: 1114. No missing model variables or duplicate
+IDs.
+
+Observation March 1–August 31, 2011; outcome September 1–November 29, 2011.
+
+Y_i | X_i ~ Bernoulli(p_i); log[p_i/(1-p_i)] = beta_0 + beta_R*(R_i/30) + beta_F*F_i +
+beta_A*ln(A_i) + beta_V*ln(V_i) + beta_T*(T_i/30).
+
+R=recency (calendar days), F=distinct qualifying observation invoices, A=average order value,
+V=distinct merchandise StockCodes, T=observed customer tenure (calendar days). Natural logarithms;
+no offsets.
+
+Estimated logit = -1.88111819 -0.12654966*(R/30) +0.35207242*F +0.11048191*ln(A) +0.26403850*ln(V)
++0.03122919*(T/30).
+
+Unpenalized Bernoulli maximum likelihood via IRLS, model-based standard errors and Wald 95%
+confidence intervals.
+
+Term                | Coefficient | SE       | z         | p-value      | 95% CI lower | 95% CI upper
+--------------------+-------------+----------+-----------+--------------+--------------+-------------
+Intercept           | -1.881118   | 0.337735 | -5.569802 | 2.550291e-08 | -2.543067    | -1.219169
+Recency             | -0.126550   | 0.027532 | -4.596518 | 4.296105e-06 | -0.180511    | -0.072589
+Frequency           | 0.352072    | 0.039955 | 8.811645  | 1.233223e-18 | 0.273761     | 0.430383
+Average order value | 0.110482    | 0.063195 | 1.748275  | 8.041639e-02 | -0.013378    | 0.234341
+Product variety     | 0.264039    | 0.050997 | 5.177508  | 2.248692e-07 | 0.164086     | 0.363991
+Observed tenure     | 0.031229    | 0.006268 | 4.982487  | 6.277216e-07 | 0.018945     | 0.043514
+
+N    | Parameters (incl.    | Log-likelihood | AIC         | BIC         | McFadden pseudo-R2 | null log likelihood
+     | intercept)           |                |             |             |                    |
+-----+----------------------+----------------+-------------+-------------+--------------------+--------------------
+2807 | 6                    | -1605.394831   | 3222.789661 | 3258.428891 | 0.148566           | -1885.518130
+
+Current fit: converged=True, iterations=7, design rank=6, warnings=[].
+
+Current predictor VIFs:
+
+Predictor           | VIF
+--------------------+---------
+Recency             | 1.221748
+Frequency           | 1.305226
+Average order value | 1.284895
+Product variety     | 1.607208
+Observed tenure     | 1.056625
+
+Comparison with saved mixed specification (relative/absolute tolerance 1e-10):
+
+quantity       | maximum absolute     | matches previous
+               | difference           |
+---------------+----------------------+-----------------
+coefficient    | 0.000000e+00         | True
+standard_error | 0.000000e+00         | True
+z              | 0.000000e+00         | True
+p_value        | 0.000000e+00         | True
+ci_lower       | 0.000000e+00         | True
+ci_upper       | 0.000000e+00         | True
+log_likelihood | 0.000000e+00         | True
+AIC            | 0.000000e+00         | True
+BIC            | 0.000000e+00         | True
+McFadden_R2    | 1.110223e-16         | True
+
+Previously completed diagnostics, reproduced from the mixed review, NOT re-estimated:
+
+Statistic                     | Value
+------------------------------+---------
+Model                         | mixed
+complete separation           | False
+quasi or complete separation  | False
+max leverage                  | 0.035805
+leverage above 2p over n      | 142
+max cooks distance            | 0.026544
+cooks above 4 over n          | 84
+max abs DFBETA                | 0.389975
+DFBETA flag customers         | 461
+all influence measures finite | True
+
+Panel A
+Model | Curvature test      | df  | LR statistic | p-value  | restricted ll | flexible ll  | flexible AIC | converged
+------+---------------------+-----+--------------+----------+---------------+--------------+--------------+----------
+mixed | All five predictors | 10  | 14.553056    | 0.149226 | -1605.394831  | -1598.118303 | 3228.236605  | True
+mixed | Recency             | 2   | 1.393770     | 0.498135 | -1598.815187  | -1598.118303 | 3228.236605  | True
+mixed | Frequency           | 2   | 1.803625     | 0.405833 | -1599.020115  | -1598.118303 | 3228.236605  | True
+mixed | Average order value | 2   | 3.086588     | 0.213676 | -1599.661597  | -1598.118303 | 3228.236605  | True
+mixed | Product variety     | 2   | 1.690112     | 0.429533 | -1598.963359  | -1598.118303 | 3228.236605  | True
+mixed | Observed tenure     | 2   | 7.233183     | 0.026874 | -1601.734894  | -1598.118303 | 3228.236605  | True
+
+Panel B
+Model | Curvature test      | Holm p within five
+      |                     | predictor tests
+------+---------------------+---------------------
+mixed | All five predictors | NaN
+mixed | Recency             | 1.000000
+mixed | Frequency           | 1.000000
+mixed | Average order value | 0.854704
+mixed | Product variety     | 1.000000
+mixed | Observed tenure     | 0.134371
+
+Interpretation, holding all other predictors constant:
+
+Recency: another 30 days since the last purchase is associated with 0.1265 lower log-odds of repeat
+purchase (negative association, p=4.296e-06). More recently active customers tend to return.
+
+Frequency: one additional invoice is associated with 0.3521 higher log-odds (p=1.233e-18),
+consistent with persistence in purchasing activity.
+
+Average order value: positive log-scale coefficient 0.1105 (p=0.08042); the 95% CI includes zero.
+The evidence does not establish an independent association at 5%, nor demonstrate absence of one.
+Retained for theoretical relevance.
+
+Product variety: positive log-scale coefficient 0.2640 (p=2.249e-07); broader merchandise purchasing
+is associated with greater repeat-purchase likelihood.
+
+Tenure: another 30 observed days is associated with 0.0312 higher log-odds (p=6.277e-07). This is
+observed history, not actual relationship duration.
+
+For logged A and V, a change from x1 to x2 changes the linear predictor by beta*ln(x2/x1). These
+coefficients are not percentage-point changes in probability. Intercept refers to zero frequency and
+other reference values outside the eligible customer population and has no useful standalone
+behavioral interpretation.
+
+Selection rationale: mixed improves AIC/BIC by about 15 points over each previous equally sized
+specification. Raw AOV and fully transformed log-frequency showed omitted-curvature concerns. Mixed
+omnibus curvature p=0.149 and all Holm-adjusted predictor tests exceed .05; nonrejection does not
+prove correct form. Logarithms were not selected solely for skewness.
+
+Remaining uncertainty: tenure curvature p=0.0269 before correction, Holm p=0.134. In the prior
+sensitivity analysis, temporarily omitting 15098 and 15749 changed mixed coefficients by at most
+0.313 full-model SE, but log-AOV p changed from 0.0804 to 0.0449. Individual top-case omissions
+changed coefficients by up to 0.397 SE. All observations remain in this original model; threshold
+crossings do not resolve the uncertainty.
+
+No causal claims: conditional associations in one selected identifiable-customer cohort and seasonal
+window may reflect omitted factors, customer composition and incomplete histories. Prior same-sample
+specification exploration makes inference exploratory rather than independent confirmation.
+Pseudo-R-squared is not a proportion of variance explained. In-sample fit is not predictive
+validation.
+
+Source datasets and all preliminary/mixed-review output checksums unchanged. No odds ratios,
+separate predictions, marginal effects, interaction terms, or case-omission refits were calculated
+in this run.
+
+Software: numpy 2.3.5, pandas 2.2.3, statsmodels 0.15.0.

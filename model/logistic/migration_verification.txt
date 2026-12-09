@@ -1,0 +1,21 @@
+Reorganization verification (no analytical stages executed)
+
+Preserved analytical/result files, byte-identical after moves: 139
+Unrelated project files verified unchanged: 140
+Legacy source scripts preserved byte-for-byte in archive: 11
+Original README and methodology preserved in archive; active links/instructions updated.
+Consolidated scripts compiled and imported without execution: 4
+Stage bodies match archived source AST after path/routing-only adaptation: 11
+Read-only stage prerequisite checks passed: 11
+Existing-output guards passed with analytical callables disabled: 11
+Active local Markdown links checked: 63
+Dependency imports passed: 19 modules; all 23 version pins match.
+Python: 3.12.14; interpreter prefix: /Users/walnut/Downloads/Marketing Analytics/FINAL PROJECT/Team2marketingwithAI-synced/.venv
+
+No models fitted, statistical calculations rerun, or analytical outputs regenerated.
+End-to-end numerical reproduction deliberately not executed. Historical reports and
+checksum paths remain original provenance; the migration manifest maps relocations.
+
+All-stage sequencing/custom-root routing verified for all four scripts using temporary
+placeholder files with analytical callables replaced by stubs. No analytical outputs
+were generated. pip check also reports no broken requirements.
