@@ -1,0 +1,17 @@
+profile_id,nearby_customers,nearby_proportion,support_flag,within_all_marginal_ranges,tenure_at_least_recency
+recency_30,15,0.0053437833986462414,Modest local support,True,True
+recency_60,12,0.0042750267189169931,Modest local support,True,True
+recency_90,6,0.0021375133594584966,Limited local support,True,True
+frequency_1,8,0.0028500178126113287,Limited local support,True,True
+frequency_2,12,0.0042750267189169931,Modest local support,True,True
+frequency_3,7,0.0024937655860349127,Limited local support,True,True
+average_order_value_200,10,0.0035625222657641609,Modest local support,True,True
+average_order_value_286.797,12,0.0042750267189169931,Modest local support,True,True
+average_order_value_400,11,0.003918774492340577,Modest local support,True,True
+product_variety_20,9,0.0032062700391877448,Limited local support,True,True
+product_variety_26,12,0.0042750267189169931,Modest local support,True,True
+product_variety_40,12,0.0042750267189169931,Modest local support,True,True
+customer_tenure_180,9,0.0032062700391877448,Limited local support,True,True
+customer_tenure_365,7,0.0024937655860349127,Limited local support,True,True
+customer_tenure_463,12,0.0042750267189169931,Modest local support,True,True
+customer_tenure_600,9,0.0032062700391877448,Limited local support,True,True

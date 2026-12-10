@@ -1,0 +1,6 @@
+predictor,reference_value,reference_basis
+recency,60,Rounded monthly reference near median 56
+frequency,2,Sample median
+average_order_value,286.79666666666668,Sample median
+product_variety,26,Sample median
+customer_tenure,463,Sample median

@@ -1,0 +1,17 @@
+predictor,selected_value,rationale
+recency,30,Monthly intervals consistent with earlier profiles
+recency,60,Monthly intervals consistent with earlier profiles
+recency,90,Monthly intervals consistent with earlier profiles
+frequency,1,"Lower quartile, median and upper quartile"
+frequency,2,"Lower quartile, median and upper quartile"
+frequency,3,"Lower quartile, median and upper quartile"
+average_order_value,200,Central values providing a doubling comparison
+average_order_value,286.79666666666668,Central values providing a doubling comparison
+average_order_value,400,Central values providing a doubling comparison
+product_variety,20,Integer central values providing a doubling comparison
+product_variety,26,Integer central values providing a doubling comparison
+product_variety,40,Integer central values providing a doubling comparison
+customer_tenure,180,"Approximately six months, one year, median and longer observed history"
+customer_tenure,365,"Approximately six months, one year, median and longer observed history"
+customer_tenure,463,"Approximately six months, one year, median and longer observed history"
+customer_tenure,600,"Approximately six months, one year, median and longer observed history"
