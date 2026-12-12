@@ -1,0 +1,2 @@
+test,customers,repeat_customers,cohort_repeat_rate,chi_square,degrees_of_freedom,p_value,cramers_v,minimum_expected_count
+Pearson chi-square test of independence,2807,1693,0.6031350195938725,363.2384269656619,2,1.3297738147836159e-79,0.35972836750057946,270.26505165657284

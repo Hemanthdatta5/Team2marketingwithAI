@@ -1,0 +1,35 @@
+{
+  "model": "Model B, k=3",
+  "sklearn_version": "1.9.1",
+  "seed": 211,
+  "n_init": 20,
+  "inertia": 3086.407970929236,
+  "observation": "[2011-03-01, 2011-09-01)",
+  "reference_date": "2011-09-01",
+  "outcome": "[2011-09-01, 2011-11-30)",
+  "input_order": [
+    "recency",
+    "frequency",
+    "monetary"
+  ],
+  "transforms_before_scaling": {
+    "recency": "identity",
+    "frequency": "log1p",
+    "monetary": "natural log"
+  },
+  "raw_model_label_to_cluster_id": {
+    "1": 1,
+    "2": 2,
+    "0": 3
+  },
+  "cluster_id_to_segment": {
+    "1": "Less recent, low frequency",
+    "2": "More recent, occasional",
+    "3": "Recent, frequent, high spend"
+  },
+  "cluster_id_to_color": {
+    "1": "#355C9A",
+    "2": "#AB5027",
+    "3": "#007E70"
+  }
+}
