@@ -1,0 +1,2 @@
+n,accuracy,precision,recall,specificity,roc_auc,true_positive,true_negative,false_positive,false_negative
+703,0.6984352773826458,0.7345132743362832,0.7830188679245284,0.5698924731182796,0.7631111787380808,332,159,120,92

@@ -5,9 +5,31 @@
 This section governs the current logistic analysis. The legacy brewery notes below
 are retained for the team; their pipeline files are not currently present.
 
-Open `Team2marketingwithAI-synced` as the workspace and run commands from its
-root. Use its existing **Python 3.12.14** environment. Do not recreate the
-environment or reinstall dependencies as part of routine setup.
+Open this repository as the workspace and run commands from its root. On
+Windows, run `.\setup_windows.ps1` once to create the local `.venv` and install
+the pinned dependencies. The setup script uses the Python launcher when it is
+available and configures Matplotlib for non-interactive output.
+
+If PowerShell blocks local scripts, run this once in the current terminal:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then run:
+
+```powershell
+.\setup_windows.ps1
+```
+
+For later sessions:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+The repository's scripts use relative paths based on the project root, so run
+them from this folder.
 
 For a macOS/Linux terminal, including terminals outside VS Code:
 

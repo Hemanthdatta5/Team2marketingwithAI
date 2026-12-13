@@ -1,0 +1,20 @@
+DISCRETE REPEAT-PURCHASE PREDICTION
+Model: improved binary logistic regression; positive class: repeat_purchase = 1.
+Customers: 2,807; train: 2,104; test: 703.
+Random seed: 42; test fraction: 25%; classification threshold: 0.50.
+Predictors: recency, frequency, average_order_value, product_variety, customer_tenure; added nonlinear recency and frequency terms.
+
+HOLDOUT PERFORMANCE
+n                703.0000
+accuracy           0.6984
+precision          0.7345
+recall             0.7830
+specificity        0.5699
+roc_auc            0.7631
+true_positive    332.0000
+true_negative    159.0000
+false_positive   120.0000
+false_negative    92.0000
+
+Use customer_repeat_purchase_predictions.csv to target customers with the highest probability.
+A probability is a ranking score, not a guarantee; the 0.50 label is a default decision threshold.
