@@ -1,0 +1,16 @@
+metric,value
+Original observations,1032883
+Original variables,21
+Exact duplicate rows flagged,0
+Exact duplicate groups,0
+Exact duplicate extra rows retained,0
+Rows with missing CustomerID,235415
+Rows retained for customer analysis,797468
+Canceled invoice rows in supplied file,0
+Negative quantity rows in supplied file,0
+Zero unit-price rows retained,2673
+Negative unit-price rows in supplied file,0
+Distinct qualifying invoices,36592
+Identifiable customers,5854
+Observed repeat purchasers,4234
+Non-repeat purchasers observed,1620

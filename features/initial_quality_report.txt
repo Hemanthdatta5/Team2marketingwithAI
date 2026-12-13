@@ -1,0 +1,41 @@
+INITIAL DATA QUALITY CHECKS AND CUSTOMER-LEVEL DATASET
+
+Source: online_retail_II_clean.csv
+Rows: 1,032,883; variables: 21
+Date range: 2009-12-01 07:45:00 through 2011-12-09 12:50:00
+Unit of observation: one product line on an invoice.
+
+DATA TYPES AND MISSINGNESS
+See initial_quality_missingness.csv. Identifiers are loaded as strings; InvoiceDate is datetime; Quantity, UnitPrice, and LineAmount are numeric.
+
+DUPLICATES
+Exact duplicate rows flagged: 0; duplicate groups: 0; extra duplicate rows: 0.
+Duplicates were retained because repeated invoice lines can be legitimate and the file does not provide evidence that an exact repeat is an error. Invoice-level frequency counts distinct invoice numbers, so duplicate lines do not inflate purchase frequency.
+
+TRANSACTION RULES
+The supplied CSV is the group's prepared purchase-only dataset. Canceled invoices and negative quantities are absent from this file and therefore contribute zero rows to subsequent customer analysis. Negative unit prices are also absent. Zero-price rows are present and retained as valid zero-cost lines under the documented rules.
+LineAmount is validated as Quantity * UnitPrice and is measured in British pounds (GBP).
+
+SEQUENTIAL REMOVAL COUNTS
+Missing CustomerID: 235,415 removed; 797,468 remaining
+Canceled invoice: 0 removed; 797,468 remaining
+Negative quantity: 0 removed; 797,468 remaining
+Negative unit price: 0 removed; 797,468 remaining
+The only removal from this supplied file for customer-level analysis is the exclusion of rows without CustomerID. These rows cannot be assigned to a unique customer or used to calculate customer-level repeat behavior.
+
+CUSTOMER-LEVEL CALCULATIONS
+Reference date: 2011-12-10, defined as one day after the last date in the supplied observation period.
+Recency = reference date minus each customer's most recent qualifying invoice date, in calendar days.
+Frequency = number of distinct qualifying invoice numbers associated with the customer.
+Monetary value = sum of invoice line values across qualifying purchases, reported as gross qualifying spend in GBP. Returns/cancellations are not present in the supplied file, so no returns are netted against spending.
+Average order value = gross monetary value divided by frequency.
+Observed repeat purchaser = 1 when frequency >= 2, otherwise 0.
+
+FINAL COUNTS
+Qualifying invoices: 36,592
+Identifiable customers: 5,854
+Observed repeat purchasers: 4,234
+Observed non-repeat purchasers: 1,620
+Invoices linked to multiple CustomerIDs: 0
+
+Outputs: initial_quality_missingness.csv, initial_quality_summary.csv, and customer_level.csv.

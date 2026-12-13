@@ -1,0 +1,9 @@
+CUSTOMER SPENDING GROUPS
+
+Included customers: 5,854
+Total gross qualifying spending: £17,295,119.68
+Grouping: customers ranked from lowest to highest gross qualifying monetary value and split into five approximately equal-sized groups.
+Tie handling: CustomerID was used as a deterministic secondary sort key. Equal-spend customers may be split at a group boundary only when necessary to keep group sizes approximately equal.
+Group counts: [1171, 1171, 1170, 1171, 1171]
+Group spending total: £17,295,119.68
+Highest-spending group share: 77.17%

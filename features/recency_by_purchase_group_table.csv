@@ -1,0 +1,3 @@
+purchase_group,customers,median_recency_days,p25_recency_days,p75_recency_days
+Exactly 1 order,1620,387.0,117.0,544.0
+2+ orders,4234,60.0,19.0,223.0
